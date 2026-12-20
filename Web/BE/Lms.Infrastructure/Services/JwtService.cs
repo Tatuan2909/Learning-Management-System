@@ -22,7 +22,8 @@ public class JwtService : IJwtService
 
     public string GenerateAccessToken(User user)
     {
-        var secretKey = _config["JwtSettings:Secret"] ?? "SuperSecretKeyForLmsSystemTokenAuthentication2026!@#";
+        var secretKey = _config["JwtSettings:Secret"]
+            ?? throw new InvalidOperationException("Chưa cấu hình JwtSettings:Secret.");
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));
         var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 

@@ -1,0 +1,2166 @@
+{
+ "code": "ELT3144",
+ "weeks": [
+  {
+   "week": 1,
+   "topic": "Kiến trúc vi xử lý",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Điểm khác biệt chính giữa kiến trúc Harvard và kiến trúc von Neumann là gì?",
+     "options": [
+      "Harvard dùng bus và vùng nhớ riêng cho lệnh và dữ liệu, còn von Neumann dùng chung",
+      "Harvard chỉ xử lý được dữ liệu 8 bit, von Neumann xử lý 32 bit",
+      "von Neumann không có đơn vị số học và logic (ALU)",
+      "Harvard không dùng thanh ghi, chỉ dùng bộ nhớ ngoài"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Harvard tách riêng đường truyền và bộ nhớ cho lệnh và dữ liệu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lõi ARM Cortex-M3 thực thi tập lệnh nào?",
+     "options": [
+      "Chỉ tập lệnh ARM 32 bit cổ điển",
+      "Thumb-2",
+      "x86",
+      "Chỉ tập lệnh Thumb 8 bit"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Cortex-M3 dựa trên ARMv7-M và chỉ chạy tập lệnh Thumb-2."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong ARM Cortex-M, thanh ghi nào đóng vai trò bộ đếm chương trình (PC)?",
+     "options": [
+      "R13",
+      "R14",
+      "R15",
+      "R12"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "PC là R15; R13 là SP và R14 là LR."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thanh ghi R14 (LR) trong ARM Cortex-M có chức năng chính nào?",
+     "options": [
+      "Lưu các cờ trạng thái N, Z, C, V",
+      "Trỏ tới đỉnh ngăn xếp hiện tại",
+      "Chứa địa chỉ lệnh sắp được nạp tiếp theo",
+      "Lưu địa chỉ trả về khi gọi hàm hoặc khi vào ngoại lệ"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Lệnh BL ghi địa chỉ quay về vào LR."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đặc điểm nào sau đây đặc trưng cho kiến trúc RISC như ARM?",
+     "options": [
+      "Mỗi lệnh có độ dài thay đổi từ 1 đến 15 byte",
+      "Tập lệnh gọn, truy cập bộ nhớ chỉ qua lệnh load/store",
+      "Hầu hết lệnh có thể thao tác trực tiếp trên bộ nhớ",
+      "Mỗi lệnh luôn thực thi bằng vi chương trình phức tạp"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "RISC dùng kiến trúc load/store với tập lệnh đơn giản."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Khi thực hiện lệnh PUSH trên Cortex-M (ngăn xếp full descending), giá trị SP thay đổi thế nào?",
+     "options": [
+      "SP tăng rồi dữ liệu được ghi vào địa chỉ mới",
+      "SP không đổi, dữ liệu ghi vào địa chỉ PC",
+      "SP giảm rồi dữ liệu được ghi vào địa chỉ mới",
+      "SP bị đặt về 0"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Ngăn xếp Cortex-M phát triển từ địa chỉ cao xuống thấp."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Các cờ N, Z, C, V của Cortex-M nằm trong thanh ghi nào?",
+     "options": [
+      "R0",
+      "MSP",
+      "PRIMASK",
+      "xPSR (cụ thể là APSR)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Các cờ điều kiện thuộc APSR, một phần của xPSR."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đường ống (pipeline) của lõi Cortex-M3 gồm bao nhiêu giai đoạn?",
+     "options": [
+      "3 giai đoạn: nạp lệnh, giải mã, thực thi",
+      "1 giai đoạn",
+      "5 giai đoạn: nạp, giải mã, thực thi, truy cập bộ nhớ, ghi lại",
+      "8 giai đoạn"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Cortex-M3 dùng pipeline 3 tầng Fetch-Decode-Execute."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Giá trị 32 bit 0x12345678 được lưu tại địa chỉ 0x20000000 theo kiểu little-endian. Byte nằm tại địa chỉ 0x20000000 là gì?",
+     "options": [
+      "0x12",
+      "0x34",
+      "0x78",
+      "0x56"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Little-endian lưu byte thấp nhất tại địa chỉ thấp nhất."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một vi xử lý có bus địa chỉ rộng 20 bit. Không gian địa chỉ tối đa mà nó truy cập trực tiếp là bao nhiêu?",
+     "options": [
+      "64 KB",
+      "256 KB",
+      "4 MB",
+      "1 MB"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "2^20 = 1.048.576 byte = 1 MB."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lõi Cortex-M0 dựa trên kiến trúc nào?",
+     "options": [
+      "ARMv6-M",
+      "ARMv7-M",
+      "ARMv8-A",
+      "ARMv4T-A"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Cortex-M0 và M0+ thuộc ARMv6-M."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cờ Z (Zero) trong APSR được đặt bằng 1 khi nào?",
+     "options": [
+      "Khi phép toán gây tràn có dấu",
+      "Khi kết quả của phép toán gần nhất bằng 0",
+      "Khi có nhớ ra khỏi bit cao nhất",
+      "Khi kết quả là số âm"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Z=1 khi kết quả bằng 0; V là tràn, C là nhớ, N là âm."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bộ xử lý Cortex-M đang ở chế độ nào khi thực thi một trình phục vụ ngắt (ISR)?",
+     "options": [
+      "Thread mode",
+      "User mode kiểu ARM9",
+      "Debug mode luôn luôn",
+      "Handler mode"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Ngoại lệ và ngắt luôn được xử lý ở Handler mode."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cortex-M4 khác Cortex-M3 chủ yếu ở điểm nào?",
+     "options": [
+      "Chuyển sang kiến trúc 64 bit",
+      "Bỏ hệ thống ngắt NVIC",
+      "Bổ sung lệnh DSP và tùy chọn đơn vị dấu phẩy động (FPU)",
+      "Dùng kiến trúc von Neumann thay vì Harvard"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "M4 mở rộng M3 bằng lệnh DSP, SIMD và FPU tùy chọn."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những đặc điểm nào sau đây thuộc kiến trúc RISC? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Độ dài lệnh cố định hoặc ít dạng",
+      "Kiến trúc load/store",
+      "Nhiều chế độ định địa chỉ phức tạp cho từng lệnh",
+      "Phần lớn lệnh thực thi bằng vi chương trình nhiều chu kỳ"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "RISC có lệnh đồng đều và chỉ load/store truy cập bộ nhớ."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những thanh ghi nào sau đây là thanh ghi đặc biệt (không phải đa dụng) trong ARM Cortex-M? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "R13 (SP)",
+      "R14 (LR)",
+      "R15 (PC)",
+      "R0",
+      "R4"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "R13, R14, R15 có chức năng riêng; R0-R12 là đa dụng."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Cortex-M có những chế độ hoạt động nào? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Thread mode",
+      "Handler mode",
+      "FIQ mode",
+      "Supervisor mode kiểu ARM9"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "Cortex-M chỉ có hai chế độ: Thread và Handler."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Kiến trúc Harvard cho phép nạp lệnh và truy cập dữ liệu diễn ra đồng thời.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Do có bus riêng cho lệnh và dữ liệu nên hai thao tác chạy song song."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "ARM Cortex-M3 là vi xử lý 64 bit.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Cortex-M3 là lõi 32 bit."
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "topic": "GPIO và lập trình nhúng C",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Chân GPIO cấu hình open-drain có đặc điểm nào?",
+     "options": [
+      "Chủ động đẩy cả mức cao lẫn mức thấp",
+      "Chỉ chủ động kéo xuống mức thấp, mức cao cần điện trở kéo lên",
+      "Luôn ở trạng thái trở kháng cao",
+      "Chỉ chủ động kéo lên mức cao"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Open-drain chỉ có transistor kéo xuống, mức cao do pull-up tạo ra."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Điện trở pull-up nội trên chân đầu vào dùng để làm gì?",
+     "options": [
+      "Tăng điện áp nguồn cho chân",
+      "Chuyển chân sang chế độ analog",
+      "Giữ chân ở mức cao khi không có tín hiệu bên ngoài",
+      "Giảm dòng tiêu thụ của lõi CPU"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Pull-up tránh trạng thái nổi (floating) khi chân hở."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Câu lệnh nào đặt bit 5 của thanh ghi ODR lên 1 mà không ảnh hưởng bit khác?",
+     "options": [
+      "GPIOA->ODR = (1 << 5);",
+      "GPIOA->ODR &= (1 << 5);",
+      "GPIOA->ODR ^= 0x20 & 0;",
+      "GPIOA->ODR |= (1 << 5);"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Phép OR với mặt nạ chỉ đặt bit được chọn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Câu lệnh nào xóa bit 3 của biến REG và giữ nguyên các bit khác?",
+     "options": [
+      "REG &= ~(1 << 3);",
+      "REG |= (1 << 3);",
+      "REG ^= (1 << 3);",
+      "REG = (1 << 3);"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "AND với phần bù của mặt nạ sẽ xóa bit tương ứng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Câu lệnh nào đảo trạng thái bit 2 của REG?",
+     "options": [
+      "REG &= ~(1 << 2);",
+      "REG |= (1 << 2);",
+      "REG ^= (1 << 2);",
+      "REG = ~REG;"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "XOR với 1 làm đảo bit."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Vì sao con trỏ tới thanh ghi ngoại vi thường được khai báo volatile?",
+     "options": [
+      "Để biến được lưu trong Flash thay vì RAM",
+      "Giá trị thanh ghi có thể thay đổi bởi phần cứng ngoài luồng chương trình, trình biên dịch không được tối ưu bỏ qua truy cập",
+      "Để tăng tốc độ truy cập bằng cách đưa vào cache",
+      "Để biến không bao giờ bị ghi"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "volatile buộc trình biên dịch đọc/ghi thật mỗi lần truy cập."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Giá trị của biểu thức 0x0F << 4 là bao nhiêu?",
+     "options": [
+      "0xF0",
+      "0x0F",
+      "0xFF",
+      "0x00"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Dịch trái 4 bit tương đương nhân 16: 0x0F thành 0xF0."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cho uint8_t x = 0xA7; Kết quả của (x & 0x0F) là gì?",
+     "options": [
+      "0xA0",
+      "0xA7",
+      "0x0F",
+      "0x07"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "AND với 0x0F giữ lại 4 bit thấp của 0xA7 là 0x7."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nút nhấn cơ học gây ra hiện tượng dội phím (bounce). Cách khắc phục hợp lý là gì?",
+     "options": [
+      "Tăng điện áp nguồn cấp cho nút",
+      "Lọc bằng phần mềm (trễ ngắn, lấy mẫu lại) hoặc dùng mạch RC/Schmitt",
+      "Đặt chân ở chế độ analog",
+      "Dùng chế độ output push-pull cho chân nút"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Cần chờ tín hiệu ổn định trước khi chấp nhận trạng thái mới."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một LED có điện áp thuận 2,1 V cần dòng 10 mA, nguồn GPIO 3,3 V. Điện trở hạn dòng thích hợp là bao nhiêu?",
+     "options": [
+      "330 Ω",
+      "1,2 kΩ",
+      "12 Ω",
+      "120 Ω"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "R = (3,3 - 2,1) / 0,01 = 120 Ω."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Chân đầu vào ở chế độ floating (không pull-up/pull-down) và không nối gì sẽ có hậu quả gì?",
+     "options": [
+      "Luôn đọc là mức 0",
+      "Luôn đọc là mức 1",
+      "Mức logic đọc được không xác định, dễ bị nhiễu",
+      "Chân tự chuyển sang output"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Chân hở bắt nhiễu nên giá trị đọc thay đổi ngẫu nhiên."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Chế độ output push-pull khác open-drain ở điểm nào?",
+     "options": [
+      "Chân có thể chủ động kéo lên cao và xuống thấp",
+      "Chỉ kéo xuống thấp",
+      "Cần điện trở ngoài để tạo mức thấp",
+      "Không thể điều khiển LED"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Push-pull dùng cặp transistor kéo lên và kéo xuống."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đoạn mã nào kiểm tra bit 7 của thanh ghi REG đã bằng 1?",
+     "options": [
+      "if (REG | (1 << 7)) { ... }",
+      "if (REG ^ 7) { ... }",
+      "if (REG & (1 << 7)) { ... }",
+      "if (REG << 7) { ... }"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "AND với mặt nạ cho kết quả khác 0 khi bit đó được đặt."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Khái niệm memory-mapped I/O nghĩa là gì?",
+     "options": [
+      "Mọi ngoại vi phải truy cập qua lệnh IN/OUT riêng",
+      "Thanh ghi ngoại vi được truy cập như các ô nhớ tại những địa chỉ cố định",
+      "Ngoại vi được ánh xạ vào Flash để chỉ đọc",
+      "Dữ liệu ngoại vi chỉ truyền qua DMA"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Trên ARM, ngoại vi nằm trong không gian địa chỉ chung và truy cập bằng load/store."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những chế độ nào sau đây là chế độ cấu hình hợp lệ của chân GPIO trên vi điều khiển Cortex-M phổ biến? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Output open-drain",
+      "Alternate function",
+      "Analog",
+      "Handler mode",
+      "Stack mode"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Open-drain, alternate function và analog đều là chế độ chân; hai cái còn lại không phải."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Với biến x kiểu uint8_t, các câu lệnh nào xóa bit 1 và bit 2 (mặt nạ 0x06) mà giữ nguyên các bit khác? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "x &= ~0x06;",
+      "x &= 0xF9;",
+      "x |= 0x06;",
+      "x ^= 0x06;"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "~0x06 của 8 bit là 0xF9; AND với giá trị đó xóa hai bit."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Trường hợp nào nên dùng từ khóa volatile? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Thanh ghi trạng thái của ngoại vi",
+      "Biến cờ được thay đổi trong ISR và đọc trong main",
+      "Hằng số lưu trong Flash",
+      "Biến cục bộ chỉ dùng trong một vòng lặp tính toán"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "volatile dành cho dữ liệu có thể thay đổi ngoài tầm nhìn của trình biên dịch."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Chân GPIO input ở chế độ floating luôn cho giá trị đọc ổn định.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Chân floating bắt nhiễu nên giá trị không ổn định."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Chân open-drain cho phép nhiều thiết bị cùng nối vào một đường dây chung (dạng wired-AND) với một điện trở pull-up.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Mỗi thiết bị chỉ kéo xuống, nên không xảy ra xung đột mức."
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "topic": "Ngắt và bộ định thời",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "NVIC trong Cortex-M là gì?",
+     "options": [
+      "Bộ nhớ chứa chương trình khởi động",
+      "Bộ chuyển đổi tương tự - số",
+      "Bộ định thời 24 bit dùng làm tick hệ thống",
+      "Bộ điều khiển ngắt vector lồng nhau, quản lý ưu tiên và cho phép ngắt"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "NVIC (Nested Vectored Interrupt Controller) xử lý ngắt có ưu tiên."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nguyên tắc nào đúng với một trình phục vụ ngắt (ISR) tốt?",
+     "options": [
+      "Ngắn gọn, không dùng vòng lặp chờ dài hay delay",
+      "Nên chứa vòng lặp chờ cho tới khi ngoại vi sẵn sàng",
+      "Nên thực hiện toàn bộ xử lý dữ liệu nặng",
+      "Nên gọi hàm delay để chờ nút nhấn ổn định"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "ISR dài làm tăng độ trễ của các ngắt khác."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong NVIC của Cortex-M, mức ưu tiên được hiểu thế nào?",
+     "options": [
+      "Giá trị số càng lớn thì ưu tiên càng cao",
+      "Giá trị số càng nhỏ thì ưu tiên càng cao",
+      "Mọi ngắt có ưu tiên bằng nhau",
+      "Ưu tiên chỉ phụ thuộc thứ tự ngắt xảy ra"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Mức ưu tiên 0 là cao nhất."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Phần tử đầu tiên (tại địa chỉ 0x00000000) của bảng vector ngắt Cortex-M chứa gì?",
+     "options": [
+      "Địa chỉ của hàm main",
+      "Địa chỉ ISR của SysTick",
+      "Giá trị khởi tạo cho con trỏ ngăn xếp chính (MSP)",
+      "Giá trị cờ xPSR"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Từ đầu tiên là MSP ban đầu; từ thứ hai là địa chỉ Reset_Handler."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Timer có xung nhịp 72 MHz, PSC = 7199, ARR = 9999. Tần số sự kiện cập nhật (tràn) là bao nhiêu?",
+     "options": [
+      "1 Hz",
+      "10 Hz",
+      "0,1 Hz",
+      "100 Hz"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "f = 72.000.000 / (7200 x 10000) = 1 Hz."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Timer có xung nhịp 16 MHz, PSC = 15, ARR = 999. Tần số tràn của timer là bao nhiêu?",
+     "options": [
+      "16 kHz",
+      "100 Hz",
+      "1 MHz",
+      "1 kHz"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "f = 16.000.000 / (16 x 1000) = 1000 Hz."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một timer 16 bit đếm lên với tần số đếm 1 MHz, bắt đầu từ 0 cho tới khi tràn (65535 về 0). Khoảng thời gian giữa hai lần tràn là bao nhiêu?",
+     "options": [
+      "65,535 ms",
+      "6,5536 ms",
+      "65,536 ms",
+      "655,36 ms"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Có 65536 trạng thái, mỗi trạng thái 1 µs nên 65.536 µs."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Biến dùng chung giữa ISR và hàm main cần được khai báo thế nào?",
+     "options": [
+      "const",
+      "volatile",
+      "register",
+      "static const"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "volatile ngăn trình biên dịch lưu giá trị trong thanh ghi và bỏ qua thay đổi từ ISR."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một ISR có ưu tiên cao hơn xảy ra khi ISR ưu tiên thấp hơn đang chạy. Điều gì xảy ra trên Cortex-M?",
+     "options": [
+      "ISR ưu tiên cao phải chờ ISR đang chạy xong",
+      "Cả hai ISR chạy song song trên hai lõi",
+      "Hệ thống tự reset",
+      "ISR ưu tiên thấp bị ngắt (preempt), ISR ưu tiên cao chạy trước"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "NVIC hỗ trợ ngắt lồng nhau theo mức ưu tiên."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nếu ISR của một ngoại vi không xóa cờ ngắt (pending flag) của nó thì thường xảy ra điều gì?",
+     "options": [
+      "ISR bị gọi lặp đi lặp lại liên tục",
+      "Ngắt bị vô hiệu hóa vĩnh viễn",
+      "CPU chuyển sang chế độ ngủ",
+      "Ưu tiên của ngắt tự tăng lên"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Cờ vẫn còn nên yêu cầu ngắt vẫn được kích hoạt sau khi ISR kết thúc."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Chế độ input capture của timer thường dùng để làm gì?",
+     "options": [
+      "Tạo xung PWM đầu ra",
+      "Chuyển đổi tín hiệu analog thành số",
+      "Đo độ rộng xung hoặc tần số của tín hiệu vào",
+      "Truyền dữ liệu nối tiếp"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Input capture chốt giá trị bộ đếm khi có cạnh tín hiệu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bộ đếm SysTick của Cortex-M có độ rộng bao nhiêu bit?",
+     "options": [
+      "8 bit",
+      "24 bit",
+      "16 bit",
+      "32 bit"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "SysTick là bộ đếm xuống 24 bit."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "So với phương pháp thăm dò (polling), dùng ngắt có ưu điểm chính nào?",
+     "options": [
+      "CPU không phải liên tục kiểm tra, giảm tải và phản ứng nhanh với sự kiện",
+      "Luôn làm chương trình đơn giản hơn",
+      "Không cần cấu hình ngoại vi",
+      "Không bao giờ gây chồng lấn xử lý"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Ngắt cho phép CPU làm việc khác hoặc ngủ cho đến khi có sự kiện."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "CPU chạy 48 MHz, muốn SysTick tạo tick 1 ms. Giá trị nạp (LOAD) cần đặt là bao nhiêu?",
+     "options": [
+      "48000",
+      "4799",
+      "47999",
+      "48"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "LOAD = 48.000.000 x 0,001 - 1 = 47999."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Điều kiện nào cần thỏa để một ngắt ngoại vi được CPU Cortex-M phục vụ? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Ngắt được bật tại ngoại vi",
+      "Ngắt được cho phép trong NVIC",
+      "Ngắt toàn cục không bị che (PRIMASK = 0)",
+      "Timer phải ở chế độ PWM",
+      "Số hiệu ngắt phải bằng 0"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Cần bật ở ngoại vi, trong NVIC và không bị che bởi PRIMASK."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những mô tả nào đúng về timer cơ bản (đếm lên)? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Tăng giá trị bộ đếm theo xung nhịp sau bộ chia",
+      "Có thể tạo ngắt khi bộ đếm tràn",
+      "Tự đo điện áp tương tự ở chân vào",
+      "Truyền dữ liệu nối tiếp theo chuẩn I2C"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "Timer đếm theo clock và có thể sinh ngắt khi tràn."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những việc nào nên tránh bên trong ISR? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Gọi hàm trễ bằng vòng lặp kéo dài",
+      "Chờ chặn (blocking) không giới hạn thời gian",
+      "Gọi printf để định dạng chuỗi dài",
+      "Xóa cờ ngắt",
+      "Đặt một biến cờ volatile"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "ISR cần ngắn; xóa cờ và đặt biến cờ là việc bình thường."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Trên Cortex-M, ngắt có mức ưu tiên số nhỏ hơn có thể ngắt ISR đang chạy có mức ưu tiên số lớn hơn.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Số nhỏ nghĩa là ưu tiên cao nên có thể preempt."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Với mọi ngoại vi, cờ ngắt tự động bị xóa mà phần mềm không cần làm gì.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Nhiều ngoại vi yêu cầu phần mềm xóa cờ hoặc đọc thanh ghi dữ liệu."
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "topic": "Giao tiếp UART, SPI, I2C",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đặc điểm nào đúng với UART?",
+     "options": [
+      "Dùng đường clock chung do master cấp",
+      "Dùng bốn dây gồm MOSI, MISO, SCK, SS",
+      "Truyền bất đồng bộ, hai bên thống nhất tốc độ baud mà không dùng chung đường clock",
+      "Cần địa chỉ 7 bit cho từng thiết bị"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "UART không có dây clock nên cả hai đầu phải cấu hình cùng baud rate."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "UART cấu hình 9600 baud, khung 8N1. Truyền 1920 byte liên tục mất khoảng bao lâu?",
+     "options": [
+      "2 giây",
+      "1 giây",
+      "1,6 giây",
+      "20 giây"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Mỗi byte 10 bit nên 19200 bit / 9600 = 2 s."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Với tốc độ 9600 baud, thời gian của một bit xấp xỉ bao nhiêu?",
+     "options": [
+      "9,6 µs",
+      "1,04 ms",
+      "10,4 µs",
+      "104 µs"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "1 / 9600 = 104,17 µs."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "UART 115200 baud, khung 8N1. Thời gian truyền một byte (gồm bit start và stop) xấp xỉ bao nhiêu?",
+     "options": [
+      "69,4 µs",
+      "86,8 µs",
+      "8,68 µs",
+      "104,2 µs"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "10 bit / 115200 = 86,8 µs."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bus SPI tiêu chuẩn gồm các đường tín hiệu nào?",
+     "options": [
+      "SDA, SCL",
+      "TX, RX",
+      "D+, D-",
+      "MOSI, MISO, SCK, SS/CS"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "SPI dùng bốn dây: dữ liệu ra, dữ liệu vào, clock và chọn chip."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "SPI mode 0 (CPOL = 0, CPHA = 0) có đặc điểm nào?",
+     "options": [
+      "Clock ở mức cao khi rảnh, lấy mẫu ở cạnh lên",
+      "Clock ở mức thấp khi rảnh, lấy mẫu ở cạnh xuống",
+      "Clock ở mức thấp khi rảnh, dữ liệu được lấy mẫu ở cạnh lên",
+      "Clock ở mức cao khi rảnh, lấy mẫu ở cạnh xuống"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "CPOL = 0 là idle thấp; CPHA = 0 lấy mẫu ở cạnh đầu tiên (cạnh lên)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bus I2C dùng những đường tín hiệu nào và yêu cầu gì về phần cứng?",
+     "options": [
+      "SDA và SCL, cần điện trở kéo lên (pull-up)",
+      "MOSI và MISO, cần điện trở kéo xuống",
+      "TX và RX, cần mạch chuyển mức",
+      "Chỉ một dây dữ liệu, không cần điện trở"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Hai đường I2C là open-drain nên cần pull-up bên ngoài."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Địa chỉ slave I2C 7 bit cho phép tối đa bao nhiêu giá trị địa chỉ (kể cả địa chỉ dành riêng)?",
+     "options": [
+      "127",
+      "128",
+      "256",
+      "1024"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "2^7 = 128 giá trị."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong I2C, bit ACK được tạo ra như thế nào?",
+     "options": [
+      "Bên gửi kéo SCL lên cao sau 8 bit",
+      "Bên nhận để SDA ở mức cao ở xung thứ 9",
+      "Bên nhận kéo SDA xuống mức thấp ở xung clock thứ 9",
+      "Master tạo xung STOP sau mỗi byte"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "ACK là mức thấp trên SDA tại bit thứ chín."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "SPI với clock 8 MHz truyền một từ 16 bit. Thời gian truyền xấp xỉ bao nhiêu (bỏ qua khoảng nghỉ)?",
+     "options": [
+      "2 µs",
+      "1 µs",
+      "0,5 µs",
+      "16 µs"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "16 bit x 125 ns = 2 µs."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "USART có xung nhịp ngoại vi 72 MHz, lấy mẫu 16 lần (oversampling 16), baud 115200. Giá trị USARTDIV xấp xỉ bao nhiêu?",
+     "options": [
+      "78,12",
+      "19,53",
+      "625",
+      "39,06"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "72.000.000 / (16 x 115200) = 39,0625."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Điều kiện START trên I2C được tạo ra như thế nào?",
+     "options": [
+      "SDA chuyển từ thấp lên cao khi SCL đang ở mức cao",
+      "SDA chuyển từ cao xuống thấp khi SCL đang ở mức cao",
+      "SCL chuyển từ cao xuống thấp khi SDA ở mức thấp",
+      "SDA và SCL cùng xuống mức thấp"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "START là cạnh xuống của SDA khi SCL cao; STOP là cạnh lên."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một MCU có UART mức TTL 3,3 V cần nối với cổng RS-232 của máy tính cũ. Cần thêm gì?",
+     "options": [
+      "Điện trở kéo lên trên SDA, SCL",
+      "Một bộ ADC",
+      "Mạch chuyển mức RS-232 (ví dụ MAX232)",
+      "Một timer PWM"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "RS-232 dùng mức điện áp đảo và lớn hơn, cần IC chuyển mức."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lỗi khung (framing error) của UART thường do nguyên nhân nào?",
+     "options": [
+      "Bit stop không được nhận đúng, ví dụ lệch baud rate hoặc cấu hình khung khác nhau",
+      "Dữ liệu không có địa chỉ thiết bị",
+      "Master không cấp clock",
+      "Thiếu điện trở pull-up trên đường RX"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Cấu hình hoặc tốc độ khác nhau làm bit stop sai vị trí."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những đặc điểm nào đúng với SPI? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Truyền song công toàn phần (full-duplex)",
+      "Dùng tín hiệu chọn chip riêng cho mỗi slave",
+      "Mỗi slave có địa chỉ 7 bit trong khung dữ liệu",
+      "Có bit ACK sau mỗi byte"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "SPI không dùng địa chỉ trong khung và không có ACK."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những đặc điểm nào đúng với I2C? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Dùng hai dây SDA và SCL",
+      "Đường tín hiệu là open-drain và cần pull-up",
+      "Slave được xác định bằng địa chỉ",
+      "Truyền full-duplex bốn dây",
+      "Không dùng clock"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "I2C là bus hai dây, open-drain, định địa chỉ thiết bị."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những tham số nào thuộc cấu hình khung dữ liệu UART? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Số bit dữ liệu",
+      "Kiểu parity",
+      "Số bit stop",
+      "Tín hiệu chọn chip CS"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "CS là của SPI, không thuộc UART."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "UART là chuẩn truyền đồng bộ vì hai bên dùng chung một đường clock.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "UART là bất đồng bộ, không có đường clock chung."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Chuẩn I2C cho phép nhiều master cùng tồn tại trên một bus.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "I2C hỗ trợ đa master thông qua cơ chế phân xử (arbitration)."
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "topic": "ADC và DAC",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "ADC 12 bit phân biệt được bao nhiêu mức rời rạc?",
+     "options": [
+      "1024",
+      "4096",
+      "2048",
+      "12"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "2^12 = 4096."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "ADC 12 bit, Vref = 3,3 V. Giá trị LSB xấp xỉ bao nhiêu?",
+     "options": [
+      "3,3 mV",
+      "0,0806 mV",
+      "8,06 mV",
+      "0,806 mV"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "3,3 / 4096 = 0,806 mV."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "ADC 10 bit, Vref = 5 V, điện áp vào 2,5 V. Mã số nhận được là bao nhiêu?",
+     "options": [
+      "512",
+      "500",
+      "256",
+      "1023"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "2,5/5 x 1024 = 512."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "ADC 12 bit, Vref = 3,3 V, kết quả đọc là 2048. Điện áp vào xấp xỉ bao nhiêu?",
+     "options": [
+      "3,3 V",
+      "0,825 V",
+      "1,65 V",
+      "2,048 V"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "2048/4096 x 3,3 = 1,65 V."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một tín hiệu có thành phần tần số cao nhất 5 kHz. Theo định lý Nyquist, tần số lấy mẫu tối thiểu phải là bao nhiêu?",
+     "options": [
+      "Lớn hơn 5 kHz",
+      "Lớn hơn 10 kHz",
+      "Lớn hơn 2,5 kHz",
+      "Bằng 5 kHz"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "fs phải lớn hơn 2 lần tần số cao nhất."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hiện tượng aliasing xảy ra khi nào và cách phòng tránh?",
+     "options": [
+      "Khi tần số lấy mẫu quá thấp; dùng bộ lọc thông thấp chống aliasing trước ADC",
+      "Khi điện áp vào vượt Vref; dùng điện trở nối đất",
+      "Khi ADC có quá nhiều bit; giảm số bit",
+      "Khi dùng DMA; tắt DMA"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Thành phần tần số cao bị gập về băng tần thấp nếu fs không đủ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "ADC 8 bit, Vref = 5 V. Một LSB tương ứng xấp xỉ bao nhiêu?",
+     "options": [
+      "5 mV",
+      "1,95 mV",
+      "39 mV",
+      "19,5 mV"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "5/256 = 19,53 mV."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "DAC 8 bit, Vref = 3,3 V, ghi mã 64. Điện áp đầu ra lý tưởng là bao nhiêu?",
+     "options": [
+      "1,65 V",
+      "0,413 V",
+      "0,825 V",
+      "3,3 V"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "3,3 x 64/256 = 0,825 V."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "ADC SAR (xấp xỉ liên tiếp) hoạt động dựa trên nguyên lý nào?",
+     "options": [
+      "Tìm kiếm nhị phân từng bit từ bit cao tới bit thấp bằng bộ so sánh và DAC nội",
+      "Đếm số xung trong thời gian tích phân cố định",
+      "Dùng 2^N bộ so sánh song song",
+      "Lấy mẫu điện áp qua UART"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "SAR so sánh lần lượt từng bit để hội tụ về giá trị mã."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mạch lấy mẫu và giữ (sample and hold) trong ADC có chức năng gì?",
+     "options": [
+      "Khuếch đại tín hiệu lên Vref",
+      "Chuyển tín hiệu số thành analog",
+      "Giữ điện áp vào gần như không đổi trong lúc chuyển đổi",
+      "Lọc tín hiệu nhiễu 50 Hz"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Điện áp phải ổn định trong suốt quá trình chuyển đổi."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cảm biến LM35 cho 10 mV/°C. ADC đo được điện áp 0,25 V thì nhiệt độ là bao nhiêu?",
+     "options": [
+      "2,5 °C",
+      "25 °C",
+      "250 °C",
+      "0,25 °C"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "0,25 V / 0,01 V/°C = 25 °C."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "ADC có xung nhịp 12 MHz và mỗi chuyển đổi cần 24 chu kỳ. Tốc độ lấy mẫu tối đa là bao nhiêu?",
+     "options": [
+      "12 MS/s",
+      "288 MS/s",
+      "50 kS/s",
+      "500 kS/s"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "12 MHz / 24 = 500 kHz."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Sai số lượng tử hóa tối đa của ADC lý tưởng là bao nhiêu?",
+     "options": [
+      "± 0,5 LSB",
+      "± 2 LSB",
+      "± 1 mV cố định",
+      "0"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Làm tròn tới mức gần nhất gây sai số tối đa nửa LSB."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "ADC 12 bit, Vref = 3,3 V, kết quả đọc 3000. Điện áp vào xấp xỉ bao nhiêu?",
+     "options": [
+      "2,75 V",
+      "2,42 V",
+      "3,00 V",
+      "1,21 V"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "3000 x 3,3 / 4096 = 2,417 V."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Biện pháp nào giúp tăng độ chính xác của phép đo ADC? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Dùng điện áp tham chiếu ổn định",
+      "Lấy trung bình nhiều mẫu",
+      "Thêm tụ lọc nhiễu gần chân đo",
+      "Tăng clock ADC vượt giới hạn cho phép",
+      "Bỏ mạch lọc ngõ vào"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Vref ổn định, lấy trung bình và lọc nhiễu đều giảm sai số."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những đặc điểm nào đúng với ADC SAR? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Dùng bộ so sánh và DAC nội",
+      "Thời gian chuyển đổi tỉ lệ với số bit",
+      "Cần 2^N bộ so sánh song song",
+      "Có tốc độ cao nhất trong mọi loại ADC"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "2^N bộ so sánh là ADC flash, không phải SAR."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "DAC có thể dùng trong những ứng dụng nào? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Phát âm thanh",
+      "Sinh tín hiệu dạng sóng",
+      "Tạo điện áp điều khiển",
+      "Đo nhiệt độ trực tiếp từ cảm biến"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "DAC tạo tín hiệu analog; đo cảm biến là việc của ADC."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "ADC 12 bit và 10 bit cùng Vref thì ADC 12 bit có LSB lớn hơn.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Số bit càng cao thì LSB càng nhỏ."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Để lấy mẫu không bị aliasing, tần số lấy mẫu phải lớn hơn hai lần tần số cao nhất của tín hiệu.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Đây là nội dung định lý Nyquist - Shannon."
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "topic": "PWM và điều khiển động cơ",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Chu kỳ nhiệm vụ (duty cycle) của tín hiệu PWM được tính thế nào?",
+     "options": [
+      "Chu kỳ chia cho thời gian ở mức cao",
+      "Tần số nhân với điện áp",
+      "Thời gian ở mức thấp chia cho thời gian ở mức cao",
+      "Thời gian ở mức cao chia cho chu kỳ"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Duty = Ton / T."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Timer 72 MHz, PSC = 71, ARR = 999. Tần số PWM là bao nhiêu?",
+     "options": [
+      "72 kHz",
+      "1 kHz",
+      "100 Hz",
+      "10 kHz"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "72 MHz / (72 x 1000) = 1 kHz."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "PWM chế độ đếm lên với ARR = 999 và CCR = 250. Duty cycle xấp xỉ bao nhiêu?",
+     "options": [
+      "20%",
+      "75%",
+      "25%",
+      "2,5%"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "CCR/(ARR+1) = 250/1000 = 25%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nguồn 5 V, tín hiệu PWM duty 40% điều khiển tải qua transistor đóng ngắt. Điện áp trung bình trên tải xấp xỉ bao nhiêu?",
+     "options": [
+      "2 V",
+      "0,4 V",
+      "3 V",
+      "5 V"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "5 V x 0,4 = 2 V."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mạch cầu H (H-bridge) dùng để làm gì?",
+     "options": [
+      "Chuyển đổi analog sang số",
+      "Lọc nhiễu tín hiệu PWM",
+      "Đảo chiều dòng qua động cơ DC để đổi chiều quay",
+      "Tạo xung clock cho CPU"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Cầu H cho phép cấp điện áp hai chiều lên động cơ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Diode flyback (diode bảo vệ) mắc song song với cuộn dây/động cơ có tác dụng gì?",
+     "options": [
+      "Tăng tốc độ quay",
+      "Chuyển dòng xoay chiều thành một chiều",
+      "Giảm tần số PWM",
+      "Triệt tiêu điện áp cảm ứng ngược khi ngắt dòng, bảo vệ transistor"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Dòng cuộn cảm khép kín qua diode, tránh xung điện áp cao."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Servo RC tiêu chuẩn có chu kỳ 20 ms. Xung điều khiển rộng 1,5 ms thường tương ứng vị trí nào?",
+     "options": [
+      "Góc nhỏ nhất",
+      "Vị trí giữa",
+      "Góc lớn nhất",
+      "Servo ngừng cấp điện"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Dải 1-2 ms, 1,5 ms là trung tâm."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thời gian chết (dead time) trong cầu H để làm gì?",
+     "options": [
+      "Tránh hai transistor cùng nhánh dẫn đồng thời gây ngắn mạch nguồn (shoot-through)",
+      "Tăng độ rộng xung",
+      "Giảm số bit của timer",
+      "Đồng bộ UART"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Dead time chèn khoảng nghỉ giữa lúc tắt và bật transistor đối nghịch."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Động cơ bước có góc bước 1,8 độ. Cần bao nhiêu bước để quay một vòng?",
+     "options": [
+      "180",
+      "360",
+      "100",
+      "200"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "360 / 1,8 = 200."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Vì sao không nên nối động cơ DC công suất trực tiếp vào chân GPIO?",
+     "options": [
+      "GPIO không xuất được mức cao",
+      "Dòng yêu cầu vượt khả năng chân GPIO; cần transistor hoặc driver",
+      "Động cơ chỉ chạy bằng tín hiệu analog",
+      "GPIO không có điện trở"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Chân GPIO chỉ cấp được vài chục mA."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Timer đếm với tick 1 µs để tạo servo 50 Hz. Giá trị ARR và CCR cho xung 1,5 ms là bao nhiêu?",
+     "options": [
+      "ARR = 19999, CCR = 1500",
+      "ARR = 999, CCR = 150",
+      "ARR = 20000, CCR = 15",
+      "ARR = 1999, CCR = 1500"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Chu kỳ 20000 tick nên ARR = 19999; xung 1500 µs nên CCR = 1500."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Encoder 600 xung/vòng. Đếm được 3000 xung trong 0,5 s. Tốc độ quay là bao nhiêu?",
+     "options": [
+      "300 vòng/phút",
+      "6000 vòng/phút",
+      "600 vòng/phút",
+      "10 vòng/phút"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "3000/600 = 5 vòng trong 0,5 s, tức 10 vòng/s = 600 vòng/phút."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thành phần tích phân (I) trong bộ điều khiển PID chủ yếu để làm gì?",
+     "options": [
+      "Dự đoán sai số tương lai",
+      "Giảm sai số xác lập (sai số tĩnh)",
+      "Tăng tần số PWM",
+      "Lọc nhiễu đo đạc"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Tích phân cộng dồn sai số nên triệt tiêu sai số tĩnh."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nếu tần số PWM điều khiển LED quá thấp (ví dụ vài hertz) thì hiện tượng gì xảy ra?",
+     "options": [
+      "LED sáng đều hơn",
+      "Điện áp trung bình tăng lên",
+      "Timer ngừng hoạt động",
+      "Mắt nhìn thấy LED nhấp nháy"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Dưới ngưỡng nhìn thấy (khoảng 100 Hz) có thể thấy nhấp nháy."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những lợi ích nào của PWM khi điều khiển công suất tải? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Transistor chỉ đóng hoặc ngắt nên tổn hao thấp",
+      "Điều chỉnh công suất trung bình bằng duty cycle",
+      "Không cần bộ định thời",
+      "Không bao giờ gây nhiễu điện từ"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "PWM dùng chế độ đóng ngắt hiệu suất cao nhưng vẫn cần timer."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những thành phần nào phù hợp trong mạch điều khiển động cơ DC từ vi điều khiển? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Cầu H hoặc MOSFET driver",
+      "Diode bảo vệ",
+      "Nguồn động cơ riêng, nối chung đất với MCU",
+      "Nối động cơ thẳng vào GPIO",
+      "Bỏ qua tụ lọc nguồn"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Cần driver, diode bảo vệ và chung đất; nối thẳng GPIO là sai."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những tham số nào mô tả một tín hiệu PWM? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Tần số",
+      "Duty cycle",
+      "Phân cực (polarity)",
+      "Baud rate",
+      "Địa chỉ I2C"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Baud rate và địa chỉ I2C không thuộc PWM."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Với duty cycle 100%, đầu ra PWM luôn ở mức cao.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Ton bằng cả chu kỳ nên đầu ra luôn mức cao."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Muốn đảo chiều quay động cơ DC chổi than chỉ cần tăng duty cycle của PWM.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Đổi chiều cần đảo cực điện áp, ví dụ bằng cầu H."
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "topic": "DMA và tổ chức bộ nhớ",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "DMA có vai trò chính nào?",
+     "options": [
+      "Chuyển dữ liệu giữa ngoại vi và bộ nhớ mà không cần CPU can thiệp từng byte",
+      "Thực hiện các phép tính số học thay CPU",
+      "Tạo xung nhịp hệ thống",
+      "Lưu mã chương trình"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "DMA giải phóng CPU khỏi việc sao chép dữ liệu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đặc điểm nào đúng với bộ nhớ Flash?",
+     "options": [
+      "Mất dữ liệu khi tắt nguồn",
+      "Chỉ dùng làm ngăn xếp",
+      "Không mất dữ liệu khi tắt nguồn, thường dùng lưu mã chương trình",
+      "Có thể ghi vô hạn lần mỗi byte"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Flash là bộ nhớ không bay hơi."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đặc điểm nào đúng với SRAM?",
+     "options": [
+      "Giữ dữ liệu khi tắt nguồn",
+      "Truy cập nhanh, mất dữ liệu khi mất nguồn",
+      "Chỉ ghi được một lần",
+      "Dùng lưu firmware vĩnh viễn"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "SRAM là bộ nhớ khả biến."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo bản đồ bộ nhớ chuẩn của Cortex-M, vùng SRAM bắt đầu từ địa chỉ nào?",
+     "options": [
+      "0x00000000",
+      "0x40000000",
+      "0xE0000000",
+      "0x20000000"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "SRAM từ 0x20000000; Code ở 0x0; ngoại vi ở 0x40000000."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo bản đồ bộ nhớ chuẩn Cortex-M, vùng ngoại vi bắt đầu từ địa chỉ nào?",
+     "options": [
+      "0x20000000",
+      "0x40000000",
+      "0x60000000",
+      "0x00000000"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Vùng Peripheral là 0x40000000 - 0x5FFFFFFF."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Ngăn xếp (stack) trên Cortex-M phát triển theo hướng nào?",
+     "options": [
+      "Từ địa chỉ cao xuống địa chỉ thấp",
+      "Từ địa chỉ thấp lên địa chỉ cao",
+      "Luôn cố định, không thay đổi",
+      "Theo thứ tự ngẫu nhiên"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Ngăn xếp kiểu full descending: SP giảm khi push."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Vấn đề điển hình khi dùng cấp phát động (heap) lâu dài trong hệ nhúng là gì?",
+     "options": [
+      "Làm tăng tốc độ Flash",
+      "Làm mất cờ ngắt",
+      "Tự động đóng ngoại vi",
+      "Phân mảnh bộ nhớ và nguy cơ hết bộ nhớ"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Cấp phát và giải phóng nhiều lần gây phân mảnh heap."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong chương trình C nhúng, biến toàn cục chưa khởi tạo được đặt ở phân vùng nào?",
+     "options": [
+      "Phần .text",
+      "Phần .rodata",
+      "Phần .bss",
+      "Phần .vectors"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": ".bss chứa biến toàn cục/tĩnh chưa khởi tạo hoặc bằng 0."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Vùng RAM bắt đầu tại 0x20000000 có kích thước 64 KB. Địa chỉ byte cuối cùng của vùng là bao nhiêu?",
+     "options": [
+      "0x2000FFFF",
+      "0x20010000",
+      "0x2000FFFE",
+      "0x2001FFFF"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "64 KB = 0x10000 byte nên địa chỉ cuối là 0x20000000 + 0xFFFF."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "DMA ở chế độ circular (vòng) thường dùng trong tình huống nào?",
+     "options": [
+      "Ghi chương trình vào Flash một lần",
+      "Sao chép tập tin lớn một lần",
+      "Thu nhận liên tục dữ liệu ADC vào bộ đệm tự nạp lại",
+      "Tắt ngắt toàn cục"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Circular tự nạp lại số lượng và địa chỉ khi hết bộ đệm."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "DMA lấy 100 mẫu ADC 16 bit vào bộ đệm. Bộ đệm cần tối thiểu bao nhiêu byte?",
+     "options": [
+      "100 byte",
+      "400 byte",
+      "1600 byte",
+      "200 byte"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Mỗi mẫu 2 byte nên 100 x 2 = 200 byte."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tràn ngăn xếp (stack overflow) có thể gây hậu quả nào?",
+     "options": [
+      "Làm tăng dung lượng Flash",
+      "Ghi đè dữ liệu khác hoặc gây lỗi hard fault",
+      "Tự động giải phóng heap",
+      "Làm timer chạy nhanh hơn"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Ngăn xếp lấn sang vùng khác làm hỏng dữ liệu hoặc gây lỗi."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "DMA chế độ memory-to-memory dùng để làm gì?",
+     "options": [
+      "Sao chép khối dữ liệu giữa hai vùng nhớ mà không dùng CPU",
+      "Truyền dữ liệu UART",
+      "Đo điện áp analog",
+      "Tạo xung PWM"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Chế độ này chuyển dữ liệu giữa vùng nhớ này sang vùng khác."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những lợi ích nào của DMA? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Giảm tải cho CPU",
+      "Tăng thông lượng truyền dữ liệu",
+      "Tăng dung lượng Flash",
+      "Thay thế hoàn toàn bộ điều khiển ngắt NVIC"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "DMA không làm tăng Flash và không thay NVIC."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những loại bộ nhớ nào giữ dữ liệu khi mất nguồn? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Flash",
+      "EEPROM",
+      "SRAM",
+      "Thanh ghi lõi CPU"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "Flash và EEPROM là bộ nhớ không bay hơi."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những vùng nào thường nằm trong RAM khi chương trình chạy? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Stack",
+      "Heap",
+      "Phần .bss",
+      "Phần .text (mã lệnh)",
+      "Phần .rodata"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": ".text và .rodata thường nằm ở Flash."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "DMA cho phép CPU thực hiện tác vụ khác trong khi dữ liệu đang được chuyển.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "DMA là bộ điều khiển riêng truyền dữ liệu độc lập."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Trên Cortex-M, ngăn xếp phát triển từ địa chỉ thấp lên địa chỉ cao.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Ngăn xếp phát triển xuống địa chỉ thấp."
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "topic": "Hệ điều hành thời gian thực (RTOS)",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đặc trưng quan trọng nhất của hệ điều hành thời gian thực (RTOS) là gì?",
+     "options": [
+      "Giao diện đồ họa đẹp",
+      "Dung lượng lưu trữ rất lớn",
+      "Đáp ứng trong thời hạn xác định (tính tất định)",
+      "Luôn chạy nhanh nhất có thể"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "RTOS cần đảm bảo thời gian phản hồi dự đoán được."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trạng thái nào KHÔNG thuộc các trạng thái điển hình của một task trong FreeRTOS?",
+     "options": [
+      "Running",
+      "Ready",
+      "Blocked",
+      "Compiled"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Các trạng thái gồm Running, Ready, Blocked, Suspended."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bộ lập lịch preemptive theo ưu tiên cố định chọn task nào chạy?",
+     "options": [
+      "Task có ưu tiên cao nhất đang ở trạng thái Ready",
+      "Task được tạo đầu tiên",
+      "Task có stack lớn nhất",
+      "Task tạo ra gần nhất"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Task ưu tiên cao sẵn sàng sẽ giành CPU."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mutex trong RTOS chủ yếu dùng để làm gì?",
+     "options": [
+      "Truyền chuỗi dữ liệu giữa các task",
+      "Bảo vệ tài nguyên dùng chung, chỉ một task truy cập tại một thời điểm",
+      "Tạo tick hệ thống",
+      "Cấp phát ngăn xếp cho task"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Mutex đảm bảo loại trừ tương hỗ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Semaphore nhị phân thường dùng làm gì giữa ISR và task?",
+     "options": [
+      "Cấp phát bộ nhớ động",
+      "Đo thời gian thực thi",
+      "Thay thế bộ lập lịch",
+      "Đồng bộ hóa: ISR báo sự kiện để task xử lý tiếp"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "ISR give semaphore, task đang chờ sẽ được đánh thức."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hiện tượng đảo ngược ưu tiên (priority inversion) là gì?",
+     "options": [
+      "Task ưu tiên cao bị chặn vì task ưu tiên thấp đang giữ tài nguyên cần dùng",
+      "Hai task có cùng ưu tiên chạy luân phiên",
+      "ISR chạy lâu hơn task",
+      "Task ưu tiên thấp chạy mãi không dừng"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Cơ chế kế thừa ưu tiên (priority inheritance) giúp giảm vấn đề."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hai task giữ mutex A và B, mỗi task chờ mutex còn lại. Hiện tượng này gọi là gì?",
+     "options": [
+      "Race condition",
+      "Starvation do ưu tiên",
+      "Deadlock (bế tắc)",
+      "Stack overflow"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Chờ vòng tròn dẫn đến cả hai không tiến triển."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hàng đợi (queue) trong RTOS dùng để làm gì?",
+     "options": [
+      "Lưu mã chương trình vào Flash",
+      "Truyền dữ liệu an toàn giữa các task hoặc giữa ISR và task",
+      "Thay thế bảng vector ngắt",
+      "Tăng tần số xung nhịp CPU"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Queue là cơ chế giao tiếp theo FIFO giữa các thực thể."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Gọi vTaskDelay() trong FreeRTOS làm task chuyển sang trạng thái nào?",
+     "options": [
+      "Suspended vĩnh viễn",
+      "Blocked trong khoảng thời gian chỉ định",
+      "Running với ưu tiên thấp hơn",
+      "Bị xóa"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Task bị chặn đến khi hết số tick yêu cầu rồi quay lại Ready."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tick của RTOS đặt 1 kHz. vTaskDelay(100) làm task chờ bao lâu?",
+     "options": [
+      "100 ms",
+      "100 µs",
+      "1 ms",
+      "10 ms"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Mỗi tick là 1 ms nên 100 tick là 100 ms."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Chuyển ngữ cảnh (context switch) bao gồm việc gì?",
+     "options": [
+      "Xóa toàn bộ RAM",
+      "Khởi động lại vi điều khiển",
+      "Đổi tần số PLL",
+      "Lưu thanh ghi của task hiện tại và nạp thanh ghi của task kế tiếp"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Trạng thái CPU của mỗi task được lưu/khôi phục."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Vì sao mỗi task trong RTOS cần ngăn xếp riêng?",
+     "options": [
+      "Để tăng dung lượng Flash",
+      "Để dùng chung với mọi task",
+      "Để lưu biến cục bộ, địa chỉ trả về và ngữ cảnh riêng của task",
+      "Để tạo ngắt mới"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Mỗi task chạy độc lập nên cần ngăn xếp riêng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hệ thống thời gian thực cứng (hard real-time) khác mềm ở điểm nào?",
+     "options": [
+      "Luôn chạy trên CPU nhanh hơn",
+      "Không dùng ngắt",
+      "Trễ quá thời hạn được coi là lỗi nghiêm trọng, có thể gây hậu quả an toàn",
+      "Không có thời hạn"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Hard real-time không chấp nhận vi phạm deadline."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những cơ chế nào được RTOS dùng để đồng bộ hoặc giao tiếp giữa các task? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Queue",
+      "Semaphore",
+      "Mutex",
+      "Linker script"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Linker script là công cụ biên dịch, không phải cơ chế RTOS."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những cách nào giúp tránh deadlock? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Luôn lấy mutex theo thứ tự cố định",
+      "Dùng thời gian chờ (timeout) khi lấy mutex",
+      "Giữ mutex càng lâu càng tốt",
+      "Cho task ưu tiên thấp chờ vô hạn"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "Thứ tự cố định và timeout ngăn chờ vòng tròn."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Điều nào đúng khi dùng RTOS (ví dụ FreeRTOS) trong ISR? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Dùng các API có hậu tố FromISR",
+      "Không gọi hàm chặn như vTaskDelay",
+      "Có thể gọi vTaskDelay để chờ",
+      "Có thể chờ vô hạn trên queue"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "ISR không được block và phải dùng API dành cho ISR."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Bộ lập lịch preemptive có thể chuyển CPU khỏi task đang chạy khi có task ưu tiên cao hơn sẵn sàng.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Đó là bản chất của lập lịch preemptive."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Semaphore nhị phân hỗ trợ cơ chế kế thừa ưu tiên giống mutex.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Kế thừa ưu tiên là tính năng của mutex, không phải semaphore nhị phân."
+    }
+   ]
+  }
+ ]
+}

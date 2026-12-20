@@ -1,0 +1,2174 @@
+{
+ "code": "INT3401",
+ "weeks": [
+  {
+   "week": 1,
+   "topic": "Tác tử và tìm kiếm mù",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tác tử (agent) trong trí tuệ nhân tạo được định nghĩa là gì?",
+     "options": [
+      "Chương trình chỉ lưu trữ và truy xuất cơ sở dữ liệu tri thức",
+      "Thuật toán sắp xếp dữ liệu đầu vào theo thứ tự ưu tiên",
+      "Thực thể nhận biết môi trường qua cảm biến (sensor) và tác động lên môi trường qua cơ cấu chấp hành (actuator)",
+      "Phần cứng dùng để thực hiện các phép tính số học nhanh"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Tác tử là thực thể cảm nhận môi trường qua cảm biến và hành động qua cơ cấu chấp hành."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mô tả PEAS của một tác tử gồm những thành phần nào?",
+     "options": [
+      "Thước đo hiệu năng, Môi trường, Cơ cấu chấp hành, Cảm biến",
+      "Thước đo hiệu năng, Mục tiêu, Hàm đánh giá, Cảm biến",
+      "Tri giác, Môi trường, Thuật toán, Trạng thái",
+      "Kế hoạch, Quan sát, Hành động, Phần thưởng"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "PEAS = Performance measure, Environment, Actuators, Sensors."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Môi trường được gọi là xác định (deterministic) khi nào?",
+     "options": [
+      "Tác tử quan sát được toàn bộ trạng thái của môi trường",
+      "Môi trường không thay đổi khi tác tử đang suy nghĩ",
+      "Số trạng thái của môi trường là hữu hạn",
+      "Trạng thái kế tiếp hoàn toàn được xác định bởi trạng thái hiện tại và hành động của tác tử"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Tính xác định nói về việc kết quả hành động không chứa yếu tố ngẫu nhiên."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuật toán tìm kiếm theo chiều rộng (BFS) quản lý biên (frontier) bằng cấu trúc dữ liệu nào?",
+     "options": [
+      "Ngăn xếp LIFO",
+      "Hàng đợi FIFO",
+      "Hàng đợi ưu tiên theo chi phí đường đi g(n)",
+      "Bảng băm không có thứ tự"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "BFS mở rộng nút nông nhất trước nên dùng hàng đợi vào trước ra trước."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tìm kiếm theo chiều sâu (DFS) quản lý biên bằng cấu trúc dữ liệu nào?",
+     "options": [
+      "Hàng đợi FIFO",
+      "Hàng đợi ưu tiên theo giá trị heuristic h(n)",
+      "Ngăn xếp LIFO",
+      "Danh sách liên kết được sắp xếp theo độ sâu tăng dần"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "DFS luôn mở rộng nút sâu nhất mới sinh ra, tương ứng với ngăn xếp (hoặc đệ quy)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Với hệ số nhánh b và lời giải nông nhất ở độ sâu d, độ phức tạp thời gian của BFS là gì?",
+     "options": [
+      "O(b^d)",
+      "O(b·d)",
+      "O(d^b)",
+      "O(b + d)"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "BFS sinh khoảng 1 + b + b^2 + ... + b^d nút, tức O(b^d)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tìm kiếm chi phí đồng nhất (UCS) luôn mở rộng nút nào trong biên?",
+     "options": [
+      "Nút nằm sâu nhất trong biên",
+      "Nút có giá trị heuristic h(n) nhỏ nhất",
+      "Nút được thêm vào biên sớm nhất",
+      "Nút có chi phí đường đi g(n) nhỏ nhất"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "UCS dùng hàng đợi ưu tiên theo g(n) nên đảm bảo tối ưu khi chi phí bước dương."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "BFS đảm bảo tìm được lời giải tối ưu (ít bước nhất, cũng là chi phí thấp nhất) trong điều kiện nào?",
+     "options": [
+      "Mọi hành động có chi phí khác nhau và dương",
+      "Mọi hành động có chi phí bằng nhau",
+      "Hệ số nhánh b bằng 1",
+      "Có hàm heuristic chấp nhận được"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Khi chi phí bước bằng nhau, nút nông nhất cũng là nút có chi phí thấp nhất."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Ưu điểm nổi bật của tìm kiếm sâu dần (IDS) so với BFS và DFS là gì?",
+     "options": [
+      "Luôn duyệt ít nút hơn cả BFS lẫn DFS",
+      "Không cần lưu bất kỳ nút nào trong bộ nhớ",
+      "Dùng bộ nhớ O(b·d) như DFS nhưng vẫn đầy đủ và tối ưu (khi chi phí bước bằng nhau) như BFS",
+      "Tối ưu ngay cả khi chi phí bước khác nhau"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "IDS lặp DFS với giới hạn sâu tăng dần, kết hợp ưu điểm bộ nhớ của DFS và tính tối ưu của BFS."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hệ số nhánh b = 3. Khi BFS đã sinh đầy đủ các nút đến độ sâu 2 (gồm cả nút gốc), tổng số nút là bao nhiêu?",
+     "options": [
+      "13",
+      "9",
+      "12",
+      "27"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "1 + 3 + 9 = 13."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Môi trường nào sau đây quan sát được từng phần (partially observable)?",
+     "options": [
+      "Chơi cờ vua",
+      "Giải bài toán 8-puzzle",
+      "Giải Sudoku",
+      "Lái xe taxi trong thành phố"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Xe taxi không thể thấy hết các xe, người đi bộ và tình huống ngoài tầm cảm biến."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tác tử phản xạ đơn giản (simple reflex agent) chọn hành động dựa trên điều gì?",
+     "options": [
+      "Toàn bộ lịch sử tri giác và mô hình môi trường",
+      "Chỉ tri giác hiện tại, thông qua các luật điều kiện–hành động",
+      "Hàm lợi ích (utility) được tối đa hoá kỳ vọng",
+      "Kế hoạch hành động tìm được bằng thuật toán tìm kiếm"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Tác tử phản xạ đơn giản chỉ ánh xạ tri giác hiện tại sang hành động."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thành phần nào KHÔNG thuộc định nghĩa chuẩn của một bài toán tìm kiếm?",
+     "options": [
+      "Trạng thái ban đầu",
+      "Phép kiểm tra đích",
+      "Hàm heuristic h(n) ước lượng chi phí đến đích",
+      "Hàm chi phí đường đi"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Bài toán tìm kiếm gồm trạng thái đầu, hành động, mô hình chuyển trạng thái, kiểm tra đích và chi phí; heuristic chỉ dùng ở tìm kiếm có thông tin."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một thuật toán tìm kiếm được gọi là đầy đủ (complete) khi nào?",
+     "options": [
+      "Luôn tìm được lời giải có chi phí thấp nhất",
+      "Chỉ duyệt mỗi trạng thái đúng một lần",
+      "Luôn tìm được một lời giải nếu lời giải tồn tại",
+      "Chỉ dùng bộ nhớ tuyến tính theo độ sâu"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Tính đầy đủ nghĩa là đảm bảo tìm ra lời giải khi có."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những thuật toán nào sau đây là tìm kiếm mù (uninformed search)? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Tìm kiếm chi phí đồng nhất (UCS)",
+      "BFS",
+      "DFS",
+      "Tìm kiếm tham lam tốt nhất đầu tiên (greedy best-first)",
+      "A*"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Tìm kiếm mù không dùng heuristic; A* và greedy best-first là tìm kiếm có thông tin."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những phát biểu nào đúng về BFS (hệ số nhánh hữu hạn)? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Là thuật toán đầy đủ (complete)",
+      "Tối ưu khi chi phí mọi bước bằng nhau",
+      "Cần hàm heuristic để đảm bảo tính đầy đủ",
+      "Cần bộ nhớ cỡ O(b^d), tăng theo hàm mũ",
+      "Chỉ cần bộ nhớ cỡ O(b·d)"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "BFS đầy đủ, tối ưu với chi phí bước bằng nhau nhưng tốn bộ nhớ mũ."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những môi trường nào sau đây là rời rạc (discrete)? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Điều khiển nhiệt độ lò phản ứng hoá học",
+      "Chơi cờ vua",
+      "Giải bài toán 8-puzzle",
+      "Lái xe taxi trên đường phố"
+     ],
+     "correct": [
+      1,
+      2
+     ],
+     "explanation": "Cờ vua và 8-puzzle có số trạng thái và hành động hữu hạn, rời rạc; lái xe và điều khiển nhiệt độ có trạng thái liên tục."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "DFS dạng tìm kiếm cây (không kiểm tra trạng thái lặp) luôn tìm được lời giải nếu lời giải tồn tại trong không gian trạng thái hữu hạn có chu trình.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Không kiểm tra lặp, DFS có thể đi vòng quanh chu trình mãi mà không tìm được lời giải."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Khi mọi hành động có chi phí bằng nhau, UCS mở rộng các nút theo thứ tự độ sâu không giảm, giống BFS.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Chi phí g(n) tỉ lệ với độ sâu nên UCS mở rộng nút theo độ sâu tăng dần như BFS."
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "topic": "Tìm kiếm heuristic A*",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hàm đánh giá của thuật toán A* được tính theo công thức nào?",
+     "options": [
+      "f(n) = g(n) + h(n)",
+      "f(n) = h(n)",
+      "f(n) = g(n) − h(n)",
+      "f(n) = g(n) × h(n)"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "A* kết hợp chi phí đã đi g(n) và ước lượng còn lại h(n)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Heuristic chấp nhận được (admissible) là heuristic có tính chất nào?",
+     "options": [
+      "Luôn đúng bằng chi phí thực tế đến đích",
+      "Không bao giờ đánh giá thấp hơn chi phí thực tế đến đích",
+      "Chỉ nhận giá trị nguyên không âm",
+      "Không bao giờ đánh giá cao hơn chi phí thực tế thấp nhất đến đích, tức h(n) ≤ h*(n)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Admissible nghĩa là không đánh giá quá chi phí thật."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tìm kiếm tham lam tốt nhất đầu tiên (greedy best-first search) sắp xếp biên theo hàm nào?",
+     "options": [
+      "f(n) = g(n)",
+      "f(n) = h(n)",
+      "f(n) = g(n) + h(n)",
+      "f(n) = g(n) + 2·h(n)"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Greedy chỉ dựa vào ước lượng h(n) đến đích."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Heuristic h được gọi là nhất quán (consistent) khi thoả điều kiện nào, với n' là nút kế tiếp của n qua hành động a?",
+     "options": [
+      "h(n) ≥ c(n, a, n') + h(n')",
+      "h(n) = c(n, a, n')",
+      "h(n) ≤ c(n, a, n') + h(n')",
+      "h(n') ≤ h(n) − 2·c(n, a, n')"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Đây là bất đẳng thức tam giác cho heuristic."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A* dạng tìm kiếm cây (tree search) đảm bảo tối ưu khi heuristic có tính chất nào?",
+     "options": [
+      "Chấp nhận được (admissible)",
+      "Luôn dương với mọi nút",
+      "Đơn điệu giảm theo độ sâu",
+      "Bằng chi phí g(n) tại mọi nút"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Điều kiện admissible đủ để A* tree search cho lời giải tối ưu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong 8-puzzle, vì sao heuristic 'số ô sai vị trí' là chấp nhận được?",
+     "options": [
+      "Vì nó luôn bằng đúng số bước tối thiểu để giải",
+      "Vì nó luôn nhỏ hơn 5 với mọi cấu hình",
+      "Vì nó chỉ đếm các ô nằm ở hàng đầu tiên",
+      "Mỗi ô sai vị trí cần ít nhất một bước di chuyển, nên giá trị không vượt chi phí thực"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Mỗi ô sai vị trí cần ít nhất 1 bước nên h không lớn hơn chi phí thật."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Heuristic khoảng cách Manhattan trội hơn (dominates) heuristic số ô sai vị trí trong 8-puzzle. Điều này có nghĩa gì với A*?",
+     "options": [
+      "A* dùng Manhattan có thể cho lời giải kém tối ưu hơn",
+      "A* dùng Manhattan thường mở rộng không nhiều nút hơn A* dùng số ô sai vị trí",
+      "A* dùng Manhattan không cần lưu biên",
+      "A* dùng Manhattan luôn mở rộng đúng số nút bằng nhau"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Heuristic admissible lớn hơn (sát chi phí thật hơn) giúp A* mở rộng ít nút hơn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trên lưới, từ ô (1,1) đến đích (4,5) và chỉ đi theo 4 hướng, khoảng cách Manhattan là bao nhiêu?",
+     "options": [
+      "5",
+      "12",
+      "7",
+      "4"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "|4−1| + |5−1| = 3 + 4 = 7."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nút n có g = 5, h = 3; nút m có g = 2, h = 7. A* sẽ mở rộng nút nào trước và vì sao?",
+     "options": [
+      "Nút n, vì f(n) = 8 nhỏ hơn f(m) = 9",
+      "Nút m, vì g(m) nhỏ hơn g(n)",
+      "Nút n, vì h(n) nhỏ hơn h(m) và f(n) = 15",
+      "Nút m, vì f(m) = 5 nhỏ hơn f(n) = 8"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "A* chọn nút có f nhỏ nhất: f(n) = 5+3 = 8, f(m) = 2+7 = 9."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nếu đặt h(n) = 0 với mọi nút, A* trở thành thuật toán nào?",
+     "options": [
+      "Tìm kiếm theo chiều sâu",
+      "Tìm kiếm tham lam tốt nhất đầu tiên",
+      "Tìm kiếm sâu dần",
+      "Tìm kiếm chi phí đồng nhất (UCS)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Khi h = 0 thì f(n) = g(n), đúng là UCS."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nhược điểm chính của A* trong thực tế là gì?",
+     "options": [
+      "Không tìm được lời giải tối ưu dù heuristic tốt",
+      "Phải lưu nhiều nút trong bộ nhớ nên thường hết bộ nhớ trước khi hết thời gian",
+      "Không dùng được cho bài toán tìm đường",
+      "Cần heuristic bằng đúng chi phí thật"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Độ phức tạp bộ nhớ của A* thường theo hàm mũ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "IDA* (A* sâu dần) giảm yêu cầu bộ nhớ bằng cách nào?",
+     "options": [
+      "Chỉ giữ một nút duy nhất trong biên",
+      "Loại bỏ hoàn toàn hàm g(n)",
+      "Dùng DFS giới hạn theo ngưỡng giá trị f và tăng ngưỡng dần",
+      "Chuyển sang dùng hàng đợi FIFO"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "IDA* lặp DFS với ngưỡng cắt theo f nên bộ nhớ tuyến tính theo độ sâu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong bài toán tìm đường trên bản đồ đường bộ, heuristic nào chắc chắn KHÔNG chấp nhận được?",
+     "options": [
+      "h(n) = 1,5 × chi phí thực tối ưu từ n đến đích (khi chi phí này dương)",
+      "h(n) = khoảng cách đường chim bay tới đích",
+      "h(n) = 0",
+      "h(n) = một nửa khoảng cách đường chim bay tới đích"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "1,5 × h* lớn hơn chi phí thật nên đánh giá quá cao."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Vì sao greedy best-first search có thể không cho lời giải tối ưu?",
+     "options": [
+      "Vì nó dùng hàng đợi FIFO",
+      "Vì nó chỉ mở rộng các nút ở độ sâu lẻ",
+      "Vì nó luôn dùng heuristic không chấp nhận được",
+      "Vì nó bỏ qua chi phí đã đi g(n) khi chọn nút để mở rộng"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Chỉ dựa vào h(n) có thể dẫn đến con đường rẻ ở đầu nhưng đắt về tổng."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Phát biểu nào đúng về heuristic nhất quán (consistent)? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Mọi heuristic nhất quán đều chấp nhận được (với h(đích) = 0)",
+      "Heuristic nhất quán phải bằng chi phí thực tế h*(n)",
+      "Với heuristic nhất quán, A* dạng tìm kiếm đồ thị vẫn tối ưu",
+      "Mọi heuristic chấp nhận được đều nhất quán",
+      "Dọc theo một đường đi, giá trị f không giảm"
+     ],
+     "correct": [
+      0,
+      2,
+      4
+     ],
+     "explanation": "Nhất quán suy ra admissible và f không giảm; điều ngược lại không đúng."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những thuật toán nào sau đây là tìm kiếm có thông tin (informed search)? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "IDA*",
+      "Tìm kiếm theo chiều rộng (BFS)",
+      "A*",
+      "Tìm kiếm sâu dần (IDS)",
+      "Tìm kiếm tham lam tốt nhất đầu tiên"
+     ],
+     "correct": [
+      0,
+      2,
+      4
+     ],
+     "explanation": "A*, greedy và IDA* dùng heuristic; BFS và IDS là tìm kiếm mù."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những cách nào giúp xây dựng heuristic chấp nhận được? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Dùng cơ sở dữ liệu mẫu (pattern database)",
+      "Thay h(n) bằng chi phí đã đi g(n)",
+      "Giải bài toán đã nới lỏng ràng buộc (relaxed problem)",
+      "Cộng thêm một hằng số dương tuỳ ý vào chi phí ước lượng"
+     ],
+     "correct": [
+      0,
+      2
+     ],
+     "explanation": "Nới lỏng ràng buộc và pattern database cho cận dưới của chi phí thật."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Nếu h1 và h2 đều là heuristic chấp nhận được thì max(h1, h2) cũng chấp nhận được.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Cả hai đều không vượt chi phí thật nên giá trị lớn hơn trong hai cũng không vượt."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Greedy best-first search luôn cho lời giải tối ưu nếu heuristic chấp nhận được.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Greedy bỏ qua g(n) nên vẫn có thể chọn đường không tối ưu dù heuristic admissible."
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "topic": "Hồi quy tuyến tính",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hồi quy tuyến tính (linear regression) giải quyết loại bài toán nào?",
+     "options": [
+      "Phân chia dữ liệu thành các nhóm chưa có nhãn",
+      "Dự đoán một đại lượng đầu ra liên tục từ các đặc trưng đầu vào",
+      "Dự đoán nhãn rời rạc thuộc một tập lớp cho trước",
+      "Tìm chuỗi hành động tối ưu trong môi trường"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Hồi quy dự đoán giá trị số liên tục."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hàm mất mát nào thường được dùng khi huấn luyện hồi quy tuyến tính bằng bình phương tối thiểu?",
+     "options": [
+      "Cross-entropy",
+      "Hinge loss",
+      "Sai số bình phương trung bình (MSE)",
+      "Độ chính xác (accuracy)"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Bình phương tối thiểu cực tiểu hoá tổng bình phương sai số."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mô hình hồi quy ŷ = w0 + w1·x khớp hoàn hảo các điểm (1,2), (2,4), (3,6). Dự đoán tại x = 5 là bao nhiêu?",
+     "options": [
+      "10",
+      "8",
+      "12",
+      "11"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Các điểm nằm trên y = 2x (w0 = 0, w1 = 2) nên ŷ(5) = 10."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Giá trị thực y = (3, 5, 7), dự đoán ŷ = (2, 5, 9). MSE bằng bao nhiêu?",
+     "options": [
+      "5",
+      "1",
+      "2,5",
+      "5/3 ≈ 1,67"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Sai số là −1, 0, 2 → bình phương 1, 0, 4, tổng 5, chia 3 mẫu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công thức cập nhật của hạ gradient (gradient descent) cho tham số w với tốc độ học α là gì?",
+     "options": [
+      "w := w + α · ∂J/∂w",
+      "w := w − α · ∂J/∂w",
+      "w := w − α · J",
+      "w := α · ∂J/∂w"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Đi ngược hướng gradient để giảm hàm mất mát J."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nếu chọn tốc độ học α quá lớn khi dùng hạ gradient thì điều gì thường xảy ra?",
+     "options": [
+      "Hội tụ nhanh nhưng luôn tới cực tiểu toàn cục",
+      "Mô hình chắc chắn bị underfitting",
+      "Hàm mất mát dao động hoặc phân kỳ, không hội tụ",
+      "Gradient tự động bằng 0"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Bước nhảy quá lớn làm vượt qua điểm cực tiểu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nghiệm dạng đóng (phương trình chuẩn, normal equation) của hồi quy tuyến tính là gì?",
+     "options": [
+      "w = (XᵀX)^(−1) Xᵀ y",
+      "w = X (XᵀX)^(−1) y",
+      "w = (XXᵀ) y",
+      "w = Xᵀ y − X"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Đặt gradient của MSE bằng 0 cho XᵀX w = Xᵀ y."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hệ số xác định R² = 0,9 trên tập kiểm tra có ý nghĩa gì?",
+     "options": [
+      "Mô hình dự đoán đúng 90% số mẫu",
+      "Sai số trung bình bằng 0,9 đơn vị",
+      "90% các đặc trưng có ý nghĩa thống kê",
+      "Mô hình giải thích được khoảng 90% phương sai của biến đầu ra"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "R² là tỉ lệ phương sai được mô hình giải thích."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Dấu hiệu của quá khớp (overfitting) là gì?",
+     "options": [
+      "Sai số cao trên cả tập huấn luyện lẫn kiểm tra",
+      "Sai số trên tập huấn luyện rất thấp nhưng sai số trên tập kiểm tra cao",
+      "Sai số trên tập kiểm tra thấp hơn tập huấn luyện nhiều",
+      "Sai số huấn luyện không đổi qua các epoch"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Mô hình ghi nhớ nhiễu của tập huấn luyện nên tổng quát hoá kém."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Điều chuẩn Ridge (L2) thay đổi hàm mất mát như thế nào?",
+     "options": [
+      "Cộng thêm thành phần λ·số đặc trưng",
+      "Nhân MSE với hệ số λ",
+      "Cộng thêm thành phần λ·||w||² để phạt các trọng số lớn",
+      "Loại bỏ thành phần MSE"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Ridge phạt tổng bình phương trọng số."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Điều chuẩn Lasso (L1) có xu hướng tạo ra kết quả nào?",
+     "options": [
+      "Một số trọng số bị đưa về đúng 0, giúp chọn đặc trưng",
+      "Mọi trọng số có độ lớn bằng nhau",
+      "Trọng số tăng lên rất lớn",
+      "Bias bị loại bỏ khỏi mô hình"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Phạt L1 tạo nghiệm thưa."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một mẫu x = 2, y = 5; mô hình ŷ = w0 + w1·x với w0 = 0, w1 = 1; mất mát J = ½(ŷ − y)². Giá trị ∂J/∂w1 là bao nhiêu?",
+     "options": [
+      "6",
+      "−3",
+      "3",
+      "−6"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "ŷ = 2, ∂J/∂w1 = (ŷ − y)·x = (2 − 5)·2 = −6."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mô hình y = w0 + w1·x + w2·x² vẫn được xem là hồi quy tuyến tính vì sao?",
+     "options": [
+      "Vì nó tuyến tính theo biến x",
+      "Vì nó tuyến tính theo các tham số w",
+      "Vì đồ thị của nó là đường thẳng",
+      "Vì nó chỉ có hai tham số"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Tính tuyến tính xét theo tham số, các đặc trưng có thể là x, x², ..."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Chuẩn hoá đặc trưng (feature scaling) mang lại lợi ích gì khi huấn luyện bằng hạ gradient?",
+     "options": [
+      "Giúp hội tụ nhanh hơn khi các đặc trưng có thang đo chênh lệch lớn",
+      "Đảm bảo mô hình không bao giờ quá khớp",
+      "Loại bỏ nhu cầu chọn tốc độ học",
+      "Biến bài toán hồi quy thành phân lớp"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Thang đo đồng đều làm mặt mất mát cân đối hơn nên hạ gradient đi thẳng hơn."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những giả định nào thường được đặt ra cho hồi quy tuyến tính bình phương tối thiểu cổ điển? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Các sai số độc lập với nhau",
+      "Phương sai của sai số không đổi (homoscedasticity)",
+      "Biến đầu ra chỉ nhận hai giá trị 0 và 1",
+      "Mọi đặc trưng đầu vào phải có phân phối chuẩn",
+      "Quan hệ giữa đặc trưng và đầu ra là tuyến tính"
+     ],
+     "correct": [
+      0,
+      1,
+      4
+     ],
+     "explanation": "Ba giả định đầu là giả định kinh điển; đặc trưng không cần phân phối chuẩn."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những biện pháp nào giúp giảm quá khớp? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Dùng điều chuẩn (regularization)",
+      "Giảm bậc của đa thức",
+      "Tăng số tham số của mô hình",
+      "Thu thập thêm dữ liệu huấn luyện"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Thêm dữ liệu, điều chuẩn và đơn giản hoá mô hình đều hạn chế overfitting."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những phát biểu nào đúng về hạ gradient cho hồi quy tuyến tính? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Đặt tốc độ học α = 0 sẽ cho hội tụ nhanh nhất",
+      "Batch gradient descent dùng toàn bộ dữ liệu cho mỗi lần cập nhật",
+      "Hàm MSE của hồi quy tuyến tính là lồi nên cực tiểu địa phương cũng là toàn cục",
+      "SGD cập nhật dựa trên một mẫu (hoặc mini-batch nhỏ) mỗi lần"
+     ],
+     "correct": [
+      1,
+      2,
+      3
+     ],
+     "explanation": "Ba phát biểu đầu là tính chất chuẩn; α = 0 thì tham số không thay đổi."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Phương trình chuẩn không áp dụng được trực tiếp khi các cột đặc trưng phụ thuộc tuyến tính hoàn toàn, vì khi đó XᵀX không khả nghịch.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Phụ thuộc tuyến tính làm XᵀX suy biến nên không có (XᵀX)^(−1)."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Với OLS có hệ số chặn, thêm một đặc trưng mới vào mô hình có thể làm R² trên tập huấn luyện giảm.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Thêm đặc trưng không bao giờ làm R² huấn luyện giảm vì mô hình cũ là trường hợp riêng."
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "topic": "Phân lớp và đánh giá mô hình",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Điểm khác biệt chính giữa phân lớp (classification) và hồi quy là gì?",
+     "options": [
+      "Phân lớp không cần dữ liệu huấn luyện có nhãn",
+      "Hồi quy chỉ dùng cho dữ liệu văn bản",
+      "Đầu ra của phân lớp là nhãn rời rạc, còn hồi quy cho giá trị liên tục",
+      "Phân lớp luôn dùng nhiều đặc trưng hơn hồi quy"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Phân lớp dự đoán lớp, hồi quy dự đoán số."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công thức tính độ chính xác (accuracy) từ ma trận nhầm lẫn là gì?",
+     "options": [
+      "(TP + TN) / (TP + TN + FP + FN)",
+      "TP / (TP + FP)",
+      "TP / (TP + FN)",
+      "TN / (TN + FP)"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Accuracy là tỉ lệ dự đoán đúng trên tổng số mẫu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công thức tính precision là gì?",
+     "options": [
+      "TP / (TP + FN)",
+      "(TP + TN) / tổng số mẫu",
+      "TN / (TN + FP)",
+      "TP / (TP + FP)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Precision là tỉ lệ dự đoán dương mà thực sự dương."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công thức tính recall (độ nhạy) là gì?",
+     "options": [
+      "TP / (TP + FP)",
+      "TP / (TP + FN)",
+      "FP / (FP + TN)",
+      "TN / (TN + FN)"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Recall là tỉ lệ mẫu dương thực sự được tìm ra."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một bộ phân lớp có TP = 40, FP = 10, FN = 20, TN = 130. Precision bằng bao nhiêu?",
+     "options": [
+      "0,67",
+      "0,85",
+      "0,80",
+      "0,75"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Precision = 40 / (40 + 10) = 0,8."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Với TP = 40, FP = 10, FN = 20, TN = 130, độ chính xác (accuracy) bằng bao nhiêu?",
+     "options": [
+      "0,85",
+      "0,80",
+      "0,67",
+      "0,90"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "(40 + 130) / 200 = 0,85."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bộ phân lớp có precision = 0,8 và recall = 0,5. F1-score xấp xỉ bao nhiêu?",
+     "options": [
+      "0,65",
+      "0,40",
+      "0,80",
+      "0,615"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "F1 = 2·0,8·0,5 / (0,8 + 0,5) = 0,8/1,3 ≈ 0,615."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tập dữ liệu có 99% mẫu âm. Mô hình luôn dự đoán 'âm' có accuracy 99%. Kết luận nào hợp lý?",
+     "options": [
+      "Mô hình này gần như hoàn hảo",
+      "Accuracy gây hiểu lầm trên dữ liệu mất cân bằng; mô hình này có recall lớp dương bằng 0",
+      "Mô hình này có precision lớp dương bằng 1",
+      "Chỉ cần thêm đặc trưng là recall lớp dương sẽ tăng"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Mô hình không tìm được mẫu dương nào nên recall lớp dương bằng 0."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Khi sàng lọc một bệnh hiểm nghèo cần hạn chế bỏ sót người bệnh, nên ưu tiên chỉ số nào?",
+     "options": [
+      "Precision",
+      "Accuracy trên tập huấn luyện",
+      "Recall",
+      "Tỉ lệ âm tính giả"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Bỏ sót là FN; muốn giảm FN thì tăng recall."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bộ lọc thư rác muốn hạn chế việc chặn nhầm thư quan trọng. Nên ưu tiên chỉ số nào cho lớp 'spam'?",
+     "options": [
+      "Precision",
+      "Recall",
+      "Số lượng đặc trưng",
+      "Thời gian huấn luyện"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Chặn nhầm thư tốt là FP; giảm FP thì tăng precision."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Kiểm định chéo k-fold (k-fold cross-validation) hoạt động như thế nào?",
+     "options": [
+      "Huấn luyện k lần trên cùng toàn bộ dữ liệu với tham số ngẫu nhiên",
+      "Chia dữ liệu thành k lớp rồi mỗi lớp huấn luyện một mô hình",
+      "Lặp k lần trên tập kiểm tra cuối cùng",
+      "Chia dữ liệu thành k phần, lần lượt dùng mỗi phần làm tập kiểm định và huấn luyện trên k−1 phần còn lại"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Mỗi phần đều được dùng làm kiểm định đúng một lần."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Việc chuẩn hoá dữ liệu bằng trung bình và độ lệch chuẩn tính trên TOÀN BỘ dữ liệu trước khi chia train/test gây ra vấn đề gì?",
+     "options": [
+      "Underfitting do mất thông tin",
+      "Rò rỉ dữ liệu (data leakage), làm kết quả trên test lạc quan",
+      "Làm lớp thiểu số biến mất",
+      "Không có vấn đề vì chuẩn hoá không dùng nhãn"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Thống kê của tập test đã ảnh hưởng đến quá trình huấn luyện."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đường cong ROC biểu diễn mối quan hệ giữa hai đại lượng nào khi thay đổi ngưỡng phân lớp?",
+     "options": [
+      "Precision theo recall",
+      "Accuracy theo ngưỡng",
+      "Tỉ lệ dương thật (TPR) theo tỉ lệ dương giả (FPR)",
+      "Loss huấn luyện theo số epoch"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "ROC vẽ TPR theo FPR."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tăng ngưỡng phân lớp từ 0,5 lên 0,9 cho một bộ phân lớp xác suất thường có xu hướng gì?",
+     "options": [
+      "Precision giảm, recall tăng",
+      "Cả precision và recall đều tăng",
+      "Cả precision và recall không đổi",
+      "Precision tăng, recall giảm"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Ngưỡng cao hơn chỉ gán dương khi rất chắc chắn nên ít FP nhưng bỏ sót nhiều dương thật."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những chỉ số nào cho thông tin hữu ích về lớp thiểu số khi dữ liệu mất cân bằng? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "F1-score",
+      "Precision",
+      "Recall",
+      "Accuracy tổng thể"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Accuracy bị lấn át bởi lớp đa số; ba chỉ số còn lại tập trung vào lớp dương."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những cách làm nào đánh giá đúng và tránh quá khớp siêu tham số? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Chọn mô hình có accuracy cao nhất trên tập kiểm tra rồi báo cáo chính số đó",
+      "Dùng k-fold cross-validation để chọn siêu tham số",
+      "Chỉ báo cáo kết quả trên tập kiểm tra sau khi đã chốt mô hình",
+      "Dùng chính tập huấn luyện để đánh giá chất lượng cuối cùng",
+      "Tách dữ liệu thành tập huấn luyện, kiểm định và kiểm tra"
+     ],
+     "correct": [
+      1,
+      2,
+      4
+     ],
+     "explanation": "Siêu tham số chọn trên validation/CV; test chỉ dùng một lần cuối."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những bài toán nào sau đây là bài toán phân lớp? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Dự đoán giá nhà theo diện tích",
+      "Dự đoán nhiệt độ ngày mai",
+      "Chẩn đoán loại bệnh từ triệu chứng",
+      "Phát hiện thư rác"
+     ],
+     "correct": [
+      2,
+      3
+     ],
+     "explanation": "Hai bài toán đầu có đầu ra là nhãn; hai bài toán sau có đầu ra là số liên tục."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Mô hình có độ chính xác rất cao trên tập huấn luyện thì chắc chắn cũng có độ chính xác cao trên tập kiểm tra.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Mô hình có thể quá khớp tập huấn luyện nên tổng quát hoá kém."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Recall còn được gọi là độ nhạy (sensitivity) hay tỉ lệ dương thật (TPR).",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Cả ba tên cùng chỉ TP / (TP + FN)."
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "topic": "Tìm kiếm đối kháng minimax và alpha-beta",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong thuật toán minimax, hai người chơi MAX và MIN chọn giá trị như thế nào?",
+     "options": [
+      "MAX chọn giá trị nhỏ nhất, MIN chọn giá trị lớn nhất",
+      "Cả hai đều chọn giá trị lớn nhất",
+      "MAX chọn giá trị lớn nhất, MIN chọn giá trị nhỏ nhất trong các nút con",
+      "Cả hai chọn ngẫu nhiên trong các nút con"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "MAX tối đa hoá giá trị hữu dụng của mình, MIN tối thiểu hoá giá trị đó."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trò chơi tổng bằng không (zero-sum) hai người có đặc điểm nào?",
+     "options": [
+      "Lợi ích của người chơi này đúng bằng thiệt hại của người chơi kia",
+      "Cả hai người chơi luôn cùng thắng",
+      "Không có người thắng hay người thua",
+      "Mỗi người chơi có hàm lợi ích độc lập với nhau"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Tổng lợi ích của hai bên luôn bằng không (hoặc hằng số)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Gốc là nút MAX có 3 nút con MIN; các lá lần lượt là (3, 5, 8), (2, 9, 4), (6, 7, 1). Giá trị minimax tại gốc là bao nhiêu?",
+     "options": [
+      "2",
+      "5",
+      "8",
+      "3"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Giá trị các nút MIN là 3, 2, 1; MAX chọn max = 3."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Gốc là nút MIN có hai nút con MAX; các lá là (4, 7) và (5, 2). Giá trị minimax tại gốc là bao nhiêu?",
+     "options": [
+      "2",
+      "5",
+      "4",
+      "7"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "MAX cho 7 và 5; MIN chọn min = 5."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cắt tỉa alpha-beta ảnh hưởng thế nào đến giá trị minimax tại gốc?",
+     "options": [
+      "Có thể làm giá trị tại gốc nhỏ hơn",
+      "Có thể làm giá trị tại gốc lớn hơn",
+      "Không thay đổi giá trị đó, chỉ giảm số nút phải duyệt",
+      "Chỉ giữ nguyên giá trị khi cây nhị phân"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Alpha-beta chỉ bỏ các nhánh không thể ảnh hưởng đến kết quả."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tại một nút MAX, khi nào thực hiện cắt tỉa beta (bỏ các nút con còn lại)?",
+     "options": [
+      "Khi giá trị hiện tại v ≥ β",
+      "Khi giá trị hiện tại v ≤ α",
+      "Khi giá trị hiện tại v < β",
+      "Khi α = −∞"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "MIN phía trên đã có lựa chọn ≤ β, nên MAX không thể cải thiện kết quả được chọn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong trường hợp thứ tự duyệt nút tốt nhất, alpha-beta với độ sâu m và hệ số nhánh b có độ phức tạp thời gian xấp xỉ bao nhiêu?",
+     "options": [
+      "O(b^m)",
+      "O(b·m)",
+      "O(m^b)",
+      "O(b^(m/2))"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Thứ tự tốt cho phép duyệt sâu gấp đôi trong cùng thời gian."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Độ phức tạp thời gian và bộ nhớ của minimax (duyệt sâu kiểu DFS) với độ sâu tối đa m là gì?",
+     "options": [
+      "Thời gian O(b·m), bộ nhớ O(b^m)",
+      "Thời gian O(b^m), bộ nhớ O(b·m)",
+      "Thời gian và bộ nhớ đều O(b^m)",
+      "Thời gian O(m^b), bộ nhớ O(m)"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Minimax duyệt toàn cây theo chiều sâu nên bộ nhớ tuyến tính."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hàm lượng giá (evaluation function) được dùng khi nào?",
+     "options": [
+      "Chỉ để sắp xếp lại các nút lá kết thúc ván",
+      "Để thay thế hoàn toàn nút MIN",
+      "Khi cắt cụt tìm kiếm ở độ sâu giới hạn để ước lượng giá trị các trạng thái chưa kết thúc",
+      "Để tính chi phí đường đi g(n)"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Cây trò chơi thực tế quá lớn nên phải ước lượng giá trị ở độ sâu giới hạn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Gốc MAX có hai nút con MIN: A với các lá (3, 5, 4) và B với các lá (2, 9, 7), duyệt từ trái sang phải. Với alpha-beta, có bao nhiêu nút lá được đánh giá?",
+     "options": [
+      "4",
+      "3",
+      "5",
+      "6"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Nhánh A đánh giá cả 3 lá, giá trị 3 nên α = 3; ở B, lá đầu bằng 2 ≤ α nên cắt tỉa 2 lá còn lại: 3 + 1 = 4."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Điều gì làm alpha-beta cắt tỉa được nhiều nhất?",
+     "options": [
+      "Duyệt các nước đi tồi nhất trước",
+      "Tăng hệ số nhánh",
+      "Giảm độ sâu tìm kiếm xuống bằng 1",
+      "Duyệt các nước đi tốt nhất trước (sắp xếp thứ tự nước đi tốt)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Gặp sớm giá trị tốt giúp α, β chặt hơn nên cắt được nhiều nhánh."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong minimax, nước đi được MAX chọn tại gốc là gì?",
+     "options": [
+      "Nước đi dẫn đến nút con có nhiều nút lá nhất",
+      "Nước đi dẫn đến nút con có giá trị minimax lớn nhất",
+      "Nước đi đầu tiên theo thứ tự sinh nút",
+      "Nước đi dẫn đến nút con có giá trị minimax nhỏ nhất"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "MAX chọn con tối đa hoá giá trị minimax."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong alpha-beta, α mang ý nghĩa nào?",
+     "options": [
+      "Giá trị tốt nhất (nhỏ nhất) mà MIN đã đảm bảo được",
+      "Độ sâu hiện tại của nút",
+      "Giá trị tốt nhất (lớn nhất) mà MAX đã đảm bảo được dọc đường từ gốc đến nút hiện tại",
+      "Số nút đã bị cắt tỉa"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "α là cận dưới cho MAX, β là cận trên cho MIN."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tại các nút lá kết thúc ván của cây trò chơi, giá trị được gán là gì?",
+     "options": [
+      "Số nút con của nút đó",
+      "Độ sâu của nút trong cây",
+      "Giá trị hữu dụng (utility) phản ánh kết quả thắng, thua hoặc hoà đối với MAX",
+      "Giá trị heuristic h(n) đến đích"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Hàm hữu dụng tại trạng thái kết thúc cho điểm kết quả ván cờ."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những phát biểu nào đúng về minimax? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Có độ phức tạp thời gian đa thức theo độ sâu",
+      "Cần bộ nhớ tuyến tính theo độ sâu khi cài đặt kiểu DFS",
+      "Là thuật toán đầy đủ trên cây trò chơi hữu hạn",
+      "Chỉ dùng được khi có heuristic admissible",
+      "Cho nước đi tối ưu khi đối thủ chơi tối ưu"
+     ],
+     "correct": [
+      1,
+      2,
+      4
+     ],
+     "explanation": "Minimax đầy đủ, tối ưu so với đối thủ tối ưu, thời gian mũ O(b^m)."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những trò chơi nào sau đây phù hợp để áp dụng trực tiếp minimax (xác định, hai người, thông tin đầy đủ)? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Backgammon (có xúc xắc)",
+      "Tic-tac-toe",
+      "Cờ vua",
+      "Poker"
+     ],
+     "correct": [
+      1,
+      2
+     ],
+     "explanation": "Poker có thông tin ẩn, backgammon có yếu tố ngẫu nhiên nên cần mở rộng khác."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những phát biểu nào đúng về cắt tỉa alpha-beta? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Không làm thay đổi giá trị minimax tại gốc",
+      "Thường giảm số nút phải duyệt so với minimax thuần",
+      "Luôn làm thay đổi nước đi được chọn tại gốc",
+      "Hiệu quả phụ thuộc vào thứ tự duyệt các nút con",
+      "Chỉ áp dụng được cho trò chơi một người"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Alpha-beta là tối ưu hoá của minimax, giữ nguyên kết quả."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Cắt tỉa alpha-beta có thể trả về giá trị tại gốc khác với minimax thuần trên cùng một cây.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Các nhánh bị cắt chắc chắn không ảnh hưởng đến giá trị tại gốc."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Trong trò chơi tổng bằng không hai người, MIN cố gắng cực tiểu hoá giá trị hữu dụng của MAX.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Lợi ích của MIN là đối lập với lợi ích của MAX."
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "topic": "Logic và biểu diễn tri thức",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cơ sở tri thức (knowledge base) trong tác tử dựa trên logic là gì?",
+     "options": [
+      "Tập các câu (sentence) được biểu diễn bằng ngôn ngữ logic",
+      "Tập các luật phản xạ không có cú pháp cố định",
+      "Bảng các giá trị heuristic của mọi trạng thái",
+      "Tập dữ liệu huấn luyện có nhãn"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "KB là tập các câu logic mà tác tử có thể suy diễn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Phép kéo theo p → q chỉ nhận giá trị sai trong trường hợp nào?",
+     "options": [
+      "p sai và q đúng",
+      "p sai và q sai",
+      "p đúng và q đúng",
+      "p đúng và q sai"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Chỉ khi tiền đề đúng mà kết luận sai thì kéo theo mới sai."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công thức nào tương đương với p → q?",
+     "options": [
+      "p ∨ ¬q",
+      "¬p ∨ q",
+      "¬p ∧ q",
+      "q → p"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "p → q ≡ ¬p ∨ q."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Luật suy diễn Modus Ponens phát biểu điều gì?",
+     "options": [
+      "Từ q và p → q suy ra p",
+      "Từ ¬p và p → q suy ra ¬q",
+      "Từ p và p → q suy ra q",
+      "Từ p ∨ q suy ra p"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Modus ponens khẳng định tiền đề để rút ra kết luận."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bảng chân trị đầy đủ cho một công thức mệnh đề có 3 biến phải có bao nhiêu dòng?",
+     "options": [
+      "8",
+      "3",
+      "6",
+      "9"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "2^3 = 8 phép gán giá trị."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Câu nào sau đây là hằng đúng (valid/tautology)?",
+     "options": [
+      "p ∧ ¬p",
+      "p → ¬p",
+      "p ∧ q",
+      "p ∨ ¬p"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "p ∨ ¬p đúng với mọi giá trị của p."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một câu được gọi là thoả được (satisfiable) khi nào?",
+     "options": [
+      "Câu đó đúng trong mọi mô hình",
+      "Có ít nhất một mô hình làm cho câu đó đúng",
+      "Câu đó sai trong mọi mô hình",
+      "Câu đó chứa đúng một biến mệnh đề"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Thoả được nghĩa là tồn tại phép gán làm câu đúng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "KB ⊨ α (KB kéo theo logic α) có nghĩa là gì?",
+     "options": [
+      "α đúng trong ít nhất một mô hình mà KB đúng",
+      "KB đúng trong mọi mô hình mà α đúng",
+      "α đúng trong mọi mô hình mà KB đúng",
+      "α và KB có cùng số biến mệnh đề"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Đây là định nghĩa của quan hệ hệ quả logic."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Dạng chuẩn hội (CNF) của một công thức mệnh đề có cấu trúc nào?",
+     "options": [
+      "Hội (∧) của các mệnh đề, mỗi mệnh đề là tuyển (∨) của các literal",
+      "Tuyển của các mệnh đề, mỗi mệnh đề là hội của các literal",
+      "Chuỗi các phép kéo theo lồng nhau",
+      "Chỉ gồm các literal dương"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "CNF = AND của các OR."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Từ hai mệnh đề (A ∨ B) và (¬B ∨ C), luật giải (resolution) cho mệnh đề nào?",
+     "options": [
+      "A ∧ C",
+      "B ∨ ¬B",
+      "A ∨ B ∨ C",
+      "A ∨ C"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Khử cặp literal đối B và ¬B, giữ phần còn lại."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo luật De Morgan, ¬(p ∧ q) tương đương với công thức nào?",
+     "options": [
+      "¬p ∧ ¬q",
+      "¬p ∨ ¬q",
+      "p ∨ q",
+      "¬p → ¬q"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Phủ định hội thành tuyển của các phủ định."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Câu 'Mọi sinh viên đều học môn AI' được biểu diễn đúng trong logic vị từ như thế nào?",
+     "options": [
+      "∀x (SinhVien(x) ∧ HocAI(x))",
+      "∃x (SinhVien(x) → HocAI(x))",
+      "∀x (SinhVien(x) → HocAI(x))",
+      "∃x (SinhVien(x) ∧ HocAI(x))"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Lượng từ ∀ thường đi với kéo theo; dùng ∧ sẽ khẳng định mọi đối tượng đều là sinh viên."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong chứng minh bằng phản chứng với luật giải, ta làm thế nào để chứng minh KB ⊨ α?",
+     "options": [
+      "Thêm ¬α vào KB và suy ra mệnh đề rỗng (mâu thuẫn)",
+      "Thêm α vào KB và kiểm tra KB còn thoả được",
+      "Xoá tất cả mệnh đề chứa α khỏi KB",
+      "Chứng minh α là literal dương"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "KB ∧ ¬α không thoả được tương đương KB ⊨ α."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mệnh đề Horn (Horn clause) có đặc điểm nào?",
+     "options": [
+      "Là tuyển của các literal có đúng hai literal dương",
+      "Là hội của các literal dương",
+      "Chỉ chứa literal âm",
+      "Là tuyển của các literal có tối đa một literal dương"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Horn clause có tối đa một literal dương, cho phép suy diễn tiến/lùi hiệu quả."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những công thức nào tương đương với p → q? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "¬p ∨ q",
+      "q → p",
+      "¬q → ¬p",
+      "¬p ∧ q"
+     ],
+     "correct": [
+      0,
+      2
+     ],
+     "explanation": "Phản đảo (contrapositive) và ¬p ∨ q đều tương đương; đảo q → p thì không."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những phát biểu nào đúng về hệ suy diễn? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Mọi hệ đúng đắn đều đầy đủ",
+      "Modus Ponens là luật suy diễn đúng đắn",
+      "Hệ đúng đắn (sound) chỉ suy ra những câu thực sự là hệ quả logic",
+      "Hệ đầy đủ (complete) suy ra được mọi câu là hệ quả logic",
+      "Luật giải chỉ dùng được cho logic vị từ"
+     ],
+     "correct": [
+      1,
+      2,
+      3
+     ],
+     "explanation": "Đúng đắn và đầy đủ là hai tính chất độc lập; luật giải dùng cho cả logic mệnh đề."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những công thức nào sau đây là hằng đúng (tautology)? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "p ∨ ¬p",
+      "p → ¬p",
+      "(p ∧ q) → p",
+      "p ∧ ¬p"
+     ],
+     "correct": [
+      0,
+      2
+     ],
+     "explanation": "Hai công thức đầu đúng với mọi phép gán; p → ¬p sai khi p đúng."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Câu p ∧ ¬p là không thoả được (unsatisfiable).",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Không có phép gán nào làm cả p và ¬p cùng đúng."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Nếu một KB suy ra được cả α lẫn ¬α thì KB đó vẫn có thể thoả được.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Khi đó KB không có mô hình nào nên không thoả được (mâu thuẫn)."
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "topic": "Cây quyết định và Naive Bayes",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công thức entropy của tập dữ liệu có các lớp với tỉ lệ pi là gì?",
+     "options": [
+      "H = Σ pi · log2(pi)",
+      "H = − Σ pi · log2(pi)",
+      "H = − Σ pi²",
+      "H = 1 − Σ pi"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Entropy đo độ hỗn loạn của phân bố lớp."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một tập có 8 mẫu, gồm 4 mẫu dương và 4 mẫu âm. Entropy bằng bao nhiêu?",
+     "options": [
+      "0",
+      "0,5",
+      "1",
+      "2"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "p = 0,5: H = −2·0,5·log2(0,5) = 1."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một tập có 4 mẫu, gồm 3 dương và 1 âm. Entropy xấp xỉ bao nhiêu?",
+     "options": [
+      "0,81",
+      "0,50",
+      "0,25",
+      "1,00"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "H = −0,75·log2(0,75) − 0,25·log2(0,25) ≈ 0,311 + 0,5 = 0,811."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Độ lợi thông tin (information gain) của một thuộc tính được tính như thế nào?",
+     "options": [
+      "Tổng entropy của các tập con",
+      "Entropy của tập cha chia cho số giá trị thuộc tính",
+      "Số lượng lá của cây sau khi tách",
+      "Entropy của tập cha trừ entropy trung bình có trọng số của các tập con sau khi tách"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "IG = H(cha) − Σ (|Sv|/|S|)·H(Sv)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Chỉ số Gini của một tập có hai lớp với tỉ lệ 50%–50% bằng bao nhiêu?",
+     "options": [
+      "0",
+      "0,5",
+      "1",
+      "0,25"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Gini = 1 − (0,5² + 0,5²) = 0,5."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuật toán ID3 chọn thuộc tính để tách tại mỗi nút theo tiêu chí nào?",
+     "options": [
+      "Thuộc tính có entropy lớn nhất",
+      "Thuộc tính có ít giá trị nhất",
+      "Thuộc tính có độ lợi thông tin lớn nhất",
+      "Thuộc tính đứng đầu danh sách"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "ID3 tham lam chọn thuộc tính giảm entropy nhiều nhất."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Phương pháp nào thường dùng để giảm quá khớp của cây quyết định?",
+     "options": [
+      "Cắt tỉa cây (pruning) hoặc giới hạn độ sâu tối đa",
+      "Tăng độ sâu tối đa cho đến khi mọi lá thuần nhất",
+      "Loại bỏ tập kiểm tra",
+      "Chỉ dùng thuộc tính có nhiều giá trị nhất"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Hạn chế độ phức tạp của cây giúp tổng quát hoá tốt hơn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Vì sao dùng độ lợi thông tin với thuộc tính như 'mã sinh viên' (mỗi mẫu một giá trị khác nhau) là không hợp lý?",
+     "options": [
+      "Vì thuộc tính này luôn có độ lợi thông tin bằng 0",
+      "Vì cây khi đó không thể tạo nút lá",
+      "Vì mã sinh viên không thể là kiểu dữ liệu rời rạc",
+      "Độ lợi thông tin thiên vị thuộc tính có nhiều giá trị, tạo cây quá khớp không tổng quát hoá"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Tách theo mã tạo các lá thuần nhất, IG cao nhưng vô dụng với mẫu mới."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Giả định 'ngây thơ' (naive) của Naive Bayes là gì?",
+     "options": [
+      "Các lớp độc lập với nhau",
+      "Các đặc trưng độc lập có điều kiện với nhau khi biết lớp",
+      "Các đặc trưng đều có cùng phân phối chuẩn",
+      "Xác suất tiên nghiệm của mọi lớp bằng nhau"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "P(x1..xn | C) = Π P(xi | C)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Định lý Bayes cho xác suất hậu nghiệm của lớp C khi biết x là gì?",
+     "options": [
+      "P(C | x) = P(x | C) · P(x) / P(C)",
+      "P(C | x) = P(C) · P(x)",
+      "P(C | x) = P(x | C) · P(C) / P(x)",
+      "P(C | x) = P(x | C) / P(C)"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Đây là phát biểu chuẩn của định lý Bayes."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "P(spam) = 0,4; P(từ | spam) = 0,5; P(từ | ham) = 0,1. Xác suất P(spam | từ) xấp xỉ bao nhiêu?",
+     "options": [
+      "0,77",
+      "0,50",
+      "0,20",
+      "0,83"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "0,4·0,5 / (0,4·0,5 + 0,6·0,1) = 0,2/0,26 ≈ 0,77."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Làm trơn Laplace (Laplace smoothing) dùng để làm gì trong Naive Bayes?",
+     "options": [
+      "Chuẩn hoá các đặc trưng về cùng thang đo",
+      "Giảm số lượng lớp cần phân biệt",
+      "Tăng độ sâu của cây",
+      "Tránh xác suất bằng 0 cho đặc trưng chưa từng xuất hiện cùng một lớp trong tập huấn luyện"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Cộng thêm hằng số vào tần suất để không có xác suất bằng 0."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một lớp có 20 từ tổng cộng, từ điển có 10 từ, làm trơn Laplace với α = 1. Từ chưa xuất hiện trong lớp đó có xác suất ước lượng là bao nhiêu?",
+     "options": [
+      "0",
+      "1/30",
+      "1/20",
+      "1/10"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "(0 + 1) / (20 + 10) = 1/30."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những ưu điểm nào sau đây của cây quyết định là đúng? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Xử lý được cả thuộc tính số và thuộc tính rời rạc",
+      "Dễ diễn giải thành các luật if–then",
+      "Không bao giờ bị quá khớp",
+      "Thường không cần chuẩn hoá thang đo đặc trưng"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Cây dễ diễn giải và không nhạy với thang đo, nhưng vẫn có thể quá khớp."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những phát biểu nào đúng về Naive Bayes? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Thường cho kết quả tốt trong phân loại văn bản",
+      "Không thể dùng cho bài toán nhiều lớp",
+      "Giả định độc lập luôn đúng trong dữ liệu thực tế",
+      "Huấn luyện nhanh vì chỉ cần đếm tần suất"
+     ],
+     "correct": [
+      0,
+      3
+     ],
+     "explanation": "Giả định độc lập thường bị vi phạm nhưng mô hình vẫn hiệu quả; hỗ trợ nhiều lớp."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những biện pháp nào giúp giảm quá khớp của cây quyết định? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Tăng độ sâu tối đa",
+      "Quy định số mẫu tối thiểu tại mỗi lá",
+      "Tiếp tục tách cho đến khi mọi lá thuần nhất",
+      "Giới hạn độ sâu tối đa",
+      "Cắt tỉa sau khi xây dựng cây (post-pruning)"
+     ],
+     "correct": [
+      1,
+      3,
+      4
+     ],
+     "explanation": "Hạn chế độ phức tạp của cây giảm overfitting; tách đến tận cùng làm tăng overfitting."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Entropy của một tập mà mọi mẫu thuộc cùng một lớp bằng 0.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "p = 1 nên −1·log2(1) = 0, tập hoàn toàn thuần nhất."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Naive Bayes chỉ có thể dùng được nếu các đặc trưng độc lập tuyệt đối với nhau.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Giả định này thường bị vi phạm nhưng mô hình vẫn dùng được và hiệu quả."
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "topic": "Mạng nơ-ron cơ bản",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đầu ra của một nơ-ron nhân tạo (perceptron) có hàm kích hoạt bậc thang được tính theo cách nào?",
+     "options": [
+      "Tích của tất cả các đầu vào",
+      "Giá trị lớn nhất trong các đầu vào",
+      "Hàm bậc thang áp dụng cho tổng có trọng số Σ wi·xi + b",
+      "Tổng các đầu vào không có trọng số"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Nơ-ron tính z = w·x + b rồi áp dụng hàm kích hoạt."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nơ-ron có x = (1, 2), w = (0,5, −1), b = 1. Tổng có trọng số z bằng bao nhiêu?",
+     "options": [
+      "−0,5",
+      "0,5",
+      "1,5",
+      "−1,5"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "z = 0,5·1 + (−1)·2 + 1 = −0,5."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Giá trị sigmoid σ(0) = 1/(1 + e^(−x)) tại x = 0 bằng bao nhiêu?",
+     "options": [
+      "0",
+      "1",
+      "0,25",
+      "0,5"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "e^0 = 1 nên σ(0) = 1/2."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hàm ReLU(x) = max(0, x). ReLU(−2,5) bằng bao nhiêu?",
+     "options": [
+      "−2,5",
+      "0",
+      "2,5",
+      "1"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Giá trị âm bị đưa về 0."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Vì sao perceptron đơn lớp không giải được bài toán XOR?",
+     "options": [
+      "Vì XOR có quá nhiều đầu vào",
+      "Vì perceptron không có trọng số",
+      "Vì XOR không phân tách tuyến tính",
+      "Vì XOR chỉ có một đầu ra"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Perceptron đơn lớp chỉ biểu diễn được ranh giới quyết định tuyến tính."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lan truyền ngược (backpropagation) dựa trên nguyên lý toán học nào để tính gradient?",
+     "options": [
+      "Quy tắc chuỗi (chain rule) của đạo hàm",
+      "Định lý Bayes",
+      "Phép biến đổi Fourier",
+      "Quy hoạch tuyến tính"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Gradient của mất mát theo trọng số mỗi lớp được tính bằng quy tắc chuỗi."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hàm softmax dùng ở lớp đầu ra có tác dụng gì?",
+     "options": [
+      "Đưa mọi giá trị âm về 0",
+      "Giới hạn đầu ra trong khoảng −1 đến 1",
+      "Loại bỏ nơ-ron có trọng số nhỏ",
+      "Biến vector điểm số thành phân phối xác suất có tổng bằng 1"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Softmax cho các giá trị dương có tổng bằng 1."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lớp đầu ra có 4 điểm số bằng nhau (2, 2, 2, 2). Sau softmax, mỗi xác suất bằng bao nhiêu?",
+     "options": [
+      "0,5",
+      "0,25",
+      "1",
+      "2"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Bốn giá trị bằng nhau chia đều tổng 1: mỗi giá trị 1/4."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một epoch trong huấn luyện mạng nơ-ron là gì?",
+     "options": [
+      "Một lần cập nhật cho một trọng số duy nhất",
+      "Một lớp ẩn của mạng",
+      "Một lượt duyệt qua toàn bộ tập dữ liệu huấn luyện",
+      "Một mẫu dữ liệu đơn lẻ"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Epoch = một lần dùng hết dữ liệu huấn luyện."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trọng số w = 0,8, tốc độ học η = 0,1, gradient ∂L/∂w = 2. Sau một bước cập nhật w := w − η·∂L/∂w, w bằng bao nhiêu?",
+     "options": [
+      "0,6",
+      "1,0",
+      "0,78",
+      "0,2"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "0,8 − 0,1·2 = 0,6."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Vì sao cần dùng hàm kích hoạt phi tuyến giữa các lớp ẩn?",
+     "options": [
+      "Để giảm số lượng trọng số cần học",
+      "Để đảm bảo gradient luôn bằng 0",
+      "Để mạng chạy được trên GPU",
+      "Nếu không, nhiều lớp xếp chồng chỉ tương đương một phép biến đổi tuyến tính"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Hợp của các ánh xạ tuyến tính vẫn là tuyến tính."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hàm mất mát nào thường dùng cho bài toán phân lớp nhiều lớp với đầu ra softmax?",
+     "options": [
+      "MSE giữa nhãn và đầu vào",
+      "Cross-entropy",
+      "Khoảng cách Manhattan",
+      "Entropy của đầu vào"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Cross-entropy đo sai khác giữa phân phối dự đoán và nhãn thật."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Dropout hoạt động như thế nào khi huấn luyện?",
+     "options": [
+      "Xoá vĩnh viễn các nơ-ron có trọng số nhỏ",
+      "Nhân đôi các nơ-ron quan trọng",
+      "Tắt ngẫu nhiên một số nơ-ron ở mỗi bước nhằm giảm quá khớp",
+      "Tăng tốc độ học qua từng epoch"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Dropout là một dạng điều chuẩn bằng cách tắt ngẫu nhiên nơ-ron."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những hàm nào sau đây là hàm kích hoạt phổ biến? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Sigmoid",
+      "ReLU",
+      "Tanh",
+      "Cross-entropy",
+      "Accuracy"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Sigmoid, tanh, ReLU là hàm kích hoạt; cross-entropy là hàm mất mát, accuracy là thước đo."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những phát biểu nào đúng về quá trình huấn luyện mạng nơ-ron? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Lan truyền tiến (forward pass) tính đầu ra dự đoán",
+      "Mini-batch dùng một phần dữ liệu cho mỗi lần cập nhật",
+      "Nên khởi tạo mọi trọng số bằng 0 để các nơ-ron học giống nhau",
+      "Lan truyền ngược (backward pass) tính gradient của mất mát theo trọng số"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Ba phát biểu đầu là các bước chuẩn; khởi tạo bằng nhau làm mất tính đối xứng cần thiết."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những biện pháp nào giúp giảm quá khớp trong mạng nơ-ron? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Dừng sớm (early stopping)",
+      "Suy giảm trọng số (weight decay, điều chuẩn L2)",
+      "Dropout",
+      "Bỏ tập kiểm định",
+      "Tăng số epoch vô hạn"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Dropout, early stopping và L2 là các kỹ thuật điều chuẩn."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Mạng nhiều lớp mà mọi hàm kích hoạt đều là tuyến tính thì không biểu diễn được nhiều hơn một mô hình tuyến tính.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Hợp của các biến đổi tuyến tính vẫn là một biến đổi tuyến tính."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Khởi tạo mọi trọng số bằng nhau giúp các nơ-ron trong cùng một lớp học được các đặc trưng khác nhau.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Trọng số giống nhau cho gradient giống nhau nên các nơ-ron luôn giống nhau (mất đối xứng)."
+    }
+   ]
+  }
+ ]
+}

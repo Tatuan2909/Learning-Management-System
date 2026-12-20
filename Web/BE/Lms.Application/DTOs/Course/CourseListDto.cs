@@ -4,6 +4,10 @@ namespace Lms.Application.DTOs;
 
 public class CourseListDto
 {
+    public int Credits { get; set; } = 3;
+    public string SectionCode { get; set; } = "01";
+    public string? SemesterName { get; set; }
+    public bool IsCurrentSemester { get; set; }
     public Guid Id { get; set; }
     public string CourseCode { get; set; } = string.Empty;
     public string Title { get; set; } = string.Empty;

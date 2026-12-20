@@ -14,8 +14,9 @@ import {
   ExternalLink,
   MessageSquare
 } from 'lucide-react';
-import { AuthUser } from '../types';
+import { AuthUser, ATTENDANCE_LABEL, type AttendanceStatus } from '../types';
 import api from '../api/axios';
+import { errorMessage, formatDate, formatDateTime } from '../api/semesters';
 import { useLanguage } from '../context/LanguageContext';
 
 interface AssignmentGradeItem {
@@ -60,7 +61,149 @@ interface CourseTranscriptItem {
   finalizedAt: string | null;
   status: 'PASSED' | 'FAILED' | 'IN_PROGRESS';
   assignments: AssignmentGradeItem[];
+  sectionCode?: string;
+  semesterId?: string | null;
+  semesterName?: string;
+  attendanceFromRecords?: boolean;
+  isLocked?: boolean;
+  isCounted?: boolean;
+  isRetake?: boolean;
+  appealStatus?: 'PENDING' | 'APPROVED' | 'REJECTED' | null;
+  appealResponse?: string | null;
+  canAppeal?: boolean;
+  appealDeadline?: string | null;
 }
+
+interface SemesterGroup {
+  semesterId: string | null;
+  semesterName: string;
+  startDate: string | null;
+  registeredCredits: number;
+  gradedCredits: number;
+  earnedCredits: number;
+  gpa10: number;
+  gpa4: number;
+  courseIds: string[];
+}
+
+interface StudentAttendance {
+  totalSessions: number;
+  present: number;
+  late: number;
+  absent: number;
+  excused: number;
+  attendanceScore: number;
+  sessions: { sessionDate: string; weekNo?: number | null; title: string; status: string; note?: string | null }[];
+}
+
+const APPEAL_TEXT: Record<string, string> = {
+  PENDING: 'Đơn phúc khảo đang chờ giảng viên xử lý',
+  APPROVED: 'Phúc khảo được chấp nhận, điểm đã cập nhật',
+  REJECTED: 'Phúc khảo không thay đổi điểm',
+};
+
+const MARK: Record<AttendanceStatus, string> = { PRESENT: '·', LATE: 'M', ABSENT: 'V', EXCUSED: 'P' };
+const MARK_CLASS: Record<AttendanceStatus, string> = {
+  PRESENT: 'text-slate-400 bg-white',
+  LATE: 'text-amber-700 bg-amber-50',
+  ABSENT: 'text-rose-700 bg-rose-50',
+  EXCUSED: 'text-sky-700 bg-sky-50',
+};
+
+/** Chuyên cần theo từng buổi của sinh viên trong một lớp (nạp khi mở chi tiết môn). */
+const AttendanceStrip: React.FC<{ courseId: string }> = ({ courseId }) => {
+  const [data, setData] = useState<StudentAttendance | null>(null);
+  useEffect(() => {
+    api.get<StudentAttendance>(`/student/courses/${courseId}/attendance`).then((r) => setData(r.data)).catch(() => setData(null));
+  }, [courseId]);
+  if (!data || data.totalSessions === 0) return null;
+  return (
+    <div className="space-y-2">
+      <h4 className="font-medium text-sm text-slate-900">
+        Chuyên cần <span className="figure font-normal text-slate-500">{data.attendanceScore.toFixed(2)}</span>
+        <span className="text-xs font-normal text-slate-500">
+          {' '}· {data.present} có mặt · {data.late} muộn · {data.excused} có phép · {data.absent} vắng
+        </span>
+      </h4>
+      <div className="flex flex-wrap gap-1.5">
+        {data.sessions.map((s, i) => {
+          const st = (s.status as AttendanceStatus) || 'ABSENT';
+          return (
+            <span key={i} title={`${s.title} · ${formatDate(s.sessionDate)} · ${ATTENDANCE_LABEL[st]}${s.note ? ` · ${s.note}` : ''}`}
+              className={`figure w-8 h-8 inline-flex items-center justify-center rounded-md border border-slate-200 text-xs font-medium ${MARK_CLASS[st]}`}>
+              {MARK[st]}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+/** Trạng thái và biểu mẫu phúc khảo điểm thi của một học phần. */
+const AppealBox: React.FC<{ course: CourseTranscriptItem; onSent: () => void }> = ({ course, onSent }) => {
+  const [open, setOpen] = useState(false);
+  const [reason, setReason] = useState('');
+  const [sending, setSending] = useState(false);
+  const [err, setErr] = useState('');
+
+  if (!course.isFinalized) return null;
+
+  if (course.appealStatus) {
+    return (
+      <div className="text-xs text-slate-600 bg-white border border-slate-200 rounded-xl p-4">
+        <span className="font-medium text-slate-900">{APPEAL_TEXT[course.appealStatus]}</span>
+        {course.appealResponse && <span> · {course.appealResponse}</span>}
+      </div>
+    );
+  }
+  if (!course.canAppeal) return null;
+
+  const send = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSending(true);
+    setErr('');
+    try {
+      await api.post(`/student/courses/${course.courseId}/appeals`, { reason });
+      setOpen(false);
+      onSent();
+    } catch (ex) {
+      setErr(errorMessage(ex));
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <div className="text-xs bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-slate-600">
+          Có thể phúc khảo điểm thi đến {course.appealDeadline ? formatDateTime(course.appealDeadline.replace(' ', 'T') + 'Z') : ''}
+        </span>
+        {!open && (
+          <button onClick={() => setOpen(true)} className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium rounded-lg">
+            Gửi phúc khảo
+          </button>
+        )}
+      </div>
+      {open && (
+        <form onSubmit={send} className="space-y-2">
+          <textarea required minLength={10} rows={3} value={reason} onChange={(e) => setReason(e.target.value)}
+            placeholder="Nêu câu hoặc phần bạn đề nghị chấm lại và lý do"
+            className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          {err && <p className="text-rose-600">{err}</p>}
+          <div className="flex justify-end gap-2">
+            <button type="button" onClick={() => setOpen(false)} className="px-3 py-1.5 text-slate-600 hover:text-slate-900">Hủy</button>
+            <button type="submit" disabled={sending} className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg disabled:opacity-50">
+              {sending ? 'Đang gửi…' : 'Gửi đơn'}
+            </button>
+          </div>
+          <p className="text-slate-500">Mỗi học phần được phúc khảo một lần</p>
+        </form>
+      )}
+    </div>
+  );
+};
 
 interface TranscriptData {
   student: {
@@ -82,6 +225,7 @@ interface TranscriptData {
     averageGpa4: number;
     overallGrade: string;
   };
+  semesters?: SemesterGroup[];
   courses: CourseTranscriptItem[];
 }
 
@@ -142,10 +286,21 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
     return matchSearch && matchStatus;
   });
 
+  /** Nhóm các môn đã lọc theo học kỳ, thứ tự học kỳ mới nhất trước (theo dữ liệu bảng điểm). */
+  const groupBySemester = (courses: CourseTranscriptItem[]) => {
+    const groups: SemesterGroup[] = data?.semesters?.length
+      ? data.semesters
+      : [{ semesterId: null, semesterName: 'Học phần', startDate: null, registeredCredits: 0, gradedCredits: 0, earnedCredits: 0, gpa10: 0, gpa4: 0, courseIds: courses.map((c) => c.courseId) }];
+    return groups
+      .map((group) => ({ group, courses: courses.filter((c) => group.courseIds.includes(c.courseId)) }))
+      .filter((g) => g.courses.length > 0);
+  };
+
   const handleExportCsv = () => {
     if (!data || !data.courses.length) return;
 
     const headers = [
+      'Học kỳ',
       'Mã học phần',
       'Tên học phần',
       'Giảng viên',
@@ -160,7 +315,8 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
     ];
 
     const rows = data.courses.map((c) => [
-      `"${c.courseCode}"`,
+      `"${c.semesterName ?? ''}"`,
+      `"${c.courseCode}${c.sectionCode ? '-' + c.sectionCode : ''}"`,
       `"${c.courseTitle.replace(/"/g, '""')}"`,
       `"${c.teacherName}"`,
       c.credits,
@@ -186,33 +342,32 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
   };
 
   const getLetterColor = (letter: string) => {
-    if (letter.startsWith('A')) return 'bg-emerald-50 text-emerald-700 border-emerald-200';
-    if (letter.startsWith('B')) return 'bg-blue-50 text-blue-700 border-blue-200';
-    if (letter.startsWith('C')) return 'bg-amber-50 text-amber-700 border-amber-200';
-    if (letter.startsWith('D')) return 'bg-orange-50 text-orange-700 border-orange-200';
-    return 'bg-rose-50 text-rose-700 border-rose-200';
+    // Mực đỏ chỉ dành cho điểm chưa đạt; còn lại để màu chữ thường
+    if (letter.startsWith('D')) return 'text-amber-700';
+    if (letter.startsWith('F')) return 'text-rose-700';
+    return 'text-slate-900';
   };
 
   const getStatusBadge = (course: CourseTranscriptItem) => {
     if (course.isPassed) {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-          <CheckCircle2 className="w-3.5 h-3.5" />
+        <span className="inline-flex items-center gap-1.5 text-xs text-slate-600 whitespace-nowrap">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           {t('passedStatus')}
         </span>
       );
     }
     if (course.status === 'IN_PROGRESS') {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
-          <Clock className="w-3.5 h-3.5" />
+        <span className="inline-flex items-center gap-1.5 text-xs text-slate-600 whitespace-nowrap">
+          <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
           {t('inProgressStatus')}
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
-        <AlertCircle className="w-3.5 h-3.5" />
+      <span className="inline-flex items-center gap-1.5 text-xs text-slate-600 whitespace-nowrap">
+        <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
         {t('failedStatus')}
       </span>
     );
@@ -236,11 +391,11 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
     return (
       <div className="w-full max-w-3xl mx-auto my-12 p-8 bg-white rounded-2xl border border-slate-200 text-center space-y-4 shadow-sm">
         <AlertCircle className="w-12 h-12 text-rose-500 mx-auto" />
-        <h3 className="text-lg font-bold text-slate-900">{t('cannotLoadGrades')}</h3>
+        <h3 className="text-lg font-medium text-slate-900">{t('cannotLoadGrades')}</h3>
         <p className="text-sm text-slate-500">{error || t('queryError')}</p>
         <button
           onClick={fetchTranscript}
-          className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition-all shadow-xs"
+          className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs rounded-lg transition-colors shadow-xs"
         >
           {t('reloadBtn')}
         </button>
@@ -254,11 +409,8 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
       <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="p-2 bg-blue-50 text-blue-600 rounded-xl">
-              <Award className="w-6 h-6" />
-            </span>
             <div>
-              <h1 className="text-xl font-extrabold text-slate-900">{t('transcriptTitle')}</h1>
+              <h1 className="text-xl font-semibold text-slate-900">{t('transcriptTitle')}</h1>
               <p className="text-xs text-slate-500">
                 {t('transcriptSubtitle')}
               </p>
@@ -270,7 +422,7 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
             </span>
             <span>•</span>
             <span>
-              {t('studentIdLabel')}: <strong className="text-blue-700 font-mono">{data.student.studentCode}</strong>
+              {t('studentIdLabel')}: <strong className="text-blue-700 figure">{data.student.studentCode}</strong>
             </span>
             <span>•</span>
             <span>
@@ -286,7 +438,7 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
         <div className="flex items-center gap-3">
           <button
             onClick={handleExportCsv}
-            className="px-4 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-xl flex items-center gap-2 transition-all shadow-2xs"
+            className="px-4 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium text-xs rounded-lg flex items-center gap-2 transition-colors shadow-2xs"
           >
             <Download className="w-4 h-4 text-slate-500" />
             <span>{t('exportCsv')}</span>
@@ -298,30 +450,28 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {/* GPA 10 */}
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-2">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-semibold">
+          <div className="text-sm text-slate-500">
             <span>{t('gpa10')}</span>
-            <TrendingUp className="w-4 h-4 text-blue-600" />
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-black text-slate-900">{data.summary.averageGpa10.toFixed(2)}</span>
-            <span className="text-xs text-slate-400 font-bold">/ 10.0</span>
+            <span className="figure text-3xl font-medium text-slate-900">{data.summary.averageGpa10.toFixed(2)}</span>
+            <span className="text-xs text-slate-400 font-medium">/ 10.0</span>
           </div>
-          <p className="text-[11px] text-slate-500">{t('gpa10Sub')}</p>
+          <p className="text-xs text-slate-500">{t('gpa10Sub')}</p>
         </div>
 
         {/* GPA 4 */}
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-2">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-semibold">
+          <div className="text-sm text-slate-500">
             <span>{t('gpa4')}</span>
-            <Award className="w-4 h-4 text-indigo-600" />
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-black text-indigo-700">{data.summary.averageGpa4.toFixed(2)}</span>
-            <span className="text-xs text-slate-400 font-bold">/ 4.0</span>
+            <span className="figure text-3xl font-medium text-blue-700">{data.summary.averageGpa4.toFixed(2)}</span>
+            <span className="text-xs text-slate-400 font-medium">/ 4.0</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-[11px] text-slate-500">{t('classification')}:</span>
-            <span className={`px-2 py-0.5 rounded-md text-[10px] font-black border ${getLetterColor(data.summary.overallGrade)}`}>
+            <span className="text-xs text-slate-500">{t('classification')}:</span>
+            <span className={`text-xs font-medium ${getLetterColor(data.summary.overallGrade)}`}>
               {t('grade')} {data.summary.overallGrade}
             </span>
           </div>
@@ -329,35 +479,33 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
 
         {/* Credits */}
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-2">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-semibold">
+          <div className="text-sm text-slate-500">
             <span>{t('creditsEarned')}</span>
-            <BookOpen className="w-4 h-4 text-emerald-600" />
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-black text-emerald-700">{data.summary.earnedCredits}</span>
-            <span className="text-xs text-slate-400 font-bold">/ {data.summary.totalCredits} {t('creditsUnit')}</span>
+            <span className="figure text-3xl font-medium text-slate-900">{data.summary.earnedCredits}</span>
+            <span className="text-xs text-slate-400 font-medium">/ {data.summary.totalCredits} {t('creditsUnit')}</span>
           </div>
-          <p className="text-[11px] text-slate-500">{t('creditsEarnedSub')}</p>
+          <p className="text-xs text-slate-500">{t('creditsEarnedSub')}</p>
         </div>
 
         {/* Courses stats */}
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-2">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-semibold">
+          <div className="text-sm text-slate-500">
             <span>{t('courseStatusStats')}</span>
-            <CheckCircle2 className="w-4 h-4 text-amber-600" />
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-black text-slate-900">{data.summary.totalCourses}</span>
-            <span className="text-xs text-slate-400 font-bold">{t('coursesUnit')}</span>
+            <span className="figure text-3xl font-medium text-slate-900">{data.summary.totalCourses}</span>
+            <span className="text-xs text-slate-400 font-medium">{t('coursesUnit')}</span>
           </div>
-          <div className="flex items-center gap-3 text-[11px] text-slate-500 font-medium">
-            <span className="text-emerald-700 font-bold">{data.summary.passedCourses} {t('passedStatus')}</span>
+          <div className="flex items-center gap-3 text-xs text-slate-500 font-medium">
+            <span className="text-emerald-700 font-medium">{data.summary.passedCourses} {t('passedStatus')}</span>
             <span>•</span>
-            <span className="text-blue-700 font-bold">{data.summary.inProgressCourses} {t('inProgressStatus')}</span>
+            <span className="text-blue-700 font-medium">{data.summary.inProgressCourses} {t('inProgressStatus')}</span>
             {data.summary.failedCourses > 0 && (
               <>
                 <span>•</span>
-                <span className="text-rose-700 font-bold">{data.summary.failedCourses} {t('failedStatus')}</span>
+                <span className="text-rose-700 font-medium">{data.summary.failedCourses} {t('failedStatus')}</span>
               </>
             )}
           </div>
@@ -373,7 +521,7 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('searchGradePlaceholder')}
-            className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
 
@@ -382,7 +530,7 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
           <select
             value={filterStatus}
             onChange={(e: any) => setFilterStatus(e.target.value)}
-            className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option value="ALL">{t('filterAll')} ({data.courses.length})</option>
             <option value="PASSED">{t('filterPassed')} ({data.summary.passedCourses})</option>
@@ -397,17 +545,32 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
         {filteredCourses.length === 0 ? (
           <div className="bg-white p-12 rounded-2xl border border-slate-200 text-center space-y-2">
             <BookOpen className="w-10 h-10 text-slate-300 mx-auto" />
-            <h4 className="text-sm font-bold text-slate-700">{t('noCoursesFound')}</h4>
+            <h4 className="text-sm font-medium text-slate-700">{t('noCoursesFound')}</h4>
             <p className="text-xs text-slate-500">{t('noCoursesFoundSub')}</p>
           </div>
         ) : (
-          filteredCourses.map((course) => {
+          groupBySemester(filteredCourses).map(({ group, courses }) => (
+            <section key={group.semesterId ?? 'none'} className="space-y-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 px-1 pt-2">
+                <h2 className="text-sm font-semibold text-slate-900">{group.semesterName}</h2>
+                <p className="text-xs text-slate-500">
+                  <span className="figure">{group.registeredCredits}</span> tín chỉ đăng ký
+                  {group.gradedCredits > 0 && (
+                    <>
+                      {' '}· tích lũy <span className="figure">{group.earnedCredits}</span>
+                      {' '}· điểm TB học kỳ <span className="figure text-slate-900">{group.gpa10.toFixed(2)}</span>
+                      {' '}/ <span className="figure text-slate-900">{group.gpa4.toFixed(2)}</span>
+                    </>
+                  )}
+                </p>
+              </div>
+              {courses.map((course) => {
             const isExpanded = expandedCourseId === course.courseId;
 
             return (
               <div
                 key={course.courseId}
-                className="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden transition-all"
+                className="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden transition-colors"
               >
                 {/* Course Header Summary Row */}
                 <div
@@ -416,11 +579,20 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
                 >
                   <div className="space-y-1.5 flex-1">
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="font-mono text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-0.5 rounded-lg">
-                        {course.courseCode}
+                      <span className="figure text-xs text-slate-500">
+                        {course.courseCode}{course.sectionCode ? `-${course.sectionCode}` : ''}
                       </span>
-                      <h3 className="font-bold text-sm text-slate-900">{course.courseTitle}</h3>
+                      <h3 className="font-medium text-sm text-slate-900">{course.courseTitle}</h3>
                       {getStatusBadge(course)}
+                      {course.isRetake && (
+                        <span className="text-xs text-slate-600 border border-slate-200 rounded px-1.5 py-0.5">Học lại</span>
+                      )}
+                      {course.isFinalized && course.isCounted === false && (
+                        <span className="text-xs text-slate-500 border border-dashed border-slate-300 rounded px-1.5 py-0.5"
+                          title="Đã có lần học khác điểm cao hơn, lần này không tính vào điểm trung bình">
+                          Không tính
+                        </span>
+                      )}
                     </div>
                     <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
                       <span>{t('lecturerLabel')}: <strong className="text-slate-700">{course.teacherName}</strong></span>
@@ -428,7 +600,7 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
                       <span>{course.credits} {t('creditsUnit')}</span>
                       <span>•</span>
                       <span>
-                        {t('courseProgressPct')}: <strong className="text-blue-600">{course.progressPercentage}%</strong>
+                        {t('courseProgressPct')}: <strong className="figure font-normal text-slate-700">{course.progressPercentage}%</strong>
                       </span>
                     </div>
                   </div>
@@ -436,50 +608,50 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
                   {/* Grade Components Summary */}
                   <div className="flex items-center gap-4 sm:gap-6 flex-wrap justify-between lg:justify-end">
                     {/* Attendance Score */}
-                    <div className="text-center">
-                      <span className="block text-[10px] text-slate-400 font-semibold uppercase">
+                    <div className="w-24 text-right">
+                      <span className="block text-xs text-slate-500 whitespace-nowrap">
                         {t('attendanceScore')} ({course.weightAttendance}%)
                       </span>
-                      <span className="text-sm font-bold text-slate-800">
+                      <span className="figure text-sm text-slate-800">
                         {course.attendanceScore.toFixed(1)}
                       </span>
                     </div>
 
                     {/* Assignment Score */}
-                    <div className="text-center">
-                      <span className="block text-[10px] text-slate-400 font-semibold uppercase">
+                    <div className="w-24 text-right">
+                      <span className="block text-xs text-slate-500 whitespace-nowrap">
                         {t('assignmentScore')} ({course.weightAssignments}%)
                       </span>
-                      <span className="text-sm font-bold text-slate-800">
+                      <span className="figure text-sm text-slate-800">
                         {course.assignmentScore.toFixed(1)}
                       </span>
                     </div>
 
                     {/* Exam Score */}
-                    <div className="text-center">
-                      <span className="block text-[10px] text-slate-400 font-semibold uppercase">
+                    <div className="w-24 text-right">
+                      <span className="block text-xs text-slate-500 whitespace-nowrap">
                         {t('examScore')} ({course.weightFinalExam}%)
                       </span>
-                      <span className="text-sm font-bold text-slate-800">
+                      <span className="figure text-sm text-slate-800">
                         {course.examScore > 0 ? course.examScore.toFixed(1) : '—'}
                       </span>
                     </div>
 
                     {/* Total Score */}
-                    <div className="text-center pl-3 border-l border-slate-200">
-                      <span className="block text-[10px] text-slate-400 font-semibold uppercase">{t('totalGrade')}</span>
-                      <div className="flex items-baseline gap-1 justify-center">
-                        <span className="text-base font-extrabold text-blue-700">
+                    <div className="w-24 text-right pl-4 border-l border-slate-200">
+                      <span className="block text-xs text-slate-500 whitespace-nowrap">{t('totalGrade')}</span>
+                      <div className="flex items-baseline gap-1 justify-end">
+                        <span className="figure text-base font-medium text-blue-700">
                           {course.totalScore.toFixed(2)}
                         </span>
-                        <span className="text-[10px] text-slate-400">/10</span>
+                        <span className="text-xs text-slate-400">/10</span>
                       </div>
                     </div>
 
                     {/* Letter Grade */}
-                    <div className="text-center">
-                      <span className={`px-3 py-1 rounded-full text-xs font-black border ${getLetterColor(course.letterGrade)}`}>
-                        {t('grade')} {course.letterGrade}
+                    <div className="w-20 text-right whitespace-nowrap">
+                      <span className={`figure text-base font-medium ${getLetterColor(course.letterGrade)}`}>
+                        {course.letterGrade}
                       </span>
                     </div>
 
@@ -493,15 +665,17 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
                 {/* Expanded Details: Breakdown & Practice Assignments */}
                 {isExpanded && (
                   <div className="p-6 bg-slate-50/50 space-y-6">
+                    <AppealBox course={course} onSent={fetchTranscript} />
+                    {course.attendanceFromRecords !== false && !course.isFinalized && <AttendanceStrip courseId={course.courseId} />}
                     {/* Assignments Breakdown Table */}
                     <div className="space-y-3">
-                      <h4 className="font-bold text-sm text-slate-900 flex items-center gap-2">
-                        <FileText className="w-4 h-4 text-indigo-600" />
+                      <h4 className="font-medium text-sm text-slate-900 flex items-center gap-2">
+                        <FileText className="w-4 h-4 text-slate-400" />
                         {t('assignmentsListTitle')} ({course.assignments.length})
                       </h4>
 
                       {course.assignments.length === 0 ? (
-                        <p className="text-xs text-slate-500 italic p-4 bg-white rounded-xl border border-slate-200">
+                        <p className="text-xs text-slate-500 p-4 bg-white rounded-xl border border-slate-200">
                           {t('noAssignmentsForCourse')}
                         </p>
                       ) : (
@@ -509,7 +683,7 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
                           <div className="overflow-x-auto">
                             <table className="w-full text-left border-collapse">
                               <thead>
-                                <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-600 uppercase">
+                                <tr className="bg-slate-50 border-b border-slate-200 text-xs font-medium text-slate-600 ">
                                   <th className="p-3.5">{t('assignmentName')}</th>
                                   <th className="p-3.5">{t('dueDate')}</th>
                                   <th className="p-3.5">{t('submissionStatus')}</th>
@@ -524,7 +698,7 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
 
                                   return (
                                     <tr key={ass.id} className="hover:bg-slate-50/70 transition-colors">
-                                      <td className="p-3.5 font-bold text-slate-900 max-w-xs">
+                                      <td className="p-3.5 font-medium text-slate-900 max-w-xs">
                                         {ass.title}
                                       </td>
                                       <td className="p-3.5 text-slate-600 whitespace-nowrap">
@@ -533,23 +707,23 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
                                       <td className="p-3.5 whitespace-nowrap">
                                         {ass.isSubmitted ? (
                                           <div className="space-y-0.5">
-                                            <span className="inline-flex items-center gap-1 text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200 text-[11px]">
+                                            <span className="inline-flex items-center gap-1 text-emerald-700 font-medium bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200 text-xs">
                                               <CheckCircle2 className="w-3 h-3" />
                                               {t('submittedStatus')}
                                             </span>
                                             {ass.submittedAt && (
-                                              <p className="text-[10px] text-slate-400">
+                                              <p className="text-xs text-slate-400">
                                                 {ass.submittedAt}
                                               </p>
                                             )}
                                           </div>
                                         ) : ass.status === 'OVERDUE' ? (
-                                          <span className="inline-flex items-center gap-1 text-rose-700 font-bold bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200 text-[11px]">
+                                          <span className="inline-flex items-center gap-1 text-rose-700 font-medium bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200 text-xs">
                                             <AlertCircle className="w-3 h-3" />
                                             {t('overdueStatus')}
                                           </span>
                                         ) : (
-                                          <span className="inline-flex items-center gap-1 text-slate-500 font-bold bg-slate-100 px-2 py-0.5 rounded-md text-[11px]">
+                                          <span className="inline-flex items-center gap-1 text-slate-500 font-medium bg-slate-100 px-2 py-0.5 rounded-md text-xs">
                                             <Clock className="w-3 h-3" />
                                             {t('notSubmittedStatus')}
                                           </span>
@@ -582,16 +756,16 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
                                             <span>Repository</span>
                                           </a>
                                         ) : (
-                                          <span className="text-slate-400 italic text-[11px]">{t('noFiles')}</span>
+                                          <span className="text-slate-400 italic text-xs">{t('noFiles')}</span>
                                         )}
                                       </td>
                                       <td className="p-3.5 text-center whitespace-nowrap">
                                         {isGraded ? (
                                           <div className="inline-flex items-baseline gap-0.5">
-                                            <span className="font-extrabold text-blue-700 text-sm">
+                                            <span className="font-semibold text-blue-700 text-sm">
                                               {ass.grade!.toFixed(1)}
                                             </span>
-                                            <span className="text-[10px] text-slate-400">/{ass.maxScore}</span>
+                                            <span className="text-xs text-slate-400">/{ass.maxScore}</span>
                                           </div>
                                         ) : (
                                           <span className="text-slate-400 text-xs italic">{t('notGradedYet')}</span>
@@ -604,7 +778,7 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
                                             <p className="text-slate-800 leading-relaxed">{ass.feedback}</p>
                                           </div>
                                         ) : (
-                                          <span className="text-slate-400 italic text-[11px]">{t('noFeedbackYet')}</span>
+                                          <span className="text-slate-400 italic text-xs">{t('noFeedbackYet')}</span>
                                         )}
                                       </td>
                                     </tr>
@@ -620,7 +794,9 @@ export const StudentGradesPage: React.FC<Props> = ({ user, onOpenCourseStudy: _o
                 )}
               </div>
             );
-          })
+              })}
+            </section>
+          ))
         )}
       </div>
     </div>

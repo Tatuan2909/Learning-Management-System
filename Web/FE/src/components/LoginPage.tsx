@@ -83,18 +83,15 @@ export const LoginPage: React.FC<Props> = ({ onLoginSuccess, onOpenAdminLogin })
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/50 to-indigo-50/50 flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden font-sans">
-      {/* Background Soft Orbs */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-400/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-400/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden font-sans">
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10 px-4">
         <div className="flex justify-center">
-          <div className="p-3.5 bg-blue-600 rounded-2xl shadow-lg shadow-blue-500/25">
-            <GraduationCap className="w-10 h-10 text-white" />
+          <div className="p-2.5 bg-blue-600 rounded-xl">
+            <GraduationCap className="w-7 h-7 text-white" strokeWidth={1.5} />
           </div>
         </div>
-        <h2 className="mt-4 text-center text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h2 className="mt-4 text-center text-2xl font-semibold text-slate-900">
           Hệ thống LMS
         </h2>
         <p className="mt-1 text-center text-xs sm:text-sm text-slate-500 font-medium">
@@ -103,7 +100,7 @@ export const LoginPage: React.FC<Props> = ({ onLoginSuccess, onOpenAdminLogin })
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10 px-4">
-        <div className="bg-white border border-slate-200/80 py-8 px-6 shadow-xl shadow-slate-200/50 rounded-3xl sm:px-10">
+        <div className="bg-white border border-slate-200/80 py-8 px-6 shadow-sm rounded-2xl sm:px-10">
           {error && !isMaintenance && (
             <div className="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 flex items-start gap-3 text-rose-700 text-xs font-semibold">
               <AlertCircle className="w-5 h-5 text-rose-600 flex-shrink-0 mt-0.5" />
@@ -115,18 +112,14 @@ export const LoginPage: React.FC<Props> = ({ onLoginSuccess, onOpenAdminLogin })
             /* Khi hệ thống đang bảo trì: KHÔNG HIỆN TEXT INPUT, CHỈ HIỆN THÔNG BÁO BẢO TRÌ */
             <div className="text-center py-2">
               <div className="w-16 h-16 mx-auto mb-4 bg-amber-100 rounded-2xl flex items-center justify-center shadow-inner relative">
-                <Wrench className="w-8 h-8 text-amber-600 animate-pulse" />
-                <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-amber-500"></span>
-                </span>
+                <Wrench className="w-8 h-8 text-amber-600" strokeWidth={1.5} />
               </div>
 
-              <span className="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-300 mb-3">
+              <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300 mb-3">
                 Chế độ bảo trì hệ thống
               </span>
 
-              <h3 className="text-xl font-bold text-slate-900 mb-2">
+              <h3 className="text-xl font-medium text-slate-900 mb-2">
                 Tạm dừng tiếp nhận đăng nhập
               </h3>
 
@@ -134,7 +127,7 @@ export const LoginPage: React.FC<Props> = ({ onLoginSuccess, onOpenAdminLogin })
                 <p className="text-xs text-amber-900 leading-relaxed font-medium">
                   {maintenanceMessage || 'Hệ thống đang trong chế độ bảo trì định kỳ để nâng cấp cơ sở dữ liệu và hệ thống. Sinh viên và Giảng viên tạm thời không thể đăng nhập. Vui lòng quay lại sau.'}
                 </p>
-                <div className="mt-3 pt-3 border-t border-amber-200/80 space-y-1.5 text-[11px] text-amber-800">
+                <div className="mt-3 pt-3 border-t border-amber-200/80 space-y-1.5 text-xs text-amber-800">
                   <div className="flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                     <span>Toàn bộ dữ liệu điểm số và học tập được bảo toàn an toàn.</span>
@@ -150,7 +143,7 @@ export const LoginPage: React.FC<Props> = ({ onLoginSuccess, onOpenAdminLogin })
                 type="button"
                 onClick={checkStatus}
                 disabled={checkingStatus}
-                className="w-full py-3 px-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-2xs mb-4"
+                className="w-full py-3 px-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium transition-colors flex items-center justify-center gap-2 shadow-2xs mb-4"
               >
                 <RotateCw className={`w-4 h-4 ${checkingStatus ? 'animate-spin text-blue-600' : 'text-slate-500'}`} />
                 <span>{checkingStatus ? 'Đang kiểm tra kết nối...' : 'Kiểm tra lại trạng thái hệ thống'}</span>
@@ -169,7 +162,7 @@ export const LoginPage: React.FC<Props> = ({ onLoginSuccess, onOpenAdminLogin })
                   }}
                   className="text-xs text-slate-500 hover:text-blue-600 font-semibold transition-colors"
                 >
-                  Bạn là Quản trị viên? <span className="underline font-bold text-blue-600">Đăng nhập Admin</span>
+                  Bạn là Quản trị viên? <span className="underline font-medium text-blue-600">Đăng nhập Admin</span>
                 </button>
               </div>
             </div>
@@ -177,7 +170,7 @@ export const LoginPage: React.FC<Props> = ({ onLoginSuccess, onOpenAdminLogin })
             /* Khi hệ thống hoạt động bình thường: HIỂN THỊ ĐẦY ĐỦ FORM ĐĂNG NHẬP */
             <form className="space-y-5" onSubmit={handleSubmit}>
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-medium text-slate-700 mb-2">
                   Tên đăng nhập
                 </label>
                 <div className="relative rounded-xl shadow-2xs">
@@ -189,13 +182,13 @@ export const LoginPage: React.FC<Props> = ({ onLoginSuccess, onOpenAdminLogin })
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Nhập Mã SV hoặc Mã GV"
-                    className="block w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+                    className="block w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-medium text-slate-700 mb-2">
                   Mật khẩu
                 </label>
                 <div className="relative rounded-xl shadow-2xs">
@@ -207,7 +200,7 @@ export const LoginPage: React.FC<Props> = ({ onLoginSuccess, onOpenAdminLogin })
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="block w-full pl-11 pr-11 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+                    className="block w-full pl-11 pr-11 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-colors"
                   />
                   <button
                     type="button"
@@ -224,13 +217,13 @@ export const LoginPage: React.FC<Props> = ({ onLoginSuccess, onOpenAdminLogin })
                   <input type="checkbox" className="rounded bg-slate-100 border-slate-300 text-blue-600 focus:ring-blue-500" defaultChecked />
                   <span>Ghi nhớ đăng nhập</span>
                 </label>
-                <a href="#forgot" className="text-blue-600 hover:underline font-bold">Quên mật khẩu?</a>
+                <a href="#forgot" className="text-blue-600 hover:underline font-medium">Quên mật khẩu?</a>
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 px-4 border border-transparent rounded-xl shadow-md text-sm font-extrabold text-white bg-blue-600 hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all disabled:opacity-50 flex justify-center items-center gap-2"
+                className="w-full py-3.5 px-4 border border-transparent rounded-xl shadow-sm text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors disabled:opacity-50 flex justify-center items-center gap-2"
               >
                 {loading ? (
                   <>

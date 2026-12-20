@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'http://localhost:5000/api';
+// Đổi máy chủ API bằng biến VITE_API_URL (vd. http://localhost:5099/api), mặc định cổng 5000
+export const API_BASE_URL: string = (import.meta as any).env?.VITE_API_URL || 'http://localhost:5000/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,

@@ -9,6 +9,7 @@ using Lms.Domain.Enums;
 using Lms.Application.DTOs;
 using Lms.Application.Interfaces;
 using Microsoft.AspNetCore.Authorization;
+using Lms.Api.Extensions;
 
 namespace Lms.Api.Controllers;
 
@@ -20,15 +21,21 @@ public class AdminController : ControllerBase
     private readonly LmsDbContext _db;
     private readonly ISystemSettingsService _systemSettings;
     private readonly IPasswordHasher _passwordHasher;
+    private readonly IAcademicService _academic;
+    private readonly IGradingService _grading;
 
     public AdminController(
         LmsDbContext db, 
         ISystemSettingsService systemSettings,
-        IPasswordHasher passwordHasher)
+        IPasswordHasher passwordHasher,
+        IAcademicService academic,
+        IGradingService grading)
     {
         _db = db;
         _systemSettings = systemSettings;
         _passwordHasher = passwordHasher;
+        _academic = academic;
+        _grading = grading;
     }
 
     /// <summary>
@@ -358,51 +365,69 @@ public class AdminController : ControllerBase
     }
 
     /// <summary>
-    /// Danh sách tất cả các khóa học trong hệ thống
+    /// Danh sách lớp học phần, lọc được theo học kỳ (?semesterId=...)
     /// </summary>
     [HttpGet("courses")]
-    public async Task<IActionResult> GetCourses()
+    public async Task<IActionResult> GetCourses([FromQuery] Guid? semesterId = null)
     {
-        var courses = await _db.Courses
-            .Include(c => c.Teacher)
-            .Include(c => c.Enrollments)
-            .OrderByDescending(c => c.CreatedAt)
+        var query = _db.Courses.AsQueryable();
+        if (semesterId.HasValue) query = query.Where(c => c.SemesterId == semesterId);
+
+        var courses = await query
+            .OrderByDescending(c => c.Semester != null ? c.Semester.StartDate : DateTime.MinValue)
+            .ThenBy(c => c.CourseCode).ThenBy(c => c.SectionCode)
+            .Select(c => new
+            {
+                c.Id, c.CourseCode, c.Title, c.Department, c.TeacherId, TeacherName = c.Teacher.FullName,
+                StudentsCount = c.Enrollments.Count, c.IsPublished, c.SemesterId,
+                SemesterName = c.Semester != null ? c.Semester.Name : null, c.Credits, c.SectionCode, c.MaxStudents
+            })
             .ToListAsync();
 
-        var result = courses.Select(c => new
-        {
-            id = c.Id.ToString(),
-            courseCode = c.CourseCode,
-            title = c.Title,
-            department = "Khoa Công nghệ Thông tin",
-            teacherName = c.Teacher.FullName,
-            studentsCount = c.Enrollments.Count,
-            status = c.IsPublished ? "ACTIVE" : "ARCHIVED"
-        });
-
-        return Ok(result);
+        return Ok(courses.Select(c => ToAdminCourse(c.Id, c.CourseCode, c.Title, c.Department, c.TeacherId, c.TeacherName,
+            c.StudentsCount, c.IsPublished, c.SemesterId, c.SemesterName, c.Credits, c.SectionCode, c.MaxStudents)));
     }
 
     /// <summary>
-    /// Tạo khóa học mới cho hệ thống
+    /// Mở lớp học phần mới: chọn học kỳ (mặc định học kỳ hiện hành), giảng viên, số tín chỉ và mã lớp
     /// </summary>
     [HttpPost("courses")]
     public async Task<IActionResult> CreateCourse([FromBody] CreateAdminCourseDto request)
     {
-        // Gán cho giảng viên đầu tiên tìm thấy hoặc giảng viên mẫu
-        var teacher = await _db.Users.FirstOrDefaultAsync(u => u.Role == UserRole.TEACHER)
-            ?? await _db.Users.FirstOrDefaultAsync();
+        if (string.IsNullOrWhiteSpace(request.CourseCode) || string.IsNullOrWhiteSpace(request.Title))
+            return BadRequest(new { message = "Nhập mã học phần và tên học phần." });
 
-        if (teacher == null) return BadRequest("Chưa có giảng viên trong hệ thống để phân công khóa học.");
+        var teacher = request.TeacherId.HasValue
+            ? await _db.Users.FirstOrDefaultAsync(u => u.Id == request.TeacherId && u.Role == UserRole.TEACHER)
+            : await _db.Users.FirstOrDefaultAsync(u => u.Role == UserRole.TEACHER && u.FullName == request.TeacherName);
+        if (teacher == null) return BadRequest(new { message = "Chọn giảng viên phụ trách lớp học phần." });
+
+        var currentSemester = request.SemesterId.HasValue ? null : await _academic.GetCurrentSemesterAsync();
+        var semesterId = request.SemesterId ?? (currentSemester != null ? Guid.Parse(currentSemester.Id) : null);
+        if (request.SemesterId.HasValue && !await _db.Semesters.AnyAsync(x => x.Id == request.SemesterId))
+            return BadRequest(new { message = "Học kỳ không tồn tại." });
+
+        var credits = request.Credits ?? 3;
+        if (credits is < 1 or > 10) return BadRequest(new { message = "Số tín chỉ từ 1 đến 10." });
+
+        var code = request.CourseCode.Trim().ToUpperInvariant();
+        var section = string.IsNullOrWhiteSpace(request.SectionCode) ? await NextSectionCodeAsync(code, semesterId) : request.SectionCode.Trim();
+        if (await _db.Courses.AnyAsync(c => c.CourseCode == code && c.SemesterId == semesterId && c.SectionCode == section))
+            return Conflict(new { message = $"Học kỳ này đã có lớp {code}-{section}." });
 
         var course = new Course
         {
             Id = Guid.NewGuid(),
-            CourseCode = request.CourseCode.Trim(),
+            CourseCode = code,
             Title = request.Title.Trim(),
+            Department = string.IsNullOrWhiteSpace(request.Department) ? null : request.Department.Trim(),
             TeacherId = teacher.Id,
-            Description = "Khóa học mở bởi Quản trị viên hệ thống",
+            Description = "Lớp học phần mở bởi Quản trị viên hệ thống",
             IsPublished = true,
+            SemesterId = semesterId,
+            Credits = credits,
+            SectionCode = section,
+            MaxStudents = request.MaxStudents,
             WeightAttendance = 10,
             WeightAssignments = 30,
             WeightFinalExam = 60,
@@ -410,56 +435,68 @@ public class AdminController : ControllerBase
             UpdatedAt = DateTime.UtcNow
         };
 
-        var defaultSection = new CourseSection
+        _db.Courses.Add(course);
+        _db.CourseSections.Add(new CourseSection
         {
             Id = Guid.NewGuid(),
             CourseId = course.Id,
-            Title = "Week 1: Bắt đầu học phần",
+            Title = "Giới thiệu môn học",
             OrderIndex = 1,
             IsExpanded = true,
             IsLocked = false
-        };
-
-        _db.Courses.Add(course);
-        _db.CourseSections.Add(defaultSection);
+        });
         await _db.SaveChangesAsync();
 
-        return Ok(new
-        {
-            id = course.Id.ToString(),
-            courseCode = course.CourseCode,
-            title = course.Title,
-            department = request.Department ?? "Khoa Công nghệ Thông tin",
-            teacherName = teacher.FullName,
-            studentsCount = 0,
-            status = "ACTIVE"
-        });
+        var semesterName = semesterId.HasValue ? await _db.Semesters.Where(x => x.Id == semesterId).Select(x => x.Name).FirstOrDefaultAsync() : null;
+        return Ok(ToAdminCourse(course.Id, course.CourseCode, course.Title, course.Department, teacher.Id, teacher.FullName,
+            0, true, semesterId, semesterName, credits, section, course.MaxStudents));
     }
 
     /// <summary>
-    /// Cập nhật thông tin khóa học
+    /// Cập nhật thông tin lớp học phần
     /// </summary>
     [HttpPut("courses/{courseId}")]
     public async Task<IActionResult> UpdateCourse(Guid courseId, [FromBody] UpdateAdminCourseDto request)
     {
-        var course = await _db.Courses.FindAsync(courseId);
+        var course = await _db.Courses.Include(c => c.Teacher).Include(c => c.Semester).FirstOrDefaultAsync(c => c.Id == courseId);
         if (course == null) return NotFound(new { message = "Khóa học không tồn tại." });
 
         if (!string.IsNullOrWhiteSpace(request.CourseCode)) course.CourseCode = request.CourseCode.Trim().ToUpperInvariant();
         if (!string.IsNullOrWhiteSpace(request.Title)) course.Title = request.Title.Trim();
+        if (request.Department != null) course.Department = string.IsNullOrWhiteSpace(request.Department) ? null : request.Department.Trim();
         if (request.IsPublished.HasValue) course.IsPublished = request.IsPublished.Value;
+        if (request.Credits.HasValue)
+        {
+            if (request.Credits is < 1 or > 10) return BadRequest(new { message = "Số tín chỉ từ 1 đến 10." });
+            course.Credits = request.Credits.Value;
+        }
+        if (!string.IsNullOrWhiteSpace(request.SectionCode)) course.SectionCode = request.SectionCode.Trim();
+        if (request.MaxStudents.HasValue) course.MaxStudents = request.MaxStudents.Value > 0 ? request.MaxStudents : null;
+        if (request.SemesterId.HasValue)
+        {
+            var semester = await _db.Semesters.FindAsync(request.SemesterId.Value);
+            if (semester == null) return BadRequest(new { message = "Học kỳ không tồn tại." });
+            course.SemesterId = semester.Id;
+            course.Semester = semester;
+        }
+        if (request.TeacherId.HasValue)
+        {
+            var teacher = await _db.Users.FirstOrDefaultAsync(u => u.Id == request.TeacherId && u.Role == UserRole.TEACHER);
+            if (teacher == null) return BadRequest(new { message = "Giảng viên không tồn tại." });
+            course.TeacherId = teacher.Id;
+            course.Teacher = teacher;
+        }
+
+        if (await _db.Courses.AnyAsync(c => c.Id != course.Id && c.CourseCode == course.CourseCode
+                && c.SemesterId == course.SemesterId && c.SectionCode == course.SectionCode))
+            return Conflict(new { message = $"Học kỳ này đã có lớp {course.CourseCode}-{course.SectionCode}." });
 
         course.UpdatedAt = DateTime.UtcNow;
         await _db.SaveChangesAsync();
 
-        return Ok(new
-        {
-            id = course.Id.ToString(),
-            courseCode = course.CourseCode,
-            title = course.Title,
-            status = course.IsPublished ? "ACTIVE" : "ARCHIVED",
-            message = "Cập nhật khóa học thành công!"
-        });
+        var count = await _db.Enrollments.CountAsync(e => e.CourseId == courseId);
+        return Ok(ToAdminCourse(course.Id, course.CourseCode, course.Title, course.Department, course.TeacherId, course.Teacher.FullName,
+            count, course.IsPublished, course.SemesterId, course.Semester?.Name, course.Credits, course.SectionCode, course.MaxStudents));
     }
 
     /// <summary>
@@ -483,6 +520,107 @@ public class AdminController : ControllerBase
         await _db.SaveChangesAsync();
         return Ok(new { message = "Đã xóa khóa học thành công!" });
     }
+
+    /// <summary>
+    /// Mở khóa bảng điểm của lớp học phần để giảng viên sửa điểm
+    /// </summary>
+    [HttpPost("courses/{courseId}/gradebook/unlock")]
+    public async Task<IActionResult> UnlockGradebook(Guid courseId, [FromBody] UnlockGradebookRequest? request = null)
+    {
+        var result = await _grading.UnlockGradebookAsync(courseId, User.GetUserId(), request?.Reason);
+        if (!result.IsOk) return this.ToActionResult(result);
+        return Ok(new { unlocked = result.Value, message = $"Đã mở khóa {result.Value} điểm tổng kết." });
+    }
+
+    /// <summary>
+    /// Nhật ký thay đổi điểm tổng kết của lớp học phần (mới nhất trước)
+    /// </summary>
+    [HttpGet("courses/{courseId}/gradebook/audit")]
+    public async Task<IActionResult> GetGradebookAudit(Guid courseId)
+    {
+        var rows = await _db.GradeAuditLogs
+            .Where(l => l.Enrollment.CourseId == courseId)
+            .OrderByDescending(l => l.ChangedAt)
+            .Select(l => new
+            {
+                id = l.Id,
+                studentId = l.Enrollment.StudentId,
+                studentCode = l.Enrollment.Student.StudentProfile != null ? l.Enrollment.Student.StudentProfile.StudentCode : null,
+                fullName = l.Enrollment.Student.FullName,
+                action = l.Action,
+                oldAttendanceScore = l.OldAttendanceScore,
+                oldAssignmentsScore = l.OldAssignmentsScore,
+                oldFinalExamScore = l.OldFinalExamScore,
+                oldTotalScore = l.OldTotalScore,
+                newAttendanceScore = l.NewAttendanceScore,
+                newAssignmentsScore = l.NewAssignmentsScore,
+                newFinalExamScore = l.NewFinalExamScore,
+                newTotalScore = l.NewTotalScore,
+                reason = l.Reason,
+                changedBy = l.ChangedBy,
+                changedByName = _db.Users.Where(u => u.Id == l.ChangedBy).Select(u => u.FullName).FirstOrDefault(),
+                changedAt = l.ChangedAt
+            })
+            .ToListAsync();
+        return Ok(rows);
+    }
+
+    public class UnlockGradebookRequest
+    {
+        public string? Reason { get; set; }
+    }
+
+    // ==========================================
+    // HỌC KỲ / NĂM HỌC (SEMESTERS)
+    // ==========================================
+
+    [HttpGet("semesters")]
+    public async Task<IActionResult> GetSemesters() => Ok(await _academic.ListSemestersAsync());
+
+    [HttpPost("semesters")]
+    public async Task<IActionResult> CreateSemester([FromBody] SaveSemesterRequest request) =>
+        this.ToActionResult(await _academic.CreateSemesterAsync(request));
+
+    [HttpPut("semesters/{id}")]
+    public async Task<IActionResult> UpdateSemester(Guid id, [FromBody] SaveSemesterRequest request) =>
+        this.ToActionResult(await _academic.UpdateSemesterAsync(id, request));
+
+    [HttpDelete("semesters/{id}")]
+    public async Task<IActionResult> DeleteSemester(Guid id) =>
+        this.ToActionResult(await _academic.DeleteSemesterAsync(id));
+
+    [HttpPost("semesters/{id}/set-current")]
+    public async Task<IActionResult> SetCurrentSemester(Guid id) =>
+        this.ToActionResult(await _academic.SetCurrentSemesterAsync(id));
+
+    /// <summary>Mã lớp kế tiếp ("01", "02", ...) của học phần trong học kỳ.</summary>
+    private async Task<string> NextSectionCodeAsync(string courseCode, Guid? semesterId)
+    {
+        var existing = await _db.Courses
+            .Where(c => c.CourseCode == courseCode && c.SemesterId == semesterId)
+            .Select(c => c.SectionCode).ToListAsync();
+        var n = 1;
+        while (existing.Contains(n.ToString("00"))) n++;
+        return n.ToString("00");
+    }
+
+    private static object ToAdminCourse(Guid id, string courseCode, string title, string? department, Guid teacherId, string teacherName,
+        int studentsCount, bool isPublished, Guid? semesterId, string? semesterName, int credits, string sectionCode, int? maxStudents) => new
+    {
+        id = id.ToString(),
+        courseCode,
+        title,
+        department = department ?? "",
+        teacherId = teacherId.ToString(),
+        teacherName,
+        studentsCount,
+        status = isPublished ? "ACTIVE" : "ARCHIVED",
+        semesterId = semesterId?.ToString(),
+        semesterName,
+        credits,
+        sectionCode,
+        maxStudents
+    };
 
     // ==========================================
     // QUẢN LÝ KHOA / ĐƠN VỊ (DEPARTMENTS)
@@ -895,8 +1033,10 @@ public class AdminController : ControllerBase
 public record CreateAdminUserDto(string FullName, string Email, string Role, string Code, string DepartmentOrClass);
 public record UpdateAdminUserDto(string? FullName, string? Email, string? Role, string? Code, string? DepartmentOrClass);
 public record ResetPasswordAdminDto(string? NewPassword);
-public record CreateAdminCourseDto(string CourseCode, string Title, string? Department, string? TeacherName);
-public record UpdateAdminCourseDto(string? CourseCode, string? Title, string? Department, string? TeacherName, bool? IsPublished);
+public record CreateAdminCourseDto(string CourseCode, string Title, string? Department, string? TeacherName,
+    Guid? TeacherId = null, Guid? SemesterId = null, int? Credits = null, string? SectionCode = null, int? MaxStudents = null);
+public record UpdateAdminCourseDto(string? CourseCode, string? Title, string? Department, string? TeacherName, bool? IsPublished,
+    Guid? TeacherId = null, Guid? SemesterId = null, int? Credits = null, string? SectionCode = null, int? MaxStudents = null);
 public record CreateDepartmentDto(string Code, string Name, string? DeanName, string? Email, string? Phone, string? OfficeLocation, string? Description);
 public record UpdateDepartmentDto(string? Code, string? Name, string? DeanName, string? Email, string? Phone, string? OfficeLocation, string? Description);
 public record CreateMajorDto(Guid DepartmentId, string Code, string Name, string? DegreeLevel, int? TotalCredits, double? DurationYears, string? Description);

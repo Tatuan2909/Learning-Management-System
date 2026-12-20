@@ -5,6 +5,9 @@ namespace Lms.Application.DTOs;
 
 public class CourseDetailDto
 {
+    public string? SemesterName { get; set; }
+    public int Credits { get; set; } = 3;
+    public string SectionCode { get; set; } = "01";
     public Guid Id { get; set; }
     public string CourseCode { get; set; } = string.Empty;
     public string Title { get; set; } = string.Empty;

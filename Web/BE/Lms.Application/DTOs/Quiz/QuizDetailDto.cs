@@ -10,5 +10,7 @@ public class QuizDetailDto
     public string Title { get; set; } = string.Empty;
     public double PassingScore { get; set; }
     public int TimeLimitMinutes { get; set; }
+    /// <summary>Số giây còn lại của lượt làm bài đang mở (tính từ thời điểm bắt đầu ghi ở server)</summary>
+    public int? RemainingSeconds { get; set; }
     public List<QuizQuestionDto> Questions { get; set; } = new();
 }

@@ -1,0 +1,2190 @@
+{
+ "code": "INT2211",
+ "weeks": [
+  {
+   "week": 1,
+   "topic": "Mô hình thực thể - liên kết",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong mô hình thực thể - liên kết (ER), thực thể (entity) là gì?",
+     "options": [
+      "Một đối tượng hay sự vật có thể phân biệt được trong thế giới thực mà ta cần lưu trữ thông tin",
+      "Một giá trị đơn lẻ của một thuộc tính",
+      "Một câu lệnh SQL dùng để tạo bảng",
+      "Một ràng buộc giữa hai cột trong cùng bảng"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Thực thể là đối tượng phân biệt được cần quản lý thông tin."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuộc tính nào sau đây phù hợp nhất để làm khóa chính (primary key) của thực thể SINHVIEN?",
+     "options": [
+      "HoTen (họ tên)",
+      "MaSV (mã sinh viên)",
+      "NgaySinh (ngày sinh)",
+      "Lop (lớp sinh hoạt)"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Mã sinh viên là duy nhất cho mỗi sinh viên nên xác định được từng thực thể."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuộc tính đa trị (multivalued attribute) là thuộc tính:",
+     "options": [
+      "Luôn được tính từ thuộc tính khác",
+      "Gồm nhiều thành phần con như họ, tên đệm, tên",
+      "Có thể nhận nhiều giá trị cho cùng một thực thể, ví dụ số điện thoại của một sinh viên",
+      "Bắt buộc phải khác nhau giữa mọi thực thể"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Đa trị nghĩa là một thực thể có thể có nhiều giá trị cho thuộc tính đó."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuộc tính suy diễn (derived attribute) có đặc điểm nào?",
+     "options": [
+      "Luôn là khóa chính của thực thể",
+      "Có thể nhận nhiều giá trị cùng lúc",
+      "Chỉ tồn tại ở thực thể yếu",
+      "Giá trị được tính từ thuộc tính khác, ví dụ Tuoi tính từ NgaySinh"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Tuổi được suy ra từ ngày sinh và ngày hiện tại."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một khoa có nhiều giảng viên, mỗi giảng viên thuộc đúng một khoa. Bản số (cardinality) của liên kết KHOA - GIANGVIEN là:",
+     "options": [
+      "1 - N (một-nhiều)",
+      "1 - 1 (một-một)",
+      "N - M (nhiều-nhiều)",
+      "M - 1 theo chiều từ khoa sang giảng viên"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Một khoa có nhiều giảng viên còn mỗi giảng viên chỉ thuộc một khoa."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Khi chuyển liên kết N - M giữa SINHVIEN và MONHOC sang mô hình quan hệ, cách làm đúng là:",
+     "options": [
+      "Thêm cột MaMH vào bảng SINHVIEN",
+      "Tạo một bảng mới (ví dụ DANGKY) chứa khóa của hai bảng làm khóa ngoại",
+      "Thêm cột MaSV vào bảng MONHOC",
+      "Gộp hai thực thể thành một bảng duy nhất"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Liên kết N - M cần bảng trung gian chứa khóa của hai phía."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thực thể yếu (weak entity) là thực thể:",
+     "options": [
+      "Có ít thuộc tính hơn các thực thể khác",
+      "Không tham gia vào bất kỳ liên kết nào",
+      "Không có khóa riêng đủ để xác định và phụ thuộc vào một thực thể chủ",
+      "Chỉ có đúng một thể hiện trong cơ sở dữ liệu"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Thực thể yếu được xác định nhờ khóa của thực thể chủ cùng khóa riêng phần."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Ràng buộc tham gia toàn phần (total participation) của thực thể A trong liên kết R có nghĩa là:",
+     "options": [
+      "Mỗi thể hiện của A tham gia đúng một liên kết R",
+      "Không thể hiện nào của A được tham gia R",
+      "A chỉ liên kết được với thực thể yếu",
+      "Mọi thể hiện của A đều phải tham gia ít nhất một liên kết R"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Tham gia toàn phần đòi hỏi mọi thể hiện của A đều có liên kết."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong ký hiệu Chen, hình thoi dùng để biểu diễn:",
+     "options": [
+      "Liên kết (relationship)",
+      "Thực thể",
+      "Thuộc tính",
+      "Khóa chính"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Hình chữ nhật là thực thể, hình elip là thuộc tính, hình thoi là liên kết."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Khóa ứng viên (candidate key) là gì?",
+     "options": [
+      "Tập thuộc tính bất kỳ chứa giá trị khác nhau ở một vài bộ",
+      "Tập thuộc tính tối thiểu xác định duy nhất mỗi bộ trong quan hệ",
+      "Khóa chính của bảng khác được tham chiếu tới",
+      "Thuộc tính nhận giá trị NULL nhiều nhất"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Khóa ứng viên là siêu khóa tối thiểu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Quan hệ NHANVIEN(MaNV, CMND, HoTen) trong đó MaNV và CMND đều duy nhất cho mỗi nhân viên. Có bao nhiêu khóa ứng viên?",
+     "options": [
+      "1",
+      "3",
+      "2",
+      "0"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "MaNV và CMND mỗi thuộc tính tự nó là một khóa ứng viên tối thiểu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một bệnh nhân được khám nhiều lần, mỗi lần khám do đúng một bác sĩ thực hiện, một bác sĩ khám nhiều bệnh nhân. Cách mô hình hóa hợp lý nhất là:",
+     "options": [
+      "Chỉ một thuộc tính NgayKham trong BENHNHAN",
+      "Đưa tất cả bác sĩ vào một thuộc tính đa trị của BENHNHAN",
+      "Gộp BACSI và BENHNHAN thành một thực thể",
+      "Tạo thực thể hoặc liên kết KHAM có thuộc tính ngày khám, nối BENHNHAN và BACSI"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Mỗi lần khám có ngày riêng nên cần liên kết có thuộc tính hoặc thực thể liên kết."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Khi chuyển liên kết 1 - N giữa KHOA và GIANGVIEN sang mô hình quan hệ, khóa ngoại được đặt ở bảng nào?",
+     "options": [
+      "Bảng GIANGVIEN (phía N), tham chiếu MaKhoa",
+      "Bảng KHOA (phía 1), tham chiếu MaGV",
+      "Cả hai bảng đều chứa khóa ngoại của nhau",
+      "Cần tạo bảng trung gian bắt buộc"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Khóa ngoại đặt ở phía nhiều để trỏ về phía một."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuộc tính phức hợp (composite attribute) là:",
+     "options": [
+      "Thuộc tính có nhiều giá trị",
+      "Thuộc tính có thể chia thành các thành phần nhỏ hơn, ví dụ Diachi gồm số nhà, phường, quận",
+      "Thuộc tính tính toán được từ bảng khác",
+      "Thuộc tính luôn được phép NULL"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Phức hợp nghĩa là chia được thành các thuộc tính con."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những phát biểu nào sau đây đúng về khóa chính (primary key)? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Bắt buộc phải gồm đúng một cột",
+      "Mỗi bảng chỉ có tối đa một khóa chính",
+      "Giá trị phải duy nhất cho mỗi bộ",
+      "Không được nhận giá trị NULL",
+      "Có thể trùng nhau giữa hai dòng nếu các cột khác khác nhau"
+     ],
+     "correct": [
+      1,
+      2,
+      3
+     ],
+     "explanation": "Khóa chính duy nhất, không NULL và mỗi bảng có một khóa chính, có thể gồm nhiều cột."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Các loại bản số (cardinality) thông dụng của liên kết nhị phân gồm: (Chọn tất cả đáp án đúng)",
+     "options": [
+      "1 - N",
+      "Một-tất cả",
+      "N - M",
+      "1 - 1",
+      "0 - 0 (không liên kết)"
+     ],
+     "correct": [
+      0,
+      2,
+      3
+     ],
+     "explanation": "Ba loại bản số cơ bản là 1-1, 1-N và N-M."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Trong thiết kế ER cho hệ thống quản lý trường học, những thành phần nào là thuộc tính (không phải thực thể)? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "NgaySinh của sinh viên",
+      "LOPHOC",
+      "SINHVIEN",
+      "TenMonHoc của môn học",
+      "SoTinChi của môn học"
+     ],
+     "correct": [
+      0,
+      3,
+      4
+     ],
+     "explanation": "NgaySinh, TenMonHoc, SoTinChi là thuộc tính, còn SINHVIEN và LOPHOC là thực thể."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Trong mô hình quan hệ, khóa ngoại (foreign key) có thể nhận giá trị NULL nếu không có ràng buộc NOT NULL.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Khóa ngoại chỉ cần khớp một khóa chính hoặc NULL nếu được phép."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Liên kết N - M có thể được chuyển trực tiếp thành một khóa ngoại duy nhất trong một trong hai bảng mà không cần bảng trung gian.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Liên kết N - M bắt buộc cần bảng trung gian."
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "topic": "Đại số quan hệ và SQL cơ bản",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Phép chọn (selection) σ trong đại số quan hệ dùng để:",
+     "options": [
+      "Lọc các bộ thỏa một điều kiện",
+      "Chọn một số cột của quan hệ",
+      "Nối hai quan hệ theo khóa",
+      "Loại bỏ toàn bộ bộ trùng lặp giữa hai quan hệ"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "σ lọc hàng, còn π chọn cột."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Phép chiếu (projection) π trong đại số quan hệ:",
+     "options": [
+      "Giữ lại các bộ thỏa điều kiện",
+      "Giữ lại một số thuộc tính (cột) và loại các bộ trùng nhau trong kết quả",
+      "Ghép mọi bộ của hai quan hệ với nhau",
+      "Lấy các bộ có ở quan hệ này mà không có ở quan hệ kia"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Chiếu chọn cột và kết quả là tập hợp nên không có bộ trùng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cho R có 4 bộ và S có 5 bộ. Tích Descartes R × S có bao nhiêu bộ?",
+     "options": [
+      "9",
+      "5",
+      "20",
+      "1"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "4 × 5 = 20 bộ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Phép hợp R ∪ S yêu cầu điều kiện gì?",
+     "options": [
+      "R và S phải có cùng số bộ",
+      "R và S phải có cùng khóa chính",
+      "R và S phải không có bộ chung",
+      "R và S phải khả hợp (cùng số thuộc tính và miền giá trị tương ứng)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Phép hợp, giao, hiệu cần hai quan hệ khả hợp."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong SQL Server, câu lệnh nào lấy tên các sinh viên có Diem lớn hơn 8, bảng SINHVIEN(MaSV, HoTen, Diem)?",
+     "options": [
+      "SELECT HoTen FROM SINHVIEN WHERE Diem > 8;",
+      "SELECT HoTen FROM SINHVIEN HAVING Diem > 8;",
+      "SELECT * WHERE Diem > 8 FROM SINHVIEN;",
+      "FROM SINHVIEN SELECT HoTen WHERE Diem > 8;"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "WHERE lọc dòng và đứng sau FROM."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mệnh đề WHERE khác HAVING ở điểm nào?",
+     "options": [
+      "WHERE chỉ dùng với số, HAVING chỉ dùng với chuỗi",
+      "WHERE lọc dòng trước khi nhóm, HAVING lọc nhóm sau khi GROUP BY",
+      "HAVING lọc dòng trước khi nhóm, WHERE lọc nhóm",
+      "Hai mệnh đề hoàn toàn giống nhau"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "HAVING áp dụng lên kết quả gom nhóm, thường kèm hàm tổng hợp."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Biểu thức nào cho kết quả đúng khi cần tìm họ tên bắt đầu bằng 'Nguyen' trong SQL?",
+     "options": [
+      "HoTen = 'Nguyen%'",
+      "HoTen LIKE '%Nguyen'",
+      "HoTen LIKE 'Nguyen%'",
+      "HoTen IN 'Nguyen%'"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "LIKE với % khớp chuỗi bất kỳ sau tiền tố."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bảng SV(Lop, Diem) có các dòng (A,5), (A,7), (B,9), (B,6), (B,3). Câu lệnh SELECT Lop, COUNT(*) FROM SV GROUP BY Lop trả về dòng nào của lớp B?",
+     "options": [
+      "B, 2",
+      "B, 5",
+      "B, 18",
+      "B, 3"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Lớp B có 3 dòng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Với dữ liệu SV(Lop, Diem): (A,5),(A,7),(B,9),(B,6),(B,3). Kết quả của SELECT AVG(Diem) FROM SV WHERE Lop = 'B' là:",
+     "options": [
+      "6",
+      "5",
+      "7",
+      "18"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "(9+6+3)/3 = 6."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hàm nào sau đây KHÔNG phải hàm tổng hợp (aggregate function) trong SQL?",
+     "options": [
+      "SUM",
+      "UPPER",
+      "MAX",
+      "COUNT"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "UPPER là hàm chuỗi, không tổng hợp nhiều dòng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Câu lệnh nào xóa mọi sinh viên có Diem < 4 khỏi bảng SINHVIEN?",
+     "options": [
+      "DROP FROM SINHVIEN WHERE Diem < 4;",
+      "REMOVE SINHVIEN WHERE Diem < 4;",
+      "DELETE FROM SINHVIEN WHERE Diem < 4;",
+      "DELETE SINHVIEN SET Diem < 4;"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "DELETE FROM kèm WHERE xóa các dòng thỏa điều kiện."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Câu lệnh nào cập nhật Diem thành 10 cho sinh viên có MaSV = 'SV01'?",
+     "options": [
+      "UPDATE SINHVIEN WHERE MaSV = 'SV01' SET Diem = 10;",
+      "ALTER SINHVIEN SET Diem = 10 WHERE MaSV = 'SV01';",
+      "SET SINHVIEN.Diem = 10 FOR MaSV = 'SV01';",
+      "UPDATE SINHVIEN SET Diem = 10 WHERE MaSV = 'SV01';"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Cú pháp UPDATE ... SET ... WHERE ..."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong SQL Server, câu lệnh nào lấy 3 dòng đầu tiên theo Diem giảm dần?",
+     "options": [
+      "SELECT TOP 3 * FROM SINHVIEN ORDER BY Diem DESC;",
+      "SELECT * FROM SINHVIEN LIMIT 3 ORDER BY Diem DESC;",
+      "SELECT FIRST 3 * FROM SINHVIEN ORDER BY Diem;",
+      "SELECT * FROM SINHVIEN ORDER BY Diem DESC WHERE ROWNUM <= 3;"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "SQL Server dùng TOP (LIMIT là cú pháp của MySQL)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Giá trị của biểu thức NULL = NULL trong điều kiện WHERE của SQL là:",
+     "options": [
+      "TRUE",
+      "UNKNOWN, nên dòng không được chọn",
+      "FALSE nhưng dòng vẫn được chọn",
+      "0"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "So sánh với NULL cho kết quả UNKNOWN, cần dùng IS NULL."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những phép nào là phép toán tập hợp trong đại số quan hệ? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Chiếu (π)",
+      "Chọn (σ)",
+      "Hiệu (−)",
+      "Hợp (∪)",
+      "Giao (∩)"
+     ],
+     "correct": [
+      2,
+      3,
+      4
+     ],
+     "explanation": "Hợp, giao, hiệu là phép tập hợp; chọn và chiếu là phép một ngôi."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những câu lệnh nào thuộc nhóm DML (Data Manipulation Language)? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "GRANT",
+      "INSERT",
+      "UPDATE",
+      "DELETE",
+      "CREATE TABLE"
+     ],
+     "correct": [
+      1,
+      2,
+      3
+     ],
+     "explanation": "INSERT, UPDATE, DELETE thao tác trên dữ liệu."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những biểu thức nào đúng khi lọc điểm từ 5 đến 8 (gồm cả hai đầu mút)? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Diem = 5 OR 8",
+      "Diem > 5 AND Diem < 8",
+      "Diem IN (5, 8)",
+      "Diem >= 5 AND Diem <= 8",
+      "Diem BETWEEN 5 AND 8"
+     ],
+     "correct": [
+      3,
+      4
+     ],
+     "explanation": "BETWEEN bao gồm hai đầu mút, tương đương >= và <=."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Câu lệnh SELECT DISTINCT Lop FROM SINHVIEN trả về mỗi lớp đúng một lần.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "DISTINCT loại bỏ các dòng trùng nhau trong kết quả."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Câu lệnh COUNT(*) bỏ qua các dòng có giá trị NULL ở mọi cột.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "COUNT(*) đếm tất cả dòng, còn COUNT(cột) mới bỏ qua NULL."
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "topic": "Chuẩn hóa dữ liệu",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một quan hệ ở dạng chuẩn 1 (1NF) khi:",
+     "options": [
+      "Mọi thuộc tính đều có giá trị nguyên tử (không đa trị, không phức hợp)",
+      "Không có phụ thuộc hàm nào",
+      "Mọi thuộc tính không khóa phụ thuộc đầy đủ vào khóa",
+      "Không có phụ thuộc bắc cầu"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "1NF chỉ đòi hỏi giá trị nguyên tử."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Phụ thuộc hàm (functional dependency) X → Y có nghĩa là:",
+     "options": [
+      "Y luôn là khóa của quan hệ",
+      "Hai bộ có cùng giá trị X thì phải có cùng giá trị Y",
+      "X và Y luôn có cùng số giá trị khác nhau",
+      "Mỗi giá trị Y ứng với nhiều giá trị X khác nhau bắt buộc"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "X xác định hàm Y."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cho R(A, B, C) với F = {A → B, B → C}. Bao đóng A+ là:",
+     "options": [
+      "{A}",
+      "{A, B}",
+      "{A, B, C}",
+      "{B, C}"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "A → B, rồi B → C nên A+ = {A, B, C}."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cho R(A, B, C, D) với F = {A → B, B → C, C → D}. Khóa duy nhất của R là:",
+     "options": [
+      "B",
+      "C",
+      "D",
+      "A"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "A+ = {A, B, C, D} còn B+, C+, D+ không chứa A."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Quan hệ ở 2NF khi:",
+     "options": [
+      "Đã ở 1NF và mọi thuộc tính không khóa phụ thuộc đầy đủ vào mỗi khóa",
+      "Đã ở 1NF và không có thuộc tính đa trị",
+      "Chỉ có một khóa ứng viên",
+      "Không có thuộc tính nào phụ thuộc vào thuộc tính không khóa"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "2NF loại bỏ phụ thuộc bộ phận."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Quan hệ DANGKY(MaSV, MaMH, TenMH, Diem) với khóa (MaSV, MaMH) và MaMH → TenMH vi phạm dạng chuẩn nào?",
+     "options": [
+      "1NF, vì có thuộc tính đa trị",
+      "2NF, vì TenMH phụ thuộc bộ phận vào khóa",
+      "3NF nhưng vẫn đạt 2NF",
+      "BCNF nhưng vẫn đạt 3NF"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "TenMH chỉ phụ thuộc MaMH, một phần của khóa."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Quan hệ SV(MaSV, MaLop, TenLop) với MaSV → MaLop và MaLop → TenLop (MaSV là khóa). Quan hệ này vi phạm:",
+     "options": [
+      "1NF",
+      "2NF",
+      "3NF, do phụ thuộc bắc cầu MaSV → MaLop → TenLop",
+      "Không vi phạm dạng chuẩn nào"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Có phụ thuộc bắc cầu của thuộc tính không khóa vào khóa."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cách tách đúng để đưa SV(MaSV, MaLop, TenLop) về 3NF là:",
+     "options": [
+      "SV(MaSV, TenLop) và LOP(MaLop, TenLop)",
+      "SV(MaSV) và LOP(MaLop)",
+      "SV(MaLop, TenLop) và LOP(MaSV, TenLop)",
+      "SV(MaSV, MaLop) và LOP(MaLop, TenLop)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Tách theo phụ thuộc, giữ khóa chung MaLop để nối không mất thông tin."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Quan hệ ở BCNF khi:",
+     "options": [
+      "Với mọi phụ thuộc hàm không tầm thường X → Y, X là siêu khóa",
+      "Mọi thuộc tính đều là khóa",
+      "Không có phụ thuộc hàm nào",
+      "Chỉ có một khóa ứng viên"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Định nghĩa BCNF."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mục đích chính của chuẩn hóa dữ liệu là:",
+     "options": [
+      "Tăng tốc mọi truy vấn đọc",
+      "Giảm dư thừa và tránh các dị thường khi thêm, sửa, xóa",
+      "Giảm số lượng bảng tối đa",
+      "Bảo vệ dữ liệu khỏi truy cập trái phép"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Chuẩn hóa loại bỏ dư thừa và dị thường cập nhật."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Phép tách quan hệ thành các quan hệ con được gọi là bảo toàn thông tin (lossless join) khi:",
+     "options": [
+      "Số cột của các quan hệ con bằng nhau",
+      "Mỗi quan hệ con có khóa chính riêng",
+      "Nối tự nhiên các quan hệ con khôi phục đúng quan hệ ban đầu",
+      "Các quan hệ con không có thuộc tính chung"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Lossless join nghĩa là nối lại không mất hay sinh thêm bộ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong quan hệ R(A, B, C) có F = {A → B}. Khóa của R là:",
+     "options": [
+      "A",
+      "(B, C)",
+      "C",
+      "(A, C)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "(A, C)+ = {A, B, C}, A+ = {A, B} chưa đủ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Dị thường xóa (deletion anomaly) xảy ra khi:",
+     "options": [
+      "Xóa một bộ làm mất luôn thông tin khác không liên quan nhưng gắn trong bộ đó",
+      "Không xóa được vì bị chặn khóa ngoại",
+      "Xóa quá chậm do thiếu chỉ mục",
+      "Xóa nhầm do viết sai WHERE"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Dị thường xóa là mất thông tin ngoài ý muốn do dư thừa."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Quy tắc bắc cầu của hệ tiên đề Armstrong phát biểu:",
+     "options": [
+      "Nếu X → Y thì Y → X",
+      "Nếu X → Y và Y → Z thì X → Z",
+      "Nếu X → Y thì XZ → YZ",
+      "Nếu Y ⊆ X thì X → Y"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Đó là quy tắc bắc cầu; hai đáp án còn lại là phản xạ và tăng trưởng."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những phát biểu nào đúng về mối quan hệ giữa các dạng chuẩn? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Quan hệ đạt BCNF thì đạt 3NF",
+      "Quan hệ đạt 2NF thì đạt 1NF",
+      "Quan hệ đạt 3NF thì đạt 2NF",
+      "Quan hệ đạt 3NF thì chắc chắn đạt BCNF",
+      "Quan hệ đạt 1NF thì đạt 2NF"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Dạng chuẩn cao hơn bao hàm dạng chuẩn thấp hơn, chiều ngược lại không đúng."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những loại dị thường nào có thể xuất hiện do dư thừa dữ liệu? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Dị thường phân quyền",
+      "Dị thường sửa",
+      "Dị thường xóa",
+      "Dị thường thêm",
+      "Dị thường biên dịch"
+     ],
+     "correct": [
+      1,
+      2,
+      3
+     ],
+     "explanation": "Ba dị thường kinh điển là thêm, sửa, xóa."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Với R(A, B, C) và F = {A → B, B → C}, những phụ thuộc hàm nào suy ra được từ F? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "A → C",
+      "B → A",
+      "AB → C",
+      "C → A",
+      "A → BC"
+     ],
+     "correct": [
+      0,
+      2,
+      4
+     ],
+     "explanation": "A → C theo bắc cầu, A → BC theo hợp, AB → C theo tăng trưởng và phân rã."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Một quan hệ chỉ có khóa gồm đúng một thuộc tính và đã ở 1NF thì chắc chắn đạt 2NF.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Phụ thuộc bộ phận chỉ xảy ra với khóa gồm nhiều thuộc tính."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Chuẩn hóa luôn làm truy vấn đọc nhanh hơn vì ít phải nối bảng.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Chuẩn hóa thường tăng số lượng bảng nên có thể cần nối nhiều hơn."
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "topic": "Chỉ mục và giao tác",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Chỉ mục (index) trong cơ sở dữ liệu có tác dụng chính là:",
+     "options": [
+      "Tăng tốc độ tìm kiếm dữ liệu",
+      "Tự động chuẩn hóa bảng",
+      "Mã hóa dữ liệu trong bảng",
+      "Giảm kích thước cột dữ liệu"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Chỉ mục giúp định vị dòng nhanh hơn thay vì quét toàn bảng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong SQL Server, mỗi bảng có tối đa bao nhiêu chỉ mục clustered?",
+     "options": [
+      "2",
+      "1",
+      "Không giới hạn",
+      "Bằng số cột của bảng"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Dữ liệu chỉ được sắp xếp vật lý theo một thứ tự nên chỉ có một clustered index."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Điểm khác biệt chính giữa clustered và nonclustered index là:",
+     "options": [
+      "Nonclustered nhanh hơn trong mọi trường hợp",
+      "Clustered chỉ dùng cho cột kiểu chuỗi",
+      "Clustered index quy định thứ tự lưu trữ vật lý của dòng dữ liệu, nonclustered thì không",
+      "Nonclustered không thể có nhiều cột"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Nút lá của clustered index chứa chính các dòng dữ liệu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Câu lệnh nào tạo chỉ mục nonclustered trên cột HoTen của bảng SINHVIEN?",
+     "options": [
+      "CREATE INDEX SINHVIEN ON IX_SV_HoTen(HoTen);",
+      "ALTER TABLE SINHVIEN ADD INDEX HoTen;",
+      "MAKE INDEX IX_SV_HoTen FOR SINHVIEN.HoTen;",
+      "CREATE NONCLUSTERED INDEX IX_SV_HoTen ON SINHVIEN(HoTen);"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Cú pháp CREATE [NONCLUSTERED] INDEX tên ON bảng(cột)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nhược điểm của việc tạo quá nhiều chỉ mục trên một bảng là:",
+     "options": [
+      "Làm chậm thao tác INSERT, UPDATE, DELETE và tốn dung lượng",
+      "Làm chậm mọi câu SELECT",
+      "Khiến bảng mất khóa chính",
+      "Làm dữ liệu bị trùng lặp bắt buộc"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Mỗi lần ghi phải cập nhật cả các chỉ mục."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Ràng buộc PRIMARY KEY trong SQL Server mặc định tạo ra loại chỉ mục nào?",
+     "options": [
+      "Nonclustered index không duy nhất",
+      "Clustered index duy nhất",
+      "Full-text index",
+      "Không tạo chỉ mục nào"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Mặc định khóa chính tạo clustered unique index nếu chưa có clustered khác."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Giao tác (transaction) là:",
+     "options": [
+      "Một bảng lưu lịch sử thao tác",
+      "Một kiểu chỉ mục đặc biệt",
+      "Một nhóm thao tác được thực hiện như một đơn vị công việc không chia nhỏ",
+      "Một quyền truy cập cấp cho người dùng"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Giao tác thực hiện toàn bộ hoặc không thực hiện gì."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuộc tính A trong ACID là gì?",
+     "options": [
+      "Availability: hệ thống luôn sẵn sàng",
+      "Authorization: người dùng được cấp quyền",
+      "Aggregation: tổng hợp dữ liệu",
+      "Atomicity: giao tác thực hiện toàn bộ hoặc không thực hiện gì"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "A là tính nguyên tử."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuộc tính Durability (bền vững) đảm bảo:",
+     "options": [
+      "Kết quả của giao tác đã COMMIT không bị mất kể cả khi hệ thống gặp sự cố",
+      "Giao tác không bị khóa bởi giao tác khác",
+      "Dữ liệu luôn thỏa các ràng buộc",
+      "Giao tác chạy nhanh nhất có thể"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Bền vững nghĩa là dữ liệu đã commit được lưu lâu dài."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong SQL Server, lệnh nào hủy bỏ mọi thay đổi của giao tác hiện tại?",
+     "options": [
+      "COMMIT TRANSACTION",
+      "ROLLBACK TRANSACTION",
+      "END TRANSACTION",
+      "SAVE TRANSACTION"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "ROLLBACK đưa dữ liệu về trạng thái trước BEGIN TRANSACTION."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đoạn mã: BEGIN TRANSACTION; UPDATE TK SET SoDu = SoDu - 100 WHERE Ma = 'A'; ROLLBACK; Sau đó SoDu của tài khoản A so với trước khi chạy:",
+     "options": [
+      "Giảm 100",
+      "Tăng 100",
+      "Không đổi",
+      "Bằng 0"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "ROLLBACK hủy thay đổi của UPDATE."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hiện tượng đọc bẩn (dirty read) xảy ra khi:",
+     "options": [
+      "Một giao tác đọc hai lần cho kết quả khác nhau do commit của người khác",
+      "Hai giao tác cùng ghi một dòng",
+      "Dữ liệu bị lỗi đĩa",
+      "Một giao tác đọc dữ liệu do giao tác khác chưa commit"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Đọc dữ liệu chưa commit có thể sau đó bị rollback."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mức cô lập (isolation level) nào trong SQL Server cho phép đọc bẩn?",
+     "options": [
+      "READ UNCOMMITTED",
+      "READ COMMITTED",
+      "REPEATABLE READ",
+      "SERIALIZABLE"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "READ UNCOMMITTED không dùng khóa chia sẻ khi đọc."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Deadlock (khóa chết) xảy ra khi:",
+     "options": [
+      "Một giao tác chạy quá lâu",
+      "Hai giao tác chờ nhau giải phóng khóa mà mỗi bên đang giữ",
+      "Bảng không có chỉ mục",
+      "Một giao tác bị rollback"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Vòng chờ khóa khiến cả hai không thể tiến tiếp."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những tính chất nào nằm trong ACID? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Accessibility",
+      "Atomicity",
+      "Scalability",
+      "Isolation",
+      "Consistency"
+     ],
+     "correct": [
+      1,
+      3,
+      4
+     ],
+     "explanation": "ACID gồm Atomicity, Consistency, Isolation, Durability."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những trường hợp nào chỉ mục thường KHÔNG mang lại nhiều lợi ích? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Cột có rất ít giá trị khác nhau, ví dụ giới tính",
+      "Bảng ghi dữ liệu liên tục và hầu như không truy vấn",
+      "Cột thường xuyên dùng trong WHERE và có nhiều giá trị khác nhau",
+      "Cột khóa ngoại thường dùng để nối bảng lớn",
+      "Bảng rất nhỏ chỉ vài chục dòng"
+     ],
+     "correct": [
+      0,
+      1,
+      4
+     ],
+     "explanation": "Chỉ mục hiệu quả với cột có tính chọn lọc cao và hay được truy vấn."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những hiện tượng nào là vấn đề do truy cập đồng thời gây ra? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Table partition",
+      "Non-repeatable read",
+      "Phantom read",
+      "Dirty read",
+      "Index scan"
+     ],
+     "correct": [
+      1,
+      2,
+      3
+     ],
+     "explanation": "Ba hiện tượng đồng thời kinh điển là dirty, non-repeatable và phantom read."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Sau khi một giao tác đã COMMIT, ta vẫn có thể dùng ROLLBACK để hoàn tác nó.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Sau COMMIT các thay đổi đã được ghi bền vững, không thể ROLLBACK."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Chỉ mục unique (UNIQUE INDEX) không cho phép hai dòng có cùng giá trị trên các cột được đánh chỉ mục.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Unique index ép tính duy nhất của giá trị khóa."
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "topic": "Truy vấn nâng cao: JOIN và truy vấn con",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "INNER JOIN trả về:",
+     "options": [
+      "Chỉ các dòng có giá trị khớp điều kiện nối ở cả hai bảng",
+      "Mọi dòng của bảng bên trái, kể cả không khớp",
+      "Mọi dòng của cả hai bảng",
+      "Tích Descartes của hai bảng"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "INNER JOIN giữ các cặp dòng thỏa điều kiện nối."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "LEFT JOIN giữa A và B trả về:",
+     "options": [
+      "Chỉ dòng của A có khớp trong B",
+      "Mọi dòng của A, các cột của B là NULL nếu không có dòng khớp",
+      "Mọi dòng của B, bất kể A",
+      "Chỉ dòng của A không khớp trong B"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "LEFT JOIN giữ toàn bộ bảng bên trái."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Để liệt kê các sinh viên chưa đăng ký môn nào (SINHVIEN, DANGKY), cách phù hợp nhất là:",
+     "options": [
+      "SINHVIEN INNER JOIN DANGKY",
+      "SINHVIEN CROSS JOIN DANGKY",
+      "SINHVIEN LEFT JOIN DANGKY rồi lọc WHERE DANGKY.MaSV IS NULL",
+      "DANGKY RIGHT JOIN SINHVIEN lọc WHERE DANGKY.MaSV IS NOT NULL"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Dòng không khớp có cột phía DANGKY là NULL."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bảng A có 3 dòng, bảng B có 4 dòng. CROSS JOIN A và B cho bao nhiêu dòng?",
+     "options": [
+      "7",
+      "3",
+      "4",
+      "12"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "3 × 4 = 12."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "FULL OUTER JOIN trả về:",
+     "options": [
+      "Mọi dòng của cả hai bảng, dòng không khớp được điền NULL ở phía kia",
+      "Chỉ các dòng khớp ở cả hai bảng",
+      "Chỉ các dòng không khớp",
+      "Chỉ dòng của bảng bên trái"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "FULL OUTER JOIN là hợp của LEFT và RIGHT JOIN."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cho A(id) = {1,2,3} và B(id) = {2,3,4}. SELECT COUNT(*) FROM A LEFT JOIN B ON A.id = B.id cho kết quả:",
+     "options": [
+      "2",
+      "3",
+      "4",
+      "6"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Mọi dòng của A giữ lại (1 không khớp, 2 và 3 khớp một dòng) nên có 3 dòng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Truy vấn con (subquery) là:",
+     "options": [
+      "Một bảng tạm tự động",
+      "Một loại chỉ mục phụ",
+      "Một câu SELECT lồng bên trong câu lệnh SQL khác",
+      "Một ràng buộc kiểm tra"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Subquery là SELECT đặt trong câu truy vấn ngoài."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Truy vấn nào lấy các sinh viên có điểm cao hơn điểm trung bình của tất cả sinh viên?",
+     "options": [
+      "SELECT * FROM SV WHERE Diem > AVG(Diem);",
+      "SELECT * FROM SV HAVING Diem > AVG(Diem);",
+      "SELECT * FROM SV WHERE AVG(Diem) < Diem;",
+      "SELECT * FROM SV WHERE Diem > (SELECT AVG(Diem) FROM SV);"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Hàm tổng hợp không dùng trực tiếp trong WHERE, cần subquery."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Toán tử IN dùng với subquery để:",
+     "options": [
+      "Kiểm tra giá trị có thuộc tập kết quả của subquery hay không",
+      "Kiểm tra subquery trả về ít nhất một dòng",
+      "So sánh với giá trị lớn nhất của subquery",
+      "Nối bảng ngoài với subquery theo khóa"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "IN so sánh với tập giá trị."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Toán tử EXISTS trả về TRUE khi:",
+     "options": [
+      "Subquery trả về đúng một dòng",
+      "Subquery trả về ít nhất một dòng",
+      "Subquery trả về giá trị khác NULL",
+      "Subquery trả về nhiều hơn một dòng"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "EXISTS chỉ kiểm tra sự tồn tại dòng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Truy vấn con tương quan (correlated subquery) là truy vấn con:",
+     "options": [
+      "Chạy một lần duy nhất rồi dùng kết quả cho mọi dòng",
+      "Luôn trả về đúng một giá trị",
+      "Tham chiếu tới cột của truy vấn ngoài nên được tính lại cho từng dòng ngoài",
+      "Không được dùng với EXISTS"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Tính tương quan nghĩa là phụ thuộc dòng hiện tại của truy vấn ngoài."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Self join (nối bảng với chính nó) thường dùng để:",
+     "options": [
+      "Sao chép bảng sang cơ sở dữ liệu khác",
+      "Tăng tốc truy vấn bằng chỉ mục",
+      "Xóa các dòng trùng lặp tự động",
+      "Biểu diễn quan hệ giữa các dòng trong cùng bảng, ví dụ nhân viên và quản lý"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Self join dùng bí danh bảng để nối hai bản của cùng bảng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Toán tử UNION khác UNION ALL ở điểm:",
+     "options": [
+      "UNION loại bỏ các dòng trùng, UNION ALL giữ lại tất cả",
+      "UNION giữ trùng, UNION ALL loại trùng",
+      "UNION chỉ dùng cho hai bảng cùng tên",
+      "UNION ALL chỉ trả về giao của hai tập"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "UNION thực hiện loại trùng nên chậm hơn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Điều kiện NOT IN với subquery có chứa giá trị NULL dễ gây hậu quả gì?",
+     "options": [
+      "Trả về mọi dòng của bảng ngoài",
+      "Có thể không trả về dòng nào do so sánh với NULL cho kết quả UNKNOWN",
+      "Báo lỗi cú pháp",
+      "Tự động bỏ NULL và trả về đúng"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "x NOT IN (..., NULL) không bao giờ là TRUE."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những loại JOIN nào giữ lại cả dòng không khớp của ít nhất một bảng? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "INNER JOIN",
+      "RIGHT JOIN",
+      "CROSS JOIN",
+      "LEFT JOIN",
+      "FULL OUTER JOIN"
+     ],
+     "correct": [
+      1,
+      3,
+      4
+     ],
+     "explanation": "Các phép nối ngoài giữ dòng không khớp."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Subquery có thể xuất hiện ở những vị trí nào trong câu SELECT? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Sau từ khóa CREATE DATABASE",
+      "Danh sách SELECT (trả về một giá trị)",
+      "Mệnh đề FROM (bảng dẫn xuất)",
+      "Trong tên của bảng",
+      "Mệnh đề WHERE"
+     ],
+     "correct": [
+      1,
+      2,
+      4
+     ],
+     "explanation": "Subquery dùng được trong WHERE, FROM và SELECT."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những truy vấn nào cho kết quả tương đương: sinh viên có đăng ký ít nhất một môn? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "SELECT * FROM SV CROSS JOIN DK",
+      "SELECT * FROM SV WHERE MaSV IN (SELECT MaSV FROM DK)",
+      "SELECT * FROM SV WHERE MaSV NOT IN (SELECT MaSV FROM DK)",
+      "SELECT * FROM SV s WHERE EXISTS (SELECT 1 FROM DK d WHERE d.MaSV = s.MaSV)"
+     ],
+     "correct": [
+      1,
+      3
+     ],
+     "explanation": "EXISTS và IN đều chọn sinh viên có ít nhất một đăng ký."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "INNER JOIN là phép nối mặc định khi chỉ viết JOIN trong SQL Server.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "JOIN không kèm tiền tố tương đương INNER JOIN."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Trong cùng một truy vấn, bí danh (alias) cột đặt trong SELECT luôn dùng được ở mệnh đề WHERE.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "WHERE được xử lý trước SELECT nên chưa nhận biết bí danh cột."
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "topic": "View, thủ tục lưu trữ và trigger",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "View (khung nhìn) trong SQL Server là:",
+     "options": [
+      "Một bảng ảo được định nghĩa bởi một câu truy vấn SELECT",
+      "Một bản sao vật lý của bảng",
+      "Một chỉ mục clustered",
+      "Một thủ tục lưu trữ không có tham số"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "View lưu định nghĩa truy vấn, không lưu dữ liệu riêng (trừ indexed view)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Câu lệnh nào tạo view liệt kê sinh viên có Diem >= 5?",
+     "options": [
+      "CREATE TABLE vDau AS VIEW SELECT * FROM SINHVIEN WHERE Diem >= 5;",
+      "CREATE VIEW vDau AS SELECT * FROM SINHVIEN WHERE Diem >= 5;",
+      "MAKE VIEW vDau FROM SINHVIEN WHERE Diem >= 5;",
+      "CREATE VIEW vDau FOR SELECT * FROM SINHVIEN WHERE Diem >= 5;"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Cú pháp CREATE VIEW tên AS SELECT ..."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lợi ích nào sau đây là của view?",
+     "options": [
+      "Luôn nhanh hơn truy vấn trực tiếp vào bảng",
+      "Tự động sao lưu dữ liệu",
+      "Che giấu cột nhạy cảm và đơn giản hóa truy vấn phức tạp",
+      "Thay thế hoàn toàn khóa ngoại"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "View giúp trừu tượng hóa và hạn chế dữ liệu hiển thị."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thủ tục lưu trữ (stored procedure) trong SQL Server được tạo bằng:",
+     "options": [
+      "CREATE FUNCTION",
+      "CREATE TRIGGER",
+      "CREATE SCHEMA",
+      "CREATE PROCEDURE"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "CREATE PROC[EDURE] tạo thủ tục."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cách gọi đúng thủ tục sp_TimSV có tham số @Ma = 'SV01' là:",
+     "options": [
+      "EXEC sp_TimSV @Ma = 'SV01';",
+      "CALL sp_TimSV('SV01');",
+      "RUN sp_TimSV @Ma = 'SV01';",
+      "SELECT sp_TimSV @Ma = 'SV01';"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "SQL Server dùng EXEC hoặc EXECUTE."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong SQL Server, biến cục bộ được khai báo bằng:",
+     "options": [
+      "VAR ten kiểu_dữ_liệu",
+      "DECLARE @ten kiểu_dữ_liệu",
+      "DIM ten kiểu_dữ_liệu",
+      "LET @ten kiểu_dữ_liệu"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Biến cục bộ bắt đầu bằng @ và dùng DECLARE."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tham số OUTPUT của thủ tục lưu trữ dùng để:",
+     "options": [
+      "Chỉ đọc dữ liệu từ bảng",
+      "Khóa bảng khi thủ tục chạy",
+      "Trả giá trị về cho nơi gọi thủ tục",
+      "Tự động tạo chỉ mục"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "OUTPUT trả giá trị qua tham số."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trigger là:",
+     "options": [
+      "Thủ tục phải gọi thủ công bằng EXEC",
+      "Một loại view có thể cập nhật",
+      "Một ràng buộc khóa ngoại",
+      "Đối tượng tự động thực thi khi có sự kiện INSERT, UPDATE hoặc DELETE trên bảng"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Trigger gắn với sự kiện DML."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong trigger của SQL Server, bảng ảo nào chứa các dòng mới được thêm vào?",
+     "options": [
+      "inserted",
+      "deleted",
+      "new",
+      "temp"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Bảng inserted chứa dòng mới, deleted chứa dòng cũ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Với câu lệnh UPDATE trong trigger, bảng deleted chứa:",
+     "options": [
+      "Giá trị mới của các dòng sau cập nhật",
+      "Giá trị cũ của các dòng bị cập nhật",
+      "Các dòng không bị thay đổi",
+      "Luôn rỗng"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "UPDATE được xem là xóa dòng cũ và thêm dòng mới."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trigger loại INSTEAD OF khác AFTER ở chỗ:",
+     "options": [
+      "INSTEAD OF chạy sau khi COMMIT",
+      "AFTER không dùng được với INSERT",
+      "INSTEAD OF thay thế hành động gốc bằng thân trigger, AFTER chạy sau khi hành động đã thực hiện",
+      "Hai loại này hoàn toàn giống nhau"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "INSTEAD OF chặn và thay hành động."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hàm do người dùng định nghĩa dạng scalar function:",
+     "options": [
+      "Chỉ được gọi bằng EXEC",
+      "Không được trả về giá trị",
+      "Luôn thay đổi dữ liệu bảng",
+      "Trả về một giá trị đơn và có thể dùng trong câu SELECT"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Hàm trả về một giá trị và dùng như biểu thức."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Điểm khác nhau điển hình giữa thủ tục lưu trữ và hàm là:",
+     "options": [
+      "Hàm phải trả về giá trị và dùng được trong SELECT, thủ tục thì gọi bằng EXEC",
+      "Thủ tục không có tham số, hàm thì có",
+      "Hàm cho phép sửa bảng tùy ý, thủ tục thì không",
+      "Thủ tục không thể chứa câu SELECT"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Hàm là biểu thức có giá trị, thủ tục là lệnh thực thi."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Để chặn xóa dòng bằng trigger AFTER DELETE, ta thường:",
+     "options": [
+      "Gọi COMMIT trong trigger",
+      "Gọi ROLLBACK TRANSACTION và RAISERROR/THROW trong trigger",
+      "Đổi tên bảng deleted",
+      "Thêm WHERE vào trigger"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "AFTER trigger chạy cùng giao tác, ROLLBACK hủy thao tác xóa."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những đối tượng nào là đối tượng lập trình trong cơ sở dữ liệu SQL Server? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "View",
+      "Stored procedure",
+      "Tệp CSV",
+      "Bảng tính Excel",
+      "Trigger"
+     ],
+     "correct": [
+      0,
+      1,
+      4
+     ],
+     "explanation": "View, procedure, trigger đều là đối tượng CSDL."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Lợi ích của thủ tục lưu trữ gồm: (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Giảm lưu lượng giữa ứng dụng và máy chủ",
+      "Tái sử dụng logic, giảm lặp mã",
+      "Có thể giúp chống SQL injection khi dùng tham số",
+      "Thay thế hoàn toàn chỉ mục",
+      "Luôn tự động sao lưu dữ liệu"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Thủ tục tái sử dụng được và tham số hóa an toàn hơn nối chuỗi."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những sự kiện nào có thể kích hoạt trigger DML? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "INSERT",
+      "DELETE",
+      "SELECT",
+      "UPDATE",
+      "CREATE INDEX"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Trigger DML gắn với INSERT, UPDATE, DELETE."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "View luôn luôn lưu trữ một bản sao dữ liệu riêng tách biệt khỏi bảng gốc.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "View thường chỉ lưu định nghĩa truy vấn."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Trong thân trigger AFTER INSERT, bảng inserted có thể chứa nhiều dòng nếu câu lệnh INSERT thêm nhiều dòng.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Trigger kích hoạt một lần cho mỗi câu lệnh, không phải mỗi dòng."
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "topic": "Bảo mật và phân quyền",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Câu lệnh nào cấp quyền SELECT trên bảng SINHVIEN cho người dùng u1?",
+     "options": [
+      "GRANT SELECT ON SINHVIEN TO u1;",
+      "ALLOW SELECT ON SINHVIEN TO u1;",
+      "GRANT u1 ON SINHVIEN SELECT;",
+      "PERMIT SELECT SINHVIEN FOR u1;"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Cú pháp GRANT quyền ON đối_tượng TO người_dùng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Câu lệnh REVOKE dùng để:",
+     "options": [
+      "Cấp thêm quyền",
+      "Thu hồi quyền đã cấp",
+      "Xóa người dùng khỏi hệ điều hành",
+      "Tạo vai trò mới"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "REVOKE gỡ quyền đã GRANT hoặc DENY."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong SQL Server, DENY khác REVOKE ở chỗ:",
+     "options": [
+      "DENY chỉ dùng cho sa",
+      "REVOKE cấm quyền vĩnh viễn",
+      "DENY chủ động cấm quyền và ưu tiên hơn GRANT, REVOKE chỉ gỡ bỏ cấp phát",
+      "Hai lệnh hoàn toàn giống nhau"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "DENY thắng GRANT, REVOKE chỉ xóa mục cấp phát hoặc cấm."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong SQL Server, login và user khác nhau thế nào?",
+     "options": [
+      "Login là trong cơ sở dữ liệu, user là cấp máy chủ",
+      "Hai khái niệm giống hệt nhau",
+      "User chỉ dùng để sao lưu",
+      "Login cho phép kết nối vào máy chủ, user là tài khoản trong một cơ sở dữ liệu cụ thể"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Login ở cấp instance, user ở cấp database."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Vai trò (role) trong quản lý quyền giúp:",
+     "options": [
+      "Gom quyền cho một nhóm người dùng để quản lý thuận tiện",
+      "Mã hóa mật khẩu",
+      "Tăng tốc truy vấn",
+      "Sao lưu dữ liệu tự động"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Gán quyền cho role rồi thêm user vào role."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nguyên tắc đặc quyền tối thiểu (least privilege) có nghĩa là:",
+     "options": [
+      "Cấp quyền tối đa để tránh lỗi",
+      "Chỉ cấp cho người dùng những quyền cần thiết để làm công việc của họ",
+      "Chỉ quản trị viên được truy cập",
+      "Mọi người dùng dùng chung một tài khoản"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Giảm rủi ro khi tài khoản bị lạm dụng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "SQL injection là kiểu tấn công:",
+     "options": [
+      "Làm tràn băng thông mạng",
+      "Đoán mật khẩu bằng từ điển",
+      "Chèn mã SQL độc hại vào dữ liệu đầu vào để thay đổi câu truy vấn của ứng dụng",
+      "Sao chép trộm tệp sao lưu"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Tấn công vào việc nối chuỗi đầu vào trong câu SQL."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cách phòng chống SQL injection hiệu quả nhất ở tầng ứng dụng là:",
+     "options": [
+      "Nối chuỗi đầu vào của người dùng vào câu SQL",
+      "Ẩn thông báo lỗi, không cần xử lý đầu vào",
+      "Cho ứng dụng kết nối bằng tài khoản sa",
+      "Dùng truy vấn tham số hóa (parameterized query)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Tham số hóa tách mã SQL khỏi dữ liệu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nếu ứng dụng ghép câu: \"SELECT * FROM TK WHERE ten = '\" + x + \"'\" và x = ' OR '1'='1 thì điều kiện WHERE trở thành:",
+     "options": [
+      "Luôn đúng, trả về mọi dòng",
+      "Luôn sai, không trả dòng nào",
+      "Báo lỗi cú pháp chắc chắn",
+      "Chỉ trả về một dòng"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Biểu thức ten = '' OR '1'='1' luôn đúng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cách lưu mật khẩu người dùng an toàn là:",
+     "options": [
+      "Lưu mật khẩu nguyên văn",
+      "Lưu giá trị băm có muối (salted hash) bằng thuật toán chuyên dụng",
+      "Mã hóa bằng Base64",
+      "Lưu mật khẩu đảo ngược chuỗi"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Hash có salt khó dò ngược và tra bảng cầu vồng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mã hóa trong suốt dữ liệu tại chỗ (Transparent Data Encryption - TDE) của SQL Server bảo vệ:",
+     "options": [
+      "Dữ liệu trên đường truyền mạng",
+      "Mật khẩu người dùng ứng dụng",
+      "Tệp dữ liệu và bản sao lưu khi nằm trên đĩa",
+      "Truy vấn đang chạy khỏi bị chặn"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "TDE mã hóa dữ liệu lưu trữ (data at rest)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Chế độ xác thực Windows Authentication trong SQL Server:",
+     "options": [
+      "Yêu cầu nhập mật khẩu riêng của SQL Server",
+      "Không cần xác thực",
+      "Chỉ cho phép tài khoản sa",
+      "Dùng danh tính tài khoản Windows/Active Directory để kết nối"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Windows Authentication dùng tài khoản hệ điều hành."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hành động nào giúp giám sát truy cập trái phép?",
+     "options": [
+      "Bật ghi nhật ký kiểm toán (audit)",
+      "Tăng kích thước cột mật khẩu",
+      "Tạo thêm chỉ mục trên bảng người dùng",
+      "Tách bảng thành nhiều bảng nhỏ"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Audit ghi lại ai truy cập gì để truy vết."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những biện pháp nào góp phần bảo mật cơ sở dữ liệu? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Dùng chung một tài khoản quản trị cho mọi người",
+      "Sao lưu và kiểm toán định kỳ",
+      "Xác thực và phân quyền chặt chẽ",
+      "Mã hóa dữ liệu nhạy cảm",
+      "Tắt toàn bộ nhật ký để tăng tốc"
+     ],
+     "correct": [
+      1,
+      2,
+      3
+     ],
+     "explanation": "Bảo mật gồm xác thực, phân quyền, mã hóa, sao lưu và kiểm toán."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những quyền nào là quyền ở mức đối tượng trong SQL Server? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "BACKUP LOG (nhiều tên khác)",
+      "SELECT",
+      "INSERT",
+      "EXECUTE",
+      "CREATE LOGIN (cấp máy chủ)"
+     ],
+     "correct": [
+      1,
+      2,
+      3
+     ],
+     "explanation": "SELECT, INSERT, EXECUTE gắn với đối tượng như bảng và thủ tục."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những cách nào làm giảm nguy cơ SQL injection? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Truy vấn tham số hóa",
+      "Kiểm tra và giới hạn dữ liệu đầu vào",
+      "Nối chuỗi trực tiếp đầu vào vào câu SQL",
+      "Dùng thủ tục lưu trữ với tham số",
+      "Hiển thị chi tiết lỗi SQL cho người dùng"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Tham số hóa và kiểm tra đầu vào cắt đứt đường chèn mã."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "DENY trên một quyền ghi đè quyền được GRANT cho cùng người dùng thông qua vai trò.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Trong SQL Server, DENY có ưu tiên cao hơn GRANT."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Chỉ cần mã hóa mật khẩu bằng Base64 là đủ an toàn để lưu trong cơ sở dữ liệu.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Base64 chỉ là mã hóa dạng ký tự, dễ giải mã, không phải băm an toàn."
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "topic": "Tối ưu truy vấn và NoSQL",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bộ tối ưu truy vấn (query optimizer) có nhiệm vụ:",
+     "options": [
+      "Chọn kế hoạch thực thi có chi phí ước lượng thấp cho câu truy vấn",
+      "Kiểm tra cú pháp và phân quyền",
+      "Sao lưu dữ liệu định kỳ",
+      "Tạo chỉ mục tự động cho mọi cột"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Optimizer so sánh các kế hoạch thực thi và chọn kế hoạch rẻ nhất."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong SQL Server, công cụ nào giúp xem kế hoạch thực thi của câu truy vấn?",
+     "options": [
+      "Object Explorer Details",
+      "Execution plan (Display Estimated/Actual Execution Plan)",
+      "SQL Server Agent job history",
+      "Database Diagram"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Execution plan hiển thị toán tử và chi phí."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Phép Index Seek so với Table Scan:",
+     "options": [
+      "Index Seek luôn đọc toàn bảng",
+      "Table Scan luôn nhanh hơn",
+      "Index Seek tìm trực tiếp các dòng cần thiết qua chỉ mục nên thường hiệu quả hơn với truy vấn chọn lọc",
+      "Hai phép giống nhau về chi phí"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Seek dùng cấu trúc cây B+ để định vị, scan đọc toàn bộ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Điều kiện nào sau đây thường khiến chỉ mục trên cột NgaySinh không được dùng hiệu quả (non-SARGable)?",
+     "options": [
+      "WHERE NgaySinh >= '2000-01-01' AND NgaySinh < '2001-01-01'",
+      "WHERE NgaySinh = '2000-05-01'",
+      "WHERE NgaySinh BETWEEN '2000-01-01' AND '2000-12-31'",
+      "WHERE YEAR(NgaySinh) = 2000"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Áp dụng hàm lên cột khiến không thể seek theo chỉ mục."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cách viết nào thường tốt hơn về hiệu năng?",
+     "options": [
+      "Chỉ liệt kê các cột cần thiết thay vì SELECT *",
+      "Luôn dùng SELECT * cho gọn",
+      "Dùng DISTINCT cho mọi truy vấn",
+      "Lồng nhiều truy vấn con không cần thiết"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Giảm dữ liệu đọc và có thể dùng covering index."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thống kê (statistics) của cơ sở dữ liệu được optimizer dùng để:",
+     "options": [
+      "Tính toán quyền người dùng",
+      "Ước lượng số dòng và chọn kế hoạch thực thi",
+      "Mã hóa dữ liệu",
+      "Sao lưu nhật ký giao tác"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Thống kê mô tả phân bố dữ liệu để ước lượng cardinality."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Covering index (chỉ mục bao phủ) là chỉ mục:",
+     "options": [
+      "Chứa toàn bộ bảng bao gồm cả dữ liệu mã hóa",
+      "Chỉ dùng cho cột khóa chính",
+      "Chứa mọi cột mà truy vấn cần nên không phải tra cứu thêm bảng gốc",
+      "Được tạo tự động cho mọi truy vấn"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Truy vấn được trả lời hoàn toàn từ chỉ mục."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "NoSQL là thuật ngữ chỉ:",
+     "options": [
+      "Cơ sở dữ liệu không có dữ liệu",
+      "Phiên bản cũ của SQL Server",
+      "Một ngôn ngữ truy vấn thay thế duy nhất",
+      "Các hệ quản trị cơ sở dữ liệu không dựa hoàn toàn trên mô hình quan hệ, như document, key-value, column, graph"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "NoSQL gồm nhiều mô hình lưu trữ khác nhau."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "MongoDB thuộc loại cơ sở dữ liệu NoSQL nào?",
+     "options": [
+      "Document store",
+      "Key-value store thuần túy",
+      "Graph database",
+      "Quan hệ"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "MongoDB lưu tài liệu dạng JSON/BSON."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Redis thường được xếp vào loại nào?",
+     "options": [
+      "Document store",
+      "Key-value store",
+      "Column-family store",
+      "Graph database"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Redis lưu cặp khóa - giá trị trong bộ nhớ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Định lý CAP cho biết hệ phân tán không thể đồng thời đảm bảo tối đa cả ba tính chất nào khi xảy ra phân mảnh mạng?",
+     "options": [
+      "Concurrency, Atomicity, Performance",
+      "Cost, Accessibility, Portability",
+      "Consistency, Availability, Partition tolerance",
+      "Consistency, Atomicity, Persistence"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "CAP: chỉ chọn được hai trong ba khi có partition."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Ưu điểm điển hình của nhiều hệ NoSQL so với CSDL quan hệ truyền thống là:",
+     "options": [
+      "Luôn hỗ trợ JOIN phức tạp tốt hơn",
+      "Luôn đảm bảo ACID chặt chẽ hơn",
+      "Không cần thiết kế dữ liệu",
+      "Dễ mở rộng ngang (horizontal scaling) và lược đồ linh hoạt"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "NoSQL thường ưu tiên mở rộng và linh hoạt lược đồ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Phân mảnh ngang (sharding) là:",
+     "options": [
+      "Chia dữ liệu của một bảng thành các phần (theo dòng) đặt trên nhiều máy",
+      "Chia bảng theo cột để chuẩn hóa",
+      "Tạo thêm chỉ mục cho mọi cột",
+      "Sao lưu toàn bộ dữ liệu sang máy khác"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Sharding chia dòng dữ liệu ra nhiều nút."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những kỹ thuật nào có thể giúp tối ưu truy vấn trong SQL Server? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Tắt mọi chỉ mục để giảm dung lượng",
+      "Tránh áp dụng hàm lên cột trong WHERE",
+      "Dùng SELECT * ở mọi nơi",
+      "Cập nhật thống kê",
+      "Tạo chỉ mục phù hợp cho cột lọc và nối"
+     ],
+     "correct": [
+      1,
+      3,
+      4
+     ],
+     "explanation": "Chỉ mục, thống kê và điều kiện SARGable cải thiện hiệu năng."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những loại cơ sở dữ liệu nào thuộc nhóm NoSQL? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Document store",
+      "Cơ sở dữ liệu chỉ lưu tệp nhị phân",
+      "Graph database",
+      "Bảng tính quan hệ có khóa ngoại",
+      "Key-value store"
+     ],
+     "correct": [
+      0,
+      2,
+      4
+     ],
+     "explanation": "Document, key-value, column-family và graph là các nhóm NoSQL."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những phát biểu nào đúng khi chọn giữa CSDL quan hệ và NoSQL? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Dữ liệu linh hoạt, khối lượng lớn, mở rộng ngang thường cân nhắc NoSQL",
+      "Cần đánh đổi giữa tính nhất quán và khả dụng",
+      "NoSQL luôn thay thế được quan hệ trong mọi bài toán",
+      "Quan hệ luôn chậm hơn NoSQL ở mọi tình huống",
+      "Cần giao dịch nhiều bước nhất quán chặt thường chọn quan hệ"
+     ],
+     "correct": [
+      0,
+      1,
+      4
+     ],
+     "explanation": "Lựa chọn tùy yêu cầu bài toán, không có phương án tốt nhất tuyệt đối."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Thêm chỉ mục luôn làm mọi câu lệnh INSERT, UPDATE, DELETE nhanh hơn.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Chỉ mục phải được cập nhật nên thường làm các thao tác ghi chậm hơn."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Trong hệ phân tán khi xảy ra phân mảnh mạng, định lý CAP buộc phải đánh đổi giữa tính nhất quán và tính khả dụng.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Khi có partition, chỉ bảo đảm được C hoặc A."
+    }
+   ]
+  }
+ ]
+}

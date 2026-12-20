@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../api/axios';
 import * as signalR from '@microsoft/signalr';
 
 export interface RealtimeNotification {
@@ -29,7 +30,7 @@ class SignalRService {
 
     try {
       this.connection = new signalR.HubConnectionBuilder()
-        .withUrl('http://localhost:5000/hubs/notifications', {
+        .withUrl(`${API_BASE_URL.replace(/\/api\/?$/, '')}/hubs/notifications`, {
           accessTokenFactory: () => localStorage.getItem('access_token') || '',
           transport: signalR.HttpTransportType.WebSockets | signalR.HttpTransportType.LongPolling,
         })

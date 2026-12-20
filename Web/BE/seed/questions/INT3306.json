@@ -1,0 +1,2169 @@
+{
+ "code": "INT3306",
+ "weeks": [
+  {
+   "week": 1,
+   "topic": "HTTP và kiến trúc RESTful",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Phương thức HTTP nào được định nghĩa là an toàn (safe) và idempotent, thường dùng để lấy tài nguyên?",
+     "options": [
+      "GET",
+      "POST",
+      "PATCH",
+      "DELETE"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "GET chỉ đọc dữ liệu, không thay đổi trạng thái server nên safe và idempotent."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mã trạng thái HTTP nào phù hợp nhất khi tạo mới thành công một tài nguyên bằng POST?",
+     "options": [
+      "200 OK",
+      "201 Created",
+      "204 No Content",
+      "202 Accepted"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "201 Created báo tài nguyên đã được tạo, thường kèm header Location."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Khi client gửi yêu cầu có token hết hạn hoặc không hợp lệ, API nên trả về mã nào?",
+     "options": [
+      "403 Forbidden",
+      "404 Not Found",
+      "401 Unauthorized",
+      "400 Bad Request"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "401 biểu thị chưa xác thực hoặc thông tin xác thực không hợp lệ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mã 403 Forbidden khác 401 Unauthorized ở điểm nào?",
+     "options": [
+      "Server không tìm thấy tài nguyên được yêu cầu",
+      "Yêu cầu bị sai cú pháp JSON",
+      "Server bị quá tải tạm thời",
+      "Server đã biết danh tính người dùng nhưng người đó không có quyền truy cập tài nguyên"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "403 nghĩa là đã xác thực nhưng không được phép; 401 là chưa xác thực."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Ràng buộc nào của REST yêu cầu mỗi request phải chứa đủ thông tin để server xử lý mà không lưu ngữ cảnh phiên của client?",
+     "options": [
+      "Stateless",
+      "Cacheable",
+      "Layered system",
+      "Code on demand"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Stateless: server không giữ trạng thái phiên giữa các request."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong URL https://api.example.com/v1/courses/12/lessons?page=2, thành phần 'page=2' được gọi là gì?",
+     "options": [
+      "Path parameter",
+      "Query string",
+      "Fragment",
+      "Header"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Phần sau dấu ? là chuỗi truy vấn (query string)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thiết kế URI RESTful nào dưới đây tuân thủ quy ước đặt tên tài nguyên tốt nhất?",
+     "options": [
+      "GET /getLessonsOfCourse?id=5",
+      "POST /deleteCourse/5",
+      "GET /courses/5/lessons",
+      "GET /course/5/doLessonList"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "REST dùng danh từ số nhiều để đặt tên tài nguyên, hành động thể hiện qua phương thức HTTP."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Header HTTP nào cho server biết định dạng của nội dung body trong request, ví dụ application/json?",
+     "options": [
+      "Accept",
+      "Authorization",
+      "User-Agent",
+      "Content-Type"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Content-Type mô tả kiểu media của body gửi đi; Accept nói định dạng client muốn nhận."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một client gửi PUT /users/7 với cùng body 3 lần liên tiếp. Tính chất nào của PUT làm cho kết quả cuối cùng giống như gửi 1 lần?",
+     "options": [
+      "Idempotent",
+      "Safe",
+      "Stateless",
+      "Cacheable mặc định"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "PUT là idempotent: lặp lại cùng yêu cầu cho cùng trạng thái cuối."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mã trạng thái nào thuộc nhóm lỗi phía server (5xx)?",
+     "options": [
+      "404 Not Found",
+      "503 Service Unavailable",
+      "409 Conflict",
+      "422 Unprocessable Entity"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Nhóm 5xx là lỗi phía server; 503 báo dịch vụ tạm thời không sẵn sàng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Để cập nhật một phần tài nguyên (chỉ đổi trường email), phương thức phù hợp theo ngữ nghĩa HTTP là gì?",
+     "options": [
+      "POST",
+      "HEAD",
+      "PATCH",
+      "OPTIONS"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "PATCH dùng để sửa đổi một phần tài nguyên; PUT thay thế toàn bộ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "HTTP/1.1 khác HTTP/1.0 ở điểm quan trọng nào theo mặc định?",
+     "options": [
+      "Dữ liệu luôn được mã hóa bằng TLS",
+      "Chỉ cho phép phương thức GET và POST",
+      "Bắt buộc dùng định dạng JSON",
+      "Kết nối được giữ (persistent connection) để tái sử dụng cho nhiều request"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "HTTP/1.1 mặc định dùng persistent connection (keep-alive)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Giao diện đồng nhất (uniform interface) của REST, thành phần HATEOAS có nghĩa là gì?",
+     "options": [
+      "Phản hồi chứa các liên kết giúp client khám phá hành động tiếp theo",
+      "Mọi request phải dùng HTTPS",
+      "Server phải lưu session của client",
+      "Dữ liệu luôn được nén bằng gzip"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "HATEOAS: biểu diễn tài nguyên kèm hyperlink dẫn đường cho client."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Client muốn lấy danh sách khóa học dạng JSON. Header request nào thể hiện mong muốn đó?",
+     "options": [
+      "Content-Length: 0",
+      "Accept: application/json",
+      "Host: json",
+      "Cache-Control: json"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Header Accept chỉ ra các media type mà client chấp nhận."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những phương thức HTTP nào là idempotent theo đặc tả?",
+     "options": [
+      "GET",
+      "PUT",
+      "DELETE",
+      "POST"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "GET, PUT, DELETE là idempotent; POST thì không."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Các ràng buộc (constraint) nào thuộc kiến trúc REST?",
+     "options": [
+      "Client-server",
+      "Stateless",
+      "Cacheable",
+      "Lưu trạng thái phiên trên server",
+      "Bắt buộc dùng XML"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "REST gồm client-server, stateless, cacheable, uniform interface, layered system; không bắt buộc phiên server hay XML."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Mã trạng thái nào thuộc nhóm lỗi phía client (4xx)?",
+     "options": [
+      "400",
+      "404",
+      "409",
+      "502"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "400, 404, 409 là 4xx; 502 là lỗi gateway (5xx)."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "POST là phương thức idempotent: gửi cùng một POST nhiều lần luôn tạo ra đúng một kết quả.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "POST không idempotent, mỗi lần gửi có thể tạo thêm một tài nguyên mới."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Trong REST, tài nguyên được định danh bằng URI còn biểu diễn (representation) của nó có thể là JSON hoặc XML.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Một tài nguyên có thể có nhiều biểu diễn, chọn qua content negotiation."
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "topic": "React: component và state",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "JSX thực chất được biên dịch thành lời gọi hàm nào (với runtime cổ điển)?",
+     "options": [
+      "document.createElement",
+      "React.createElement",
+      "ReactDOM.render",
+      "React.cloneNode"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "JSX là cú pháp sao cho React.createElement(type, props, ...children)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hook nào dùng để khai báo state cục bộ trong function component?",
+     "options": [
+      "useRef",
+      "useMemo",
+      "useState",
+      "useContext"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "useState trả về cặp [giá trị, hàm cập nhật] cho state cục bộ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Props trong React có đặc điểm nào sau đây?",
+     "options": [
+      "Component con có thể gán trực tiếp props.x = 1",
+      "Props tự động lưu vào localStorage",
+      "Props chỉ truyền được chuỗi",
+      "Chỉ đọc (read-only) trong component nhận chúng"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Component không được sửa props của chính nó; dữ liệu chảy một chiều từ cha xuống con."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đoạn mã: const [n, setN] = useState(0); setN(n + 1); setN(n + 1); trong một lần xử lý sự kiện. Sau khi render lại, n bằng bao nhiêu?",
+     "options": [
+      "1",
+      "0",
+      "2",
+      "3"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Cả hai lệnh dùng cùng giá trị n=0 của lần render đó, nên kết quả là 1."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cách viết nào đảm bảo hai lần tăng liên tiếp cho kết quả +2 trong cùng một sự kiện?",
+     "options": [
+      "setN(n + 1) gọi hai lần",
+      "setN(prev => prev + 1) gọi hai lần",
+      "n++ gọi hai lần",
+      "setN(n) gọi hai lần rồi setN(n+2)"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Dạng hàm cập nhật nhận state mới nhất từ hàng đợi, nên cộng dồn đúng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Khi render danh sách bằng items.map(...), thuộc tính key nên được chọn như thế nào?",
+     "options": [
+      "Chỉ số index của mảng, kể cả khi danh sách được sắp xếp lại",
+      "Math.random() mỗi lần render",
+      "Một giá trị ổn định, duy nhất giữa các phần tử anh em, ví dụ id",
+      "Luôn đặt cùng một chuỗi cố định"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "key ổn định giúp React nhận diện đúng phần tử khi danh sách thay đổi."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hook useEffect(() => {...}, []) với mảng phụ thuộc rỗng chạy khi nào?",
+     "options": [
+      "Sau mỗi lần render",
+      "Trước khi component render lần đầu",
+      "Chỉ khi unmount",
+      "Một lần sau lần render đầu tiên (mount)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Mảng phụ thuộc rỗng nghĩa là effect không phụ thuộc giá trị nào nên chỉ chạy lúc mount."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Để tránh rò rỉ (ví dụ hủy setInterval) khi component bị gỡ khỏi cây, effect cần làm gì?",
+     "options": [
+      "Trả về một hàm dọn dẹp (cleanup)",
+      "Gọi forceUpdate",
+      "Dùng try/catch bao quanh",
+      "Đặt state về null"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Hàm trả về từ useEffect chạy khi unmount hoặc trước effect kế tiếp."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mô hình 'lifting state up' nghĩa là gì?",
+     "options": [
+      "Chuyển state vào localStorage",
+      "Đưa state lên component cha gần nhất chung để các con chia sẻ",
+      "Dùng biến toàn cục thay state",
+      "Đưa state xuống component con sâu nhất"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Khi nhiều component cần cùng dữ liệu, state được đặt ở tổ tiên chung và truyền xuống qua props."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong React, component phải bắt đầu bằng chữ cái nào để JSX hiểu là component do người dùng định nghĩa?",
+     "options": [
+      "Chữ thường, ví dụ <courseCard />",
+      "Dấu gạch dưới",
+      "Chữ in hoa, ví dụ <CourseCard />",
+      "Không có quy tắc"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "JSX coi thẻ viết thường là phần tử DOM; thẻ viết hoa là component."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Với <input value={name} onChange={e => setName(e.target.value)} />, input này là gì?",
+     "options": [
+      "Uncontrolled component",
+      "Pure component",
+      "Higher-order component",
+      "Controlled component"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Giá trị input do state React điều khiển nên là controlled component."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đoạn mã: setUser(u); user.name = 'A'; (với user là state kiểu object). Cách nào đúng để cập nhật state object?",
+     "options": [
+      "setUser({ ...user, name: 'A' })",
+      "user.name = 'A'",
+      "Object.assign(user, {name: 'A'})",
+      "user['name'] = 'A'; setUser(user)"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "State phải được thay bằng object mới (bất biến) để React phát hiện thay đổi."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hook nào trả về đối tượng có thuộc tính .current, thay đổi giá trị không gây render lại?",
+     "options": [
+      "useState",
+      "useRef",
+      "useReducer",
+      "useCallback"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "useRef giữ giá trị tồn tại qua các lần render mà không kích hoạt render."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Điều kiện render 'cond && <Panel />' khi cond là số 0 sẽ hiển thị gì?",
+     "options": [
+      "Không hiển thị gì",
+      "Hiển thị Panel",
+      "Hiển thị chữ số 0",
+      "Báo lỗi khi biên dịch"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "0 là falsy nhưng React vẫn render số 0; nên dùng cond > 0 hoặc !!cond."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những quy tắc nào của Hooks là đúng?",
+     "options": [
+      "Chỉ gọi Hook ở cấp cao nhất của component",
+      "Chỉ gọi Hook trong function component hoặc custom Hook",
+      "Có thể gọi Hook bên trong câu lệnh if",
+      "Có thể gọi Hook trong vòng lặp"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "Hook không được gọi trong điều kiện hay vòng lặp, và chỉ trong component/custom Hook."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Thay đổi nào khiến một component React render lại?",
+     "options": [
+      "State của nó thay đổi",
+      "Props nhận từ cha thay đổi",
+      "Component cha render lại",
+      "Gán giá trị mới cho biến cục bộ thường"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "State, props và render của cha kích hoạt render; biến cục bộ thường thì không."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Khẳng định nào về key trong danh sách là đúng?",
+     "options": [
+      "key không được truyền xuống như prop cho component con",
+      "key giúp React so khớp (reconcile) phần tử",
+      "key phải duy nhất toàn ứng dụng",
+      "key chỉ cần duy nhất giữa các phần tử anh em"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "key chỉ cần duy nhất trong danh sách anh em và không đọc được qua props."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Gọi hàm set của useState sẽ cập nhật ngay lập tức biến state trong lần render hiện tại.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "State chỉ thay đổi ở lần render kế tiếp; biến hiện tại giữ giá trị cũ."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Trong React, dữ liệu chảy một chiều từ component cha xuống component con thông qua props.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Đây là luồng dữ liệu một chiều (unidirectional data flow)."
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "topic": "ASP.NET Core Web API",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Attribute nào đánh dấu một lớp là API controller, bật các hành vi như tự động validate model và binding từ body?",
+     "options": [
+      "[Route]",
+      "[Authorize]",
+      "[ApiController]",
+      "[HttpGet]"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "[ApiController] bật các hành vi đặc thù API như tự trả 400 khi ModelState không hợp lệ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong Program.cs của .NET 6+, phương thức nào đăng ký các controller vào hệ thống dịch vụ?",
+     "options": [
+      "app.UseControllers()",
+      "builder.Build()",
+      "app.UseRouting()",
+      "builder.Services.AddControllers()"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "AddControllers đăng ký dịch vụ MVC cho controller; sau đó app.MapControllers() ánh xạ route."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Vòng đời (lifetime) dịch vụ nào tạo một thể hiện mới cho mỗi HTTP request?",
+     "options": [
+      "Scoped",
+      "Singleton",
+      "Transient",
+      "Static"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Scoped: một thể hiện cho mỗi scope, mặc định là mỗi request; Transient là mỗi lần yêu cầu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Kiểu trả về nào cho phép action vừa trả dữ liệu có kiểu rõ ràng vừa trả các mã trạng thái như NotFound()?",
+     "options": [
+      "void",
+      "ActionResult<T>",
+      "string",
+      "Task<int> luôn trả 200"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "ActionResult<T> hỗ trợ cả giá trị T lẫn IActionResult như NotFound()."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đoạn mã [HttpGet(\"{id:int}\")] public ... Get(int id) khớp với URL nào?",
+     "options": [
+      "GET /api/courses/abc",
+      "POST /api/courses/15",
+      "GET /api/courses/15",
+      "GET /api/courses"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Ràng buộc :int chỉ cho khớp giá trị nguyên và đúng phương thức GET."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Middleware trong ASP.NET Core được thực thi theo nguyên tắc nào?",
+     "options": [
+      "Ngẫu nhiên",
+      "Theo thứ tự bảng chữ cái tên lớp",
+      "Chỉ chạy song song",
+      "Theo thứ tự đăng ký, tạo thành pipeline xử lý request và response"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Thứ tự gọi app.Use... quyết định thứ tự pipeline, ví dụ UseAuthentication trước UseAuthorization."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Để model nhận dữ liệu JSON từ body của request, tham số action thường dùng attribute nào?",
+     "options": [
+      "[FromBody]",
+      "[FromRoute]",
+      "[FromHeader]",
+      "[FromServices]"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "[FromBody] chỉ định bind từ body (JSON) của request."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "DTO (Data Transfer Object) chủ yếu được dùng để làm gì trong Web API?",
+     "options": [
+      "Lưu trữ kết nối tới CSDL",
+      "Định nghĩa hình dạng dữ liệu trao đổi với client, tách khỏi entity của CSDL",
+      "Thay thế middleware",
+      "Mã hóa mật khẩu"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "DTO tránh lộ entity nội bộ và kiểm soát dữ liệu vào/ra."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Attribute nào dùng để kiểm tra rằng chuỗi Name bắt buộc có và dài tối đa 100 ký tự?",
+     "options": [
+      "[Key] và [Table]",
+      "[HttpPost] và [Route]",
+      "[Required] và [StringLength(100)]",
+      "[Authorize] và [AllowAnonymous]"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Data annotation [Required], [StringLength] dùng cho validation model."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mã trạng thái nào CreatedAtAction(...) trả về?",
+     "options": [
+      "200 OK",
+      "204 No Content",
+      "302 Found",
+      "201 Created"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "CreatedAtAction trả 201 kèm header Location trỏ tới tài nguyên mới."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Khi dùng [ApiController] và model gửi lên vi phạm [Required], mặc định framework trả về mã nào?",
+     "options": [
+      "400 Bad Request",
+      "401 Unauthorized",
+      "404 Not Found",
+      "500 Internal Server Error"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Hành vi ApiController tự động trả 400 với ProblemDetails khi ModelState lỗi."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Constructor injection trong controller dựa trên cơ chế nào?",
+     "options": [
+      "Reflection do người dùng tự viết trong mỗi action",
+      "Dependency Injection container tích hợp sẵn",
+      "Biến toàn cục",
+      "Biến static trong Program"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Container DI cung cấp các dịch vụ đã đăng ký vào constructor."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công cụ nào thường được tích hợp để sinh tài liệu và giao diện thử API dựa trên đặc tả OpenAPI?",
+     "options": [
+      "NuGet Package Explorer",
+      "Razor Pages",
+      "Swagger (Swashbuckle) / OpenAPI",
+      "SignalR"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Swagger UI đọc đặc tả OpenAPI để tạo tài liệu và thử endpoint."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Sự khác nhau chính giữa IActionResult và ActionResult<T> là gì?",
+     "options": [
+      "IActionResult không thể trả mã trạng thái",
+      "ActionResult<T> chỉ dùng cho Razor Pages",
+      "Hai kiểu hoàn toàn đồng nhất trong mọi trường hợp",
+      "ActionResult<T> cung cấp thêm thông tin kiểu T cho tài liệu API và cho phép trả trực tiếp T"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "ActionResult<T> giữ kiểu dữ liệu trả về, thuận lợi cho Swagger."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Các phương thức nào là cách đúng để khai báo route cho action trong controller?",
+     "options": [
+      "[HttpGet(\"{id}\")]",
+      "[Route(\"api/[controller]\")]",
+      "[HttpPost]",
+      "[Key(\"id\")]"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "[HttpGet], [Route], [HttpPost] dùng để định tuyến; [Key] là annotation entity."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những lifetime nào được ASP.NET Core DI hỗ trợ khi đăng ký dịch vụ?",
+     "options": [
+      "Transient",
+      "Scoped",
+      "Singleton",
+      "Persistent"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Có ba lifetime: Transient, Scoped, Singleton."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Các nguồn binding nào hợp lệ cho tham số của action?",
+     "options": [
+      "[FromQuery]",
+      "[FromRoute]",
+      "[FromHeader]",
+      "[FromDatabase]"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "FromQuery, FromRoute, FromHeader là nguồn binding có sẵn; FromDatabase không tồn tại."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Thứ tự đăng ký middleware trong pipeline không ảnh hưởng đến kết quả xử lý request.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Thứ tự rất quan trọng, ví dụ authentication phải đứng trước authorization."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Dịch vụ đăng ký Singleton chỉ có một thể hiện dùng chung trong suốt vòng đời ứng dụng.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Singleton được tạo một lần và tái sử dụng cho mọi request."
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "topic": "Xác thực JWT và triển khai",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một JSON Web Token (JWT) gồm ba phần được phân tách bằng dấu chấm. Thứ tự đúng là gì?",
+     "options": [
+      "Payload.Header.Signature",
+      "Signature.Header.Payload",
+      "Header.Signature.Payload",
+      "Header.Payload.Signature"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "JWT có dạng header.payload.signature, mỗi phần mã hóa Base64URL."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Phần payload của JWT chứa gì?",
+     "options": [
+      "Các claim như sub, exp, role",
+      "Khóa bí mật dùng để ký",
+      "Mật khẩu người dùng đã băm",
+      "Chỉ thuật toán ký"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Payload chứa các claim; khóa bí mật không bao giờ nằm trong token."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Claim chuẩn 'exp' trong JWT biểu thị điều gì?",
+     "options": [
+      "Người phát hành token",
+      "Thời điểm token hết hạn",
+      "Đối tượng nhận token",
+      "Thời điểm token được phát hành"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "exp là thời điểm hết hạn (Unix time); iss là issuer, aud là audience, iat là thời điểm phát hành."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Header HTTP chuẩn để gửi JWT dạng Bearer là gì?",
+     "options": [
+      "Token: <token>",
+      "Cookie: Bearer <token>",
+      "Authorization: Bearer <token>",
+      "X-Auth: Basic <token>"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Lược đồ Bearer đặt trong header Authorization."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Vì sao payload của JWT không nên chứa mật khẩu hay dữ liệu nhạy cảm?",
+     "options": [
+      "Payload bị giới hạn 10 ký tự",
+      "JWT tự xóa payload sau 1 phút",
+      "Payload luôn được mã hóa AES",
+      "Payload chỉ được mã hóa Base64URL, ai cũng giải mã đọc được"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "JWT được ký chứ không được mã hóa theo mặc định; nội dung đọc được."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Chữ ký (signature) của JWT đảm bảo điều gì?",
+     "options": [
+      "Tính toàn vẹn và nguồn gốc của token",
+      "Tính bí mật của payload",
+      "Tốc độ truyền tải",
+      "Khả năng nén token"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Chữ ký cho phép server phát hiện token bị sửa đổi."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuật toán nào là thuật toán ký đối xứng thường dùng cho JWT?",
+     "options": [
+      "RS256",
+      "HS256 (HMAC-SHA256)",
+      "ES256",
+      "PS512"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "HS256 dùng cùng một khóa bí mật để ký và xác minh; RS256, ES256, PS512 là bất đối xứng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong ASP.NET Core, thứ tự middleware đúng để bảo vệ endpoint bằng JWT là gì?",
+     "options": [
+      "app.UseAuthorization(); app.UseAuthentication();",
+      "app.UseCors(); không cần authentication",
+      "app.UseAuthentication(); app.UseAuthorization();",
+      "app.UseHttpsRedirection() thay cho cả hai"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Phải xác thực để xác định danh tính trước khi phân quyền."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Attribute nào giới hạn một action chỉ cho người dùng có vai trò Admin?",
+     "options": [
+      "[AllowAnonymous]",
+      "[Authorize(\"Public\")]",
+      "[Route(\"Admin\")]",
+      "[Authorize(Roles = \"Admin\")]"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "[Authorize(Roles=...)] kiểm tra claim vai trò."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mật khẩu người dùng nên được lưu trong CSDL ở dạng nào?",
+     "options": [
+      "Băm bằng thuật toán có salt như bcrypt hoặc PBKDF2",
+      "Văn bản thuần",
+      "Mã hóa Base64",
+      "Băm MD5 không salt"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Hàm băm chậm có salt chống tấn công dò và rainbow table."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mục đích chính của refresh token là gì?",
+     "options": [
+      "Thay thế hoàn toàn mật khẩu",
+      "Cấp access token mới mà không bắt người dùng đăng nhập lại",
+      "Mã hóa payload của access token",
+      "Tăng tốc truy vấn CSDL"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Access token ngắn hạn, refresh token dài hạn dùng để xin cấp token mới."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Khi triển khai, chuỗi kết nối CSDL và khóa ký JWT nên được cấu hình như thế nào?",
+     "options": [
+      "Viết trực tiếp trong mã C# và đẩy lên Git",
+      "Gửi qua query string",
+      "Qua biến môi trường hoặc secret manager, không commit vào mã nguồn",
+      "Lưu trong localStorage của trình duyệt"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Bí mật cần tách khỏi mã nguồn để tránh rò rỉ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tham số ClockSkew trong TokenValidationParameters dùng để làm gì?",
+     "options": [
+      "Mã hóa thời gian trong token",
+      "Giới hạn số request mỗi giây",
+      "Đặt múi giờ cho CSDL",
+      "Cho phép sai lệch thời gian giữa các máy khi kiểm tra hạn token"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "ClockSkew là độ lệch đồng hồ chấp nhận được khi kiểm tra exp."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Máy chủ Kestrel của ASP.NET Core thường được đặt sau reverse proxy như Nginx để làm gì?",
+     "options": [
+      "Chấm dứt TLS, cân bằng tải và phục vụ tệp tĩnh",
+      "Biên dịch mã C#",
+      "Thay thế hoàn toàn CSDL",
+      "Sinh JWT cho người dùng"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Reverse proxy xử lý TLS, load balancing và chuyển tiếp request tới Kestrel."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những kiểm tra nào server cần thực hiện khi xác minh một JWT?",
+     "options": [
+      "Chữ ký hợp lệ",
+      "Token chưa hết hạn (exp)",
+      "Issuer và audience khớp cấu hình",
+      "Payload đã được mã hóa AES"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Cần xác minh chữ ký, hạn dùng, issuer, audience; JWT thường không mã hóa payload."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Nơi lưu token ở phía client nào có rủi ro hoặc cần cân nhắc bảo mật?",
+     "options": [
+      "localStorage dễ bị đánh cắp bởi XSS",
+      "Cookie HttpOnly chống được đọc bằng JavaScript",
+      "Cookie cần chống CSRF (ví dụ SameSite)",
+      "Biến toàn cục luôn an toàn tuyệt đối"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Mỗi nơi lưu đều có rủi ro riêng; không có nơi nào an toàn tuyệt đối."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Claim nào sau đây thuộc nhóm registered claim chuẩn của JWT?",
+     "options": [
+      "iss",
+      "sub",
+      "exp",
+      "password"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "iss, sub, exp là claim chuẩn RFC 7519; password không phải."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "JWT được ký bằng HS256 có thể được xác minh bởi bất kỳ ai mà không cần biết khóa bí mật.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "HS256 cần khóa bí mật chung để xác minh; chỉ thuật toán bất đối xứng mới cho phép xác minh bằng khóa công khai."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Việc chạy ứng dụng qua HTTPS giúp ngăn kẻ nghe lén đọc được JWT khi truyền trên mạng.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "TLS mã hóa kênh truyền nên token không bị lộ khi gửi."
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "topic": "Entity Framework Core",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lớp nào trong EF Core đại diện cho một phiên làm việc với CSDL và chứa các DbSet?",
+     "options": [
+      "DbContext",
+      "DbConnection",
+      "DbSetProvider",
+      "EntityManager"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "DbContext là đơn vị làm việc, chứa DbSet<T> cho mỗi entity."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cách tiếp cận Code First nghĩa là gì?",
+     "options": [
+      "Viết SQL trước rồi sinh lớp",
+      "Viết lớp C# trước rồi sinh/cập nhật CSDL bằng migration",
+      "Chỉ dùng stored procedure",
+      "Không dùng lớp C#"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Code First: mô hình C# là nguồn sự thật cho lược đồ CSDL."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lệnh nào tạo một migration mới trong EF Core CLI?",
+     "options": [
+      "dotnet ef database drop",
+      "dotnet ef dbcontext scaffold",
+      "dotnet ef migrations add TenMigration",
+      "dotnet restore"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "migrations add tạo file migration từ thay đổi của mô hình."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lệnh nào áp dụng các migration đang chờ lên CSDL?",
+     "options": [
+      "dotnet ef migrations remove",
+      "dotnet build",
+      "dotnet ef migrations list",
+      "dotnet ef database update"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "database update chạy các migration lên CSDL."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuộc tính cấu hình nào thể hiện khóa chính trên một thuộc tính theo data annotation?",
+     "options": [
+      "[Key]",
+      "[ForeignKey]",
+      "[Required]",
+      "[Index]"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "[Key] chỉ định thuộc tính là khóa chính (hoặc đặt tên Id theo quy ước)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Quan hệ một-nhiều giữa Course và Lesson được thể hiện thế nào trong EF Core?",
+     "options": [
+      "Course có một Lesson duy nhất kèm khóa chính chung",
+      "Course có ICollection<Lesson>, Lesson có CourseId và thuộc tính điều hướng Course",
+      "Hai lớp không liên kết, chỉ so sánh chuỗi",
+      "Lesson chứa bản sao toàn bộ Course dạng JSON"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Khóa ngoại nằm phía 'nhiều' (Lesson) cùng thuộc tính điều hướng hai chiều."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Phương thức nào của EF Core nạp thêm dữ liệu liên quan (eager loading) khi truy vấn?",
+     "options": [
+      "Where()",
+      "AsNoTracking()",
+      "Include()",
+      "Select() luôn nạp quan hệ"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Include chỉ định thuộc tính điều hướng cần nạp cùng truy vấn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Phương thức nào phải gọi để các thay đổi (Add, Update, Remove) thực sự được ghi xuống CSDL?",
+     "options": [
+      "Commit()",
+      "Flush()",
+      "Execute()",
+      "SaveChanges() hoặc SaveChangesAsync()"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "SaveChanges gửi các thay đổi đã theo dõi (tracked) xuống CSDL trong một giao dịch."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "AsNoTracking() có tác dụng gì?",
+     "options": [
+      "Không theo dõi entity, giúp truy vấn chỉ đọc nhanh hơn và tốn ít bộ nhớ hơn",
+      "Tự động lưu thay đổi",
+      "Xóa cache của DbContext",
+      "Chuyển truy vấn sang SQL thô"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Truy vấn không theo dõi bỏ qua change tracker."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Vấn đề N+1 query thường xuất hiện khi nào?",
+     "options": [
+      "Khi dùng quá nhiều chỉ mục",
+      "Khi truy cập thuộc tính điều hướng trong vòng lặp mà không nạp trước, tạo thêm truy vấn cho mỗi phần tử",
+      "Khi chỉ gọi một truy vấn Join duy nhất",
+      "Khi dùng SaveChanges hai lần"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Lazy loading hoặc truy cập từng phần tử gây 1 truy vấn chính cộng N truy vấn con."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đoạn LINQ: db.Courses.Where(c => c.Price > 0).OrderBy(c => c.Title).ToList(). Truy vấn được dịch sang SQL và chạy tại thời điểm nào?",
+     "options": [
+      "Ngay khi gọi Where()",
+      "Khi khai báo DbContext",
+      "Khi gọi ToList() (thực thi tức thời)",
+      "Khi gọi OrderBy()"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "LINQ trì hoãn thực thi (deferred execution) đến khi liệt kê kết quả như ToList()."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Fluent API trong OnModelCreating dùng để làm gì?",
+     "options": [
+      "Chạy migration tự động",
+      "Mở kết nối tới server",
+      "Sinh JWT",
+      "Cấu hình mô hình (khóa, quan hệ, ràng buộc) bằng mã thay cho hoặc bổ sung annotation"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Fluent API cung cấp cấu hình mô hình mạnh hơn annotation."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Để tránh xung đột cập nhật đồng thời (optimistic concurrency), EF Core thường dùng gì?",
+     "options": [
+      "Concurrency token như cột rowversion/[Timestamp]",
+      "Khóa bảng vĩnh viễn",
+      "Tắt change tracker",
+      "Chỉ cho một người dùng hoạt động"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Concurrency token được so sánh khi UPDATE, nếu khác sẽ ném DbUpdateConcurrencyException."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Kỹ thuật nào giúp tải chỉ các cột cần thiết thay vì cả entity?",
+     "options": [
+      "Include() cho mọi quan hệ",
+      "Select() chiếu sang DTO hoặc kiểu ẩn danh",
+      "Tăng kích thước batch của SaveChanges",
+      "Dùng Load() cho tất cả"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Projection bằng Select chỉ lấy các cột cần thiết."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Các cách nạp dữ liệu liên quan trong EF Core là gì?",
+     "options": [
+      "Eager loading (Include)",
+      "Explicit loading (Entry().Load())",
+      "Lazy loading (proxy)",
+      "Compile loading"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "EF Core hỗ trợ eager, explicit, lazy loading; 'compile loading' không có."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Thao tác nào có thể được sinh ra từ một migration?",
+     "options": [
+      "Tạo bảng mới",
+      "Thêm cột mới",
+      "Đổi tên cột",
+      "Tự viết logic giao diện React"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Migration biểu diễn thay đổi lược đồ CSDL."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Kiểu quan hệ nào EF Core hỗ trợ cấu hình?",
+     "options": [
+      "Một-một",
+      "Một-nhiều",
+      "Nhiều-nhiều",
+      "Nhiều-không"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "EF Core hỗ trợ 1-1, 1-n, n-n (qua bảng nối, skip navigation)."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "DbContext được thiết kế để sống lâu và dùng chung giữa nhiều request đồng thời trên nhiều luồng.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "DbContext không an toàn luồng, nên đăng ký Scoped, mỗi request một thể hiện."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Sau khi gọi context.Add(entity), dữ liệu chỉ được ghi vào CSDL khi gọi SaveChanges.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Add chỉ đánh dấu Added trong change tracker; SaveChanges mới thực thi."
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "topic": "React Router và gọi API",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Component nào của React Router (v6) tạo liên kết điều hướng phía client mà không tải lại trang?",
+     "options": [
+      "<a href=\"/courses\"> thuần HTML",
+      "<Link to=\"/courses\">",
+      "<Redirect to=\"/courses\">",
+      "<Switch path=\"/courses\">"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Link điều hướng bằng History API, không reload toàn trang."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Component nào bao quanh ứng dụng để bật định tuyến dựa trên History API của trình duyệt?",
+     "options": [
+      "HashLink",
+      "RouterOutlet",
+      "BrowserRouter",
+      "NavigatorProvider"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "BrowserRouter cung cấp ngữ cảnh định tuyến cho cây component."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong React Router v6, hook nào trả về hàm để điều hướng bằng mã (ví dụ sau khi đăng nhập thành công)?",
+     "options": [
+      "useHistory",
+      "useLocation",
+      "useRedirect",
+      "useNavigate"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "useNavigate thay thế useHistory của v5."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Với route <Route path=\"/courses/:id\" element={<CourseDetail />} />, cách lấy giá trị id trong CourseDetail là gì?",
+     "options": [
+      "const { id } = useParams()",
+      "const id = props.match.id",
+      "const id = useSearchParams()",
+      "const id = window.id"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "useParams trả về đối tượng tham số URL."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Component nào của React Router v6 hiển thị route con bên trong một layout cha?",
+     "options": [
+      "<Children />",
+      "<Outlet />",
+      "<Slot />",
+      "<Fragment />"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Outlet là vị trí render route con khớp."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hook nào đọc và ghi query string như ?page=2?",
+     "options": [
+      "useParams",
+      "useMatch",
+      "useSearchParams",
+      "useRoutes"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "useSearchParams quản lý tham số truy vấn của URL."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "API gốc của trình duyệt nào thường dùng để gọi HTTP bất đồng bộ và trả về Promise?",
+     "options": [
+      "XMLHttpRequest.sync",
+      "document.load",
+      "window.ajaxCall",
+      "fetch"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "fetch trả về Promise<Response>."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đoạn mã: const res = await fetch(url); if (!res.ok) throw new Error(...). Vì sao cần kiểm tra res.ok?",
+     "options": [
+      "fetch không tự ném lỗi với mã trạng thái 4xx/5xx",
+      "Vì fetch luôn ném lỗi với mọi mã",
+      "Vì res.ok chứa dữ liệu JSON",
+      "Vì fetch chỉ chạy được với GET"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "fetch chỉ reject khi lỗi mạng; mã HTTP lỗi vẫn là phản hồi thành công về mặt Promise."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cách đúng để chuyển body của phản hồi sang đối tượng JavaScript là gì?",
+     "options": [
+      "JSON.parse(res)",
+      "await res.json()",
+      "res.toObject()",
+      "res.body.json"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "res.json() đọc body và phân tích JSON, trả Promise."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Vì sao nên gọi API trong useEffect thay vì trực tiếp trong thân component?",
+     "options": [
+      "useEffect nhanh hơn mạng",
+      "Thân component không dùng được await",
+      "Thân component chạy mỗi lần render; gọi trực tiếp gây lặp request và tác dụng phụ ngoài ý muốn",
+      "React cấm gọi hàm trong thân component"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Side effect nên nằm trong useEffect (hoặc thư viện dữ liệu)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mẫu thiết kế route bảo vệ (protected route) thường làm gì khi người dùng chưa đăng nhập?",
+     "options": [
+      "Hiển thị trang trắng",
+      "Tự tạo tài khoản mới",
+      "Xóa dữ liệu ở server",
+      "Điều hướng (Navigate) tới trang đăng nhập"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Component bảo vệ kiểm tra trạng thái auth và chuyển hướng bằng <Navigate to=\"/login\" />."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Khi người dùng đổi nhanh giữa hai trang và request cũ trả về sau, vấn đề nào có thể xảy ra, và cách xử lý chuẩn là gì?",
+     "options": [
+      "Race condition; hủy request cũ bằng AbortController hoặc bỏ qua kết quả cũ trong cleanup",
+      "Không có vấn đề vì fetch tuần tự",
+      "Memory leak ở server; cần khởi động lại",
+      "Lỗi cú pháp JSX; cần thêm key"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Cleanup effect với AbortController tránh ghi đè state bằng dữ liệu cũ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Để gửi JWT trong yêu cầu fetch đến API được bảo vệ, cần làm gì?",
+     "options": [
+      "Đặt token vào URL hash",
+      "Thêm header Authorization: Bearer <token> trong tùy chọn headers",
+      "Gửi token trong header Host",
+      "Gán token vào res.ok"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Token Bearer đặt trong header Authorization."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Route <Route path=\"*\" element={<NotFound />} /> dùng để làm gì?",
+     "options": [
+      "Chặn toàn bộ truy cập",
+      "Ghi log mọi route",
+      "Bắt mọi đường dẫn không khớp route nào để hiển thị trang 404",
+      "Chuyển hướng mọi URL về trang chủ"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Ký tự * là route dự phòng cho các URL không khớp."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những hook nào thuộc React Router v6?",
+     "options": [
+      "useNavigate",
+      "useParams",
+      "useLocation",
+      "useRouterState"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "useRouterState không thuộc React Router v6; ba hook còn lại có."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Với phương thức POST gửi JSON bằng fetch, cần cấu hình những gì?",
+     "options": [
+      "method: 'POST'",
+      "headers có 'Content-Type': 'application/json'",
+      "body: JSON.stringify(data)",
+      "responseType: 'json' trong options của fetch"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "fetch không có tùy chọn responseType; dùng res.json() khi đọc."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Trạng thái nào thường được quản lý khi tải dữ liệu từ API trong component?",
+     "options": [
+      "Dữ liệu (data)",
+      "Trạng thái đang tải (loading)",
+      "Lỗi (error)",
+      "Địa chỉ IP của server"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Mẫu phổ biến: data, loading, error."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Việc dùng thẻ <a href> thuần HTML trong ứng dụng React Router luôn điều hướng phía client mà không tải lại trang.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Thẻ <a> gây tải lại toàn trang; cần Link hoặc NavLink."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Với React Router, URL có thể chứa tham số động như /courses/:id và đọc qua useParams.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Đoạn :id là tham số động đọc bằng useParams."
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "topic": "Bảo mật ứng dụng Web (OWASP, CORS)",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "OWASP Top 10 là gì?",
+     "options": [
+      "Bộ công cụ mã hóa của Microsoft",
+      "Một giao thức xác thực",
+      "Danh sách các rủi ro bảo mật ứng dụng web phổ biến và nghiêm trọng nhất",
+      "Một framework giao diện"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "OWASP Top 10 là tài liệu nhận thức về các rủi ro bảo mật web hàng đầu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tấn công SQL Injection xảy ra do nguyên nhân chính nào?",
+     "options": [
+      "Dùng HTTPS",
+      "Dùng quá nhiều chỉ mục",
+      "Dùng JSON thay XML",
+      "Ghép dữ liệu người dùng trực tiếp vào câu lệnh SQL"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Dữ liệu đầu vào chưa được tham số hóa bị hiểu như một phần của câu SQL."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Biện pháp phòng chống SQL Injection hiệu quả nhất là gì?",
+     "options": [
+      "Dùng truy vấn tham số hóa (parameterized query) hoặc ORM như EF Core",
+      "Ẩn thông báo lỗi là đủ",
+      "Chỉ kiểm tra độ dài chuỗi",
+      "Mã hóa Base64 đầu vào"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Tham số hóa tách dữ liệu khỏi mã lệnh SQL."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "XSS (Cross-Site Scripting) là kiểu tấn công như thế nào?",
+     "options": [
+      "Làm quá tải server bằng nhiều request",
+      "Chèn mã script độc hại vào trang để chạy trong trình duyệt nạn nhân",
+      "Đoán mật khẩu bằng từ điển",
+      "Chặn gói tin trên mạng"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "XSS khiến trình duyệt thực thi script do kẻ tấn công cung cấp."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Biện pháp nào giúp giảm XSS hiệu quả khi hiển thị dữ liệu người dùng?",
+     "options": [
+      "Cho phép dùng innerHTML với mọi chuỗi",
+      "Tắt HTTPS",
+      "Mã hóa/escape đầu ra theo ngữ cảnh và dùng Content-Security-Policy",
+      "Lưu dữ liệu trong cookie không HttpOnly"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Escape đầu ra và CSP hạn chế thực thi script không tin cậy."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "CSRF (Cross-Site Request Forgery) lợi dụng điều gì?",
+     "options": [
+      "Lỗi tràn bộ đệm trên server",
+      "Mật khẩu yếu của quản trị viên",
+      "Chứng chỉ TLS hết hạn",
+      "Trình duyệt tự gửi kèm cookie xác thực khi có request tới site đích"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Cookie tự động được gửi nên request giả mạo được xem là hợp lệ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuộc tính cookie nào ngăn JavaScript đọc cookie, giảm tác hại của XSS?",
+     "options": [
+      "HttpOnly",
+      "Secure",
+      "SameSite=None",
+      "Path"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "HttpOnly khiến document.cookie không đọc được cookie đó."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "CORS (Cross-Origin Resource Sharing) được thực thi bởi bên nào?",
+     "options": [
+      "Hệ điều hành",
+      "Trình duyệt, dựa trên các header phản hồi từ server",
+      "Bộ định tuyến mạng",
+      "Hệ quản trị CSDL"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Trình duyệt chặn đọc phản hồi cross-origin nếu server không cho phép qua header CORS."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hai URL https://app.example.com và https://api.example.com có cùng origin không?",
+     "options": [
+      "Có, vì cùng domain gốc",
+      "Có, vì cùng giao thức",
+      "Không, vì khác host (subdomain)",
+      "Chỉ khác nhau khi dùng HTTP"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Origin gồm scheme, host, port; chỉ cần khác một thành phần là khác origin."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Header phản hồi nào server dùng để cho phép origin cụ thể gọi API qua CORS?",
+     "options": [
+      "Content-Security-Policy",
+      "X-Frame-Options",
+      "Strict-Transport-Security",
+      "Access-Control-Allow-Origin"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Access-Control-Allow-Origin liệt kê origin được phép."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Request CORS preflight là gì?",
+     "options": [
+      "Request OPTIONS trình duyệt gửi trước để hỏi server có cho phép request thật hay không",
+      "Request GET đầu tiên của trang",
+      "Request kiểm tra tốc độ mạng",
+      "Request mã hóa JWT"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Preflight dùng phương thức OPTIONS với các header Access-Control-Request-*."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong ASP.NET Core, cấu hình cho phép mọi origin cùng với credentials (cookie) có vấn đề gì?",
+     "options": [
+      "Hoàn toàn an toàn và được khuyến nghị",
+      "Không hợp lệ và không an toàn; cần chỉ định rõ origin cụ thể",
+      "Chỉ ảnh hưởng tốc độ",
+      "Chỉ lỗi trên Safari"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Đặc tả CORS không cho dùng ký tự * với credentials; nên liệt kê origin tin cậy."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lỗi 'Broken Access Control' trong OWASP là gì?",
+     "options": [
+      "Server mất điện",
+      "Mã hóa quá mạnh",
+      "Người dùng truy cập được tài nguyên hoặc chức năng ngoài quyền được cấp",
+      "Trình duyệt cũ"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Kiểm soát truy cập hỏng cho phép vượt quyền, ví dụ đổi id trong URL để xem dữ liệu người khác."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những biện pháp nào giúp bảo vệ mật khẩu người dùng?",
+     "options": [
+      "Băm có salt bằng bcrypt/PBKDF2",
+      "Áp dụng giới hạn số lần đăng nhập sai",
+      "Yêu cầu HTTPS khi đăng nhập",
+      "Lưu mật khẩu dạng Base64"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Base64 chỉ là mã hóa đảo ngược được, không phải bảo vệ mật khẩu."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Các header bảo mật HTTP nào sau đây là hợp lệ và hữu ích?",
+     "options": [
+      "Content-Security-Policy",
+      "Strict-Transport-Security",
+      "X-Content-Type-Options",
+      "Access-Control-Hide-Errors"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Access-Control-Hide-Errors không tồn tại; ba header còn lại giúp tăng cường bảo mật."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Origin gồm những thành phần nào?",
+     "options": [
+      "Scheme (giao thức)",
+      "Host (tên miền)",
+      "Port (cổng)",
+      "Đường dẫn (path)"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Origin = scheme + host + port; path không thuộc origin."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "CORS là cơ chế bảo vệ server khỏi mọi request độc hại, dù request đó đến từ công cụ như curl.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "CORS do trình duyệt thực thi, không ngăn công cụ ngoài trình duyệt gọi server."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Truy vấn tham số hóa giúp dữ liệu nhập không bị diễn giải như mã lệnh SQL.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Tham số được truyền riêng với câu lệnh nên không thể thay đổi cấu trúc SQL."
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "topic": "Kiểm thử và đóng gói với Docker",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Kim tự tháp kiểm thử (test pyramid) khuyến nghị điều gì?",
+     "options": [
+      "Chỉ viết E2E test",
+      "Số lượng E2E nhiều nhất",
+      "Không viết unit test",
+      "Nhiều unit test ở đáy, ít hơn integration test, ít nhất là E2E test ở đỉnh"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Unit test nhanh và rẻ nên nhiều; E2E chậm và dễ vỡ nên ít."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thư viện nào thường dùng để viết unit test cho C# / .NET?",
+     "options": [
+      "xUnit",
+      "Jest",
+      "Mocha",
+      "JUnit"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "xUnit, NUnit, MSTest là framework test của .NET; Jest dành cho JavaScript."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công cụ nào thường dùng cùng React Testing Library để chạy kiểm thử component React?",
+     "options": [
+      "Gradle",
+      "Jest hoặc Vitest",
+      "Maven",
+      "Nginx"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Jest/Vitest là test runner phổ biến cho React."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mô hình kiểm thử Arrange-Act-Assert mô tả điều gì?",
+     "options": [
+      "Biên dịch, chạy, xóa",
+      "Đọc, ghi, đóng",
+      "Chuẩn bị dữ liệu, thực hiện hành động, rồi kiểm tra kết quả",
+      "Đăng nhập, gửi, thoát"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "AAA là cấu trúc ba bước của một test."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mock hoặc stub được dùng trong unit test để làm gì?",
+     "options": [
+      "Tăng dung lượng CSDL",
+      "Mã hóa kết quả test",
+      "Thay thế trình biên dịch",
+      "Thay thế phụ thuộc thật (như CSDL, API ngoài) bằng đối tượng giả có kiểm soát"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Mock cô lập đơn vị cần test khỏi phụ thuộc bên ngoài."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Image và container Docker khác nhau thế nào?",
+     "options": [
+      "Image là bản mẫu chỉ đọc; container là thể hiện đang chạy của image",
+      "Container là bản mẫu, image là tiến trình đang chạy",
+      "Hai khái niệm hoàn toàn giống nhau",
+      "Image chỉ tồn tại trên Windows"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Container được khởi tạo từ image."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tệp nào định nghĩa các bước xây dựng một Docker image?",
+     "options": [
+      "docker-compose.lock",
+      "Dockerfile",
+      "package-lock.json",
+      "appsettings.json"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Dockerfile liệt kê các chỉ thị FROM, COPY, RUN... để dựng image."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lệnh nào xây dựng image từ Dockerfile ở thư mục hiện tại và gắn thẻ myapi:1.0?",
+     "options": [
+      "docker run myapi:1.0 build",
+      "docker pull myapi:1.0 .",
+      "docker build -t myapi:1.0 .",
+      "docker push -t myapi ."
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "docker build -t <tên:thẻ> <ngữ cảnh> dựng image."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lệnh docker run -p 8080:80 myapi có ý nghĩa gì về cổng?",
+     "options": [
+      "Ánh xạ cổng 80 của máy chủ tới 8080 trong container",
+      "Mở 8080 cổng trong cả hai phía",
+      "Chạy 80 bản sao container",
+      "Ánh xạ cổng 8080 của máy chủ tới cổng 80 trong container"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Cú pháp -p host:container."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Multi-stage build trong Dockerfile mang lại lợi ích chính nào?",
+     "options": [
+      "Image cuối nhỏ hơn vì chỉ chứa sản phẩm chạy, không chứa công cụ build",
+      "Tăng số lớp để chậm hơn",
+      "Tự động sửa lỗi mã nguồn",
+      "Thay thế CSDL"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Giai đoạn build (SDK) tách khỏi giai đoạn runtime nhẹ hơn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Docker Compose dùng chủ yếu để làm gì?",
+     "options": [
+      "Biên dịch mã C#",
+      "Định nghĩa và chạy ứng dụng gồm nhiều container (API, CSDL, frontend) bằng một tệp YAML",
+      "Mã hóa JWT",
+      "Đo hiệu năng CPU"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "docker-compose.yml mô tả nhiều service cùng mạng và volume."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Dữ liệu CSDL trong container cần được giữ lại sau khi container bị xóa. Nên dùng gì?",
+     "options": [
+      "Biến môi trường",
+      "Lớp ghi tạm của container",
+      "Volume",
+      "Tệp .dockerignore"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Volume lưu dữ liệu ngoài vòng đời container."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tệp .dockerignore có tác dụng gì?",
+     "options": [
+      "Chặn container truy cập mạng",
+      "Ẩn biến môi trường",
+      "Xóa image cũ",
+      "Loại các tệp/thư mục (như node_modules, bin, obj) khỏi ngữ cảnh build"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Giúp build nhanh hơn và image gọn hơn."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Loại kiểm thử nào sau đây là đúng?",
+     "options": [
+      "Unit test",
+      "Integration test",
+      "End-to-end (E2E) test",
+      "Rendering-only test của CSDL"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Unit, integration và E2E là ba mức kiểm thử phổ biến."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những chỉ thị nào là chỉ thị hợp lệ trong Dockerfile?",
+     "options": [
+      "FROM",
+      "COPY",
+      "EXPOSE",
+      "IMPORTPACKAGE"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "IMPORTPACKAGE không phải chỉ thị Dockerfile."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Lợi ích nào của việc đóng gói ứng dụng bằng Docker là đúng?",
+     "options": [
+      "Môi trường chạy nhất quán giữa máy dev và server",
+      "Dễ nhân bản và triển khai",
+      "Cô lập ứng dụng khỏi nhau",
+      "Tự động loại bỏ mọi lỗi logic"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Docker không sửa lỗi logic của mã."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Container Docker chia sẻ nhân (kernel) của hệ điều hành máy chủ thay vì chạy hệ điều hành khách đầy đủ như máy ảo.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Đây là điểm khác biệt chính khiến container nhẹ hơn máy ảo."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Kiểm thử đơn vị (unit test) nên phụ thuộc vào CSDL thật và mạng để kết quả chính xác hơn.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Unit test cần cô lập, nhanh và ổn định; phụ thuộc ngoài thuộc về integration test."
+    }
+   ]
+  }
+ ]
+}

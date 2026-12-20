@@ -1,0 +1,2193 @@
+{
+ "code": "ENG3005",
+ "weeks": [
+  {
+   "week": 1,
+   "topic": "Planning a presentation",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What should a presenter decide FIRST when planning a presentation?",
+     "options": [
+      "The purpose and the key message",
+      "The colour scheme of the slides",
+      "The font size of the headings",
+      "The number of slides to include"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Purpose and key message guide every later choice about content and design."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Why is audience analysis important before preparing a talk?",
+     "options": [
+      "It allows the speaker to avoid eye contact",
+      "It helps the speaker choose suitable content, language and examples",
+      "It removes the need for a conclusion",
+      "It means the speaker can read from a script"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Knowing the audience's level and needs shapes what and how you present."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which of these is the best example of a clear presentation objective?",
+     "options": [
+      "I will talk about solar energy for twenty minutes.",
+      "Solar energy is a very interesting topic.",
+      "By the end, the audience will be able to explain three benefits of solar energy.",
+      "I want to show all my research on solar energy."
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "A good objective states what the audience will know or do, and is measurable."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A presenter has 10 minutes but prepared material for 25 minutes. What is the best action?",
+     "options": [
+      "Speak much faster to cover everything",
+      "Skip the conclusion to save time",
+      "Remove all examples and read the notes",
+      "Select only the most important points that support the main message"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Cutting content to fit the time keeps the talk clear and complete."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is the usual three-part structure of a presentation?",
+     "options": [
+      "Introduction, body, conclusion",
+      "Title, summary, references",
+      "Question, answer, thanks",
+      "Greeting, slides, applause"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Most talks follow an opening, a main body and a closing."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which technique is most useful for organising the body of a talk about a company's history?",
+     "options": [
+      "Alphabetical order of the audience's names",
+      "Chronological order",
+      "Random order",
+      "Order of slide colours"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "A history is naturally presented in time sequence."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A speaker is presenting a problem and then recommending a solution. Which structure is this?",
+     "options": [
+      "Chronological",
+      "Comparison-contrast",
+      "Problem-solution",
+      "Spatial"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Problem-solution structures present an issue first, then a way to fix it."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is a 'key message' in a presentation?",
+     "options": [
+      "The longest sentence in the talk",
+      "The title of the first slide",
+      "The name of the speaker's company",
+      "The one main idea you want the audience to remember"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "The key message is the central take-away of the talk."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "You are presenting technical results to non-specialist managers. What is the best approach?",
+     "options": [
+      "Use simple language and explain technical terms",
+      "Use as much jargon as possible to sound expert",
+      "Present only the raw data tables",
+      "Speak only about methodology"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Adapting language to the audience ensures understanding."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which question is MOST helpful when analysing your audience?",
+     "options": [
+      "What colour are their clothes?",
+      "What do they already know about the topic?",
+      "How long is the room?",
+      "What time does the break start?"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Prior knowledge determines how much background you need to give."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Why should a presenter rehearse the talk aloud before the event?",
+     "options": [
+      "To memorise every word exactly",
+      "To avoid preparing any notes",
+      "To check timing and improve fluency",
+      "To make the talk longer"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Rehearsing aloud reveals timing problems and awkward phrasing."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which is the best way to use notes during a presentation?",
+     "options": [
+      "Write the full text and read it word for word",
+      "Have no notes and no plan",
+      "Put all the text on the slides",
+      "Keep brief keywords or prompts on cards"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Short prompts keep the speech natural while preventing you from losing track."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What does the 'rule of three' suggest for presentation content?",
+     "options": [
+      "Groups of three points are easy for audiences to remember",
+      "You should speak for exactly three minutes",
+      "You should use three slides per minute",
+      "You should repeat each sentence three times"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Three items form a memorable, balanced pattern."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Checking the room, projector and microphone before the talk is part of which stage?",
+     "options": [
+      "Analysing the data",
+      "Preparing the logistics",
+      "Writing the conclusion",
+      "Answering questions"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Logistics checks prevent technical problems at the start."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which of the following should you consider when analysing your audience?",
+     "options": [
+      "The brand of the projector",
+      "Their cultural background",
+      "The speaker's favourite colour",
+      "Their expectations",
+      "Their level of knowledge"
+     ],
+     "correct": [
+      1,
+      3,
+      4
+     ],
+     "explanation": "Knowledge, expectations and background all affect how you tailor the talk."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which are common ways to organise the body of a presentation?",
+     "options": [
+      "Alphabetical order of every word",
+      "Chronological order",
+      "Order of importance",
+      "Problem-solution",
+      "Random order of slides"
+     ],
+     "correct": [
+      1,
+      2,
+      3
+     ],
+     "explanation": "These are recognised, logical structures for presenting content."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which actions are part of good planning?",
+     "options": [
+      "Preparing for possible questions",
+      "Estimating the time for each section",
+      "Copying another speaker's whole talk",
+      "Defining a clear objective",
+      "Leaving the structure undecided until the day"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Objective, timing and anticipating questions are core planning steps."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "A presentation should usually try to include every detail you know about the topic.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Good presentations select key points that fit the time and audience."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "The purpose of a presentation, such as to inform or to persuade, affects how you structure it.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Informing and persuading need different structures and techniques."
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "topic": "Signposting language",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is 'signposting' in a presentation?",
+     "options": [
+      "Putting road signs on the slides",
+      "Asking the audience to sign a form",
+      "Using language that shows the audience the structure and direction of the talk",
+      "Writing the speaker's name on every slide"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Signposts guide listeners through the organisation of the talk."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which phrase is used to introduce the outline at the start of a talk?",
+     "options": [
+      "By the way, I forgot to say...",
+      "To sum up what I have said...",
+      "Let's go back to the beginning.",
+      "I'll begin by looking at... and then I'll move on to..."
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "This phrase previews the structure of the talk."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which expression signals that you are moving to a new topic?",
+     "options": [
+      "Now let's turn to...",
+      "As I said earlier...",
+      "In conclusion...",
+      "Any questions?"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "'Let's turn to' marks a transition to the next point."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which phrase is used to summarise a section before moving on?",
+     "options": [
+      "First of all...",
+      "So, to summarise this part...",
+      "Let me give you an example...",
+      "Moving on to the next stage..."
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "'To summarise' recaps what was covered."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which phrase signals that you are giving an example?",
+     "options": [
+      "On the other hand...",
+      "As a result...",
+      "For instance...",
+      "In addition..."
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "'For instance' introduces an example."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which expression introduces a contrast?",
+     "options": [
+      "Similarly...",
+      "Therefore...",
+      "For example...",
+      "On the other hand..."
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "'On the other hand' presents a contrasting idea."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which phrase signals a result or consequence?",
+     "options": [
+      "As a result...",
+      "In contrast...",
+      "To begin with...",
+      "Such as..."
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "'As a result' shows cause and effect."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which phrase is used to refer back to something already mentioned?",
+     "options": [
+      "I'd now like to turn to...",
+      "As I mentioned earlier...",
+      "Let me begin by...",
+      "Finally..."
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "This looks back to earlier content."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which phrase signals that the talk is nearly finished?",
+     "options": [
+      "First of all...",
+      "Let me start by...",
+      "To conclude...",
+      "Another point is..."
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "'To conclude' signals the closing section."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which sentence correctly introduces the structure of a talk?",
+     "options": [
+      "I will covering three main areas today.",
+      "I covered three main areas tomorrow.",
+      "I cover three main areas yesterday.",
+      "I'll cover three main areas today."
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "The other options contain incorrect verb forms or tenses."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which is the best way to add a further point in the same direction?",
+     "options": [
+      "Moreover...",
+      "However...",
+      "Nevertheless...",
+      "Otherwise..."
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "'Moreover' adds information supporting the previous point."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is the main benefit of signposting for the audience?",
+     "options": [
+      "It makes the talk longer",
+      "It makes the talk easier to follow",
+      "It replaces the need for visuals",
+      "It prevents questions"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Listeners cannot re-read, so signposts help them follow the structure."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A speaker says, 'That brings me to my next point.' What is its function?",
+     "options": [
+      "To give an example",
+      "To end the presentation",
+      "To make a transition",
+      "To invite questions"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "It links one section to the next."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which phrase is used to go back to your main topic after a digression?",
+     "options": [
+      "By the way...",
+      "Speaking of which...",
+      "Incidentally...",
+      "Anyway, back to the main point..."
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "'Back to the main point' returns focus after a side comment."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which expressions are used to sequence points in a talk?",
+     "options": [
+      "For instance",
+      "Finally",
+      "Next",
+      "First of all",
+      "In contrast"
+     ],
+     "correct": [
+      1,
+      2,
+      3
+     ],
+     "explanation": "First of all, next and finally show order."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which phrases can be used to introduce a contrast?",
+     "options": [
+      "Therefore",
+      "However",
+      "In contrast",
+      "On the other hand",
+      "Moreover"
+     ],
+     "correct": [
+      1,
+      2,
+      3
+     ],
+     "explanation": "These three present opposing ideas."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which are good moments to use signposting?",
+     "options": [
+      "Only when answering questions",
+      "When moving between sections",
+      "Before the conclusion",
+      "Never during the body",
+      "At the start to outline the talk"
+     ],
+     "correct": [
+      1,
+      2,
+      4
+     ],
+     "explanation": "Signposts appear at the start, at transitions and before the end."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Signposting language is mainly useful in the introduction and is not needed in the body of the talk.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Signposts are needed throughout, especially at transitions."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "'Let me illustrate this with an example' is a signpost for an example.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "It tells the audience an illustration is coming."
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "topic": "Visual aids and slides",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is the main purpose of a visual aid?",
+     "options": [
+      "To support and clarify the speaker's message",
+      "To replace the speaker",
+      "To display all the speaker's notes",
+      "To fill the available space"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Visuals should support the message, not replace the speaker."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which is a widely recommended guideline for text on slides?",
+     "options": [
+      "Put the whole script on each slide",
+      "Use short phrases or keywords rather than full paragraphs",
+      "Use the smallest font possible to fit more",
+      "Avoid headings"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Concise text keeps attention on the speaker."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which font choice is best for readability in a large room?",
+     "options": [
+      "A decorative script font in small size",
+      "All capital letters in a thin font",
+      "A clear sans-serif font at a large size",
+      "Mixed fonts on every slide"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Large, plain fonts are easy to read from a distance."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which colour combination gives the best contrast?",
+     "options": [
+      "Light grey text on a white background",
+      "Yellow text on a white background",
+      "Red text on a green background",
+      "Dark text on a light background"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "High contrast improves legibility and avoids colour-blindness problems."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is a good way to show a trend over time?",
+     "options": [
+      "A line graph",
+      "A pie chart",
+      "A photograph of the office",
+      "A paragraph of text"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Line graphs show change over time clearly."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which chart is most suitable for showing parts of a whole?",
+     "options": [
+      "A line graph",
+      "A pie chart",
+      "A flow diagram",
+      "A timeline"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Pie charts show proportions of a total."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Why should you avoid reading your slides aloud word for word?",
+     "options": [
+      "It makes the talk too short",
+      "It is impossible to do",
+      "The audience can read faster than you speak and may stop listening",
+      "It makes slides too colourful"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Reading slides duplicates information and reduces engagement."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is the best approach to animations and transitions?",
+     "options": [
+      "Use a different one on every slide",
+      "Add sound effects to all of them",
+      "Use them to hide the content",
+      "Use them sparingly and only when they have a purpose"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Excessive effects distract from the message."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A slide has 120 words in small text. What is the best improvement?",
+     "options": [
+      "Split it into several slides and keep only key points",
+      "Make the font even smaller",
+      "Add more words",
+      "Remove the title"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Splitting and cutting reduces overload."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "How should you introduce a graph to the audience?",
+     "options": [
+      "Show it silently and wait",
+      "Say what it shows, then point out the key feature",
+      "Read every number",
+      "Skip it and continue"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Orient the audience first, then highlight the main point."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What does 'one idea per slide' mean?",
+     "options": [
+      "The talk has only one slide",
+      "Each slide has one word",
+      "Each slide focuses on a single main point",
+      "Slides must contain one image only"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "It keeps slides focused and simple."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Where should you stand when using a screen during a presentation?",
+     "options": [
+      "In front of the projector beam",
+      "Behind the audience",
+      "With your back to the audience",
+      "Beside the screen, facing the audience"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Facing the audience keeps contact and avoids blocking the image."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What should you do before the presentation to avoid technical problems?",
+     "options": [
+      "Test the equipment and file format in advance",
+      "Arrive when the talk starts",
+      "Rely entirely on the internet",
+      "Change the slides at the last minute"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Testing prevents failure of the display or file."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which is the best use of images on a slide?",
+     "options": [
+      "Random pictures for decoration",
+      "Relevant, high-quality images that support the point",
+      "Low-resolution images stretched to full size",
+      "Many images with no explanation"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Images should be relevant and clear."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which are good practices for slide design?",
+     "options": [
+      "Dense paragraphs of text",
+      "Plenty of white space",
+      "Large, legible text",
+      "Many different colours on one slide",
+      "Consistent layout and fonts"
+     ],
+     "correct": [
+      1,
+      2,
+      4
+     ],
+     "explanation": "Consistency, space and legibility improve slides."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which chart types could show a comparison between categories?",
+     "options": [
+      "Decorative clipart",
+      "Bar chart",
+      "Table",
+      "Column chart",
+      "Timeline of dates only"
+     ],
+     "correct": [
+      1,
+      2,
+      3
+     ],
+     "explanation": "Bar charts, column charts and tables compare categories."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) What are possible problems with overloaded slides?",
+     "options": [
+      "The audience needs no explanation",
+      "The audience reads instead of listening",
+      "The speaker may read the text aloud",
+      "Key points become hard to see",
+      "The talk becomes more memorable"
+     ],
+     "correct": [
+      1,
+      2,
+      3
+     ],
+     "explanation": "Overloaded slides cause these problems."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "A good slide should contain everything the speaker plans to say.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Slides should support, not duplicate, the speech."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Contrast between text and background affects how easy slides are to read.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Poor contrast makes text difficult to see."
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "topic": "Handling Q&A",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is a good first step when you receive a question?",
+     "options": [
+      "Interrupt after the first few words",
+      "Answer a different question",
+      "Listen carefully to the whole question",
+      "Look away and ignore it"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Listening fully ensures you understand what is asked."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which phrase is used to check you understood a question?",
+     "options": [
+      "I don't care about that.",
+      "Next question.",
+      "That's obviously wrong.",
+      "So, if I understand correctly, you're asking about..."
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Paraphrasing confirms understanding."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A question is long and unclear. What should you do?",
+     "options": [
+      "Ask politely for clarification",
+      "Guess and answer anything",
+      "Refuse to speak",
+      "Laugh at the question"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Asking for clarification avoids a wrong answer."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Why is it helpful to repeat or rephrase a question for the audience?",
+     "options": [
+      "It makes the talk longer for no reason",
+      "Everyone can hear it and you gain thinking time",
+      "It shows you disagree",
+      "It prevents more questions"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Repeating helps others hear and gives you time to think."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is the best response when you do not know the answer?",
+     "options": [
+      "Invent an answer",
+      "Change the topic quickly",
+      "Admit it honestly and offer to find out later",
+      "Blame the questioner"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Honesty maintains credibility."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which phrase is a polite way to say you will answer later?",
+     "options": [
+      "I won't answer that.",
+      "That's a silly question.",
+      "You should have asked earlier.",
+      "I'll come back to that in a moment."
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "It defers politely without refusing."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A questioner is hostile. What is the best approach?",
+     "options": [
+      "Stay calm, be polite and address the point",
+      "Raise your voice",
+      "Insult the person",
+      "End the talk immediately"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "A calm, professional response keeps your authority."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "How can you manage a question outside the scope of your talk?",
+     "options": [
+      "Answer for 15 minutes",
+      "Say it is beyond today's topic and offer to discuss it afterwards",
+      "Ignore the whole audience",
+      "Say the person is wrong"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Redirecting protects time and focus."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which technique helps you prepare for Q&A?",
+     "options": [
+      "Avoiding thinking about questions",
+      "Making the talk very long",
+      "Anticipating likely questions and rehearsing answers",
+      "Leaving no time for questions"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Anticipation improves confidence."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Where should you look when answering a question from one person?",
+     "options": [
+      "Only at your notes",
+      "Only at the floor",
+      "Only at the screen",
+      "Mainly at the questioner, then at the whole audience"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Start with the asker, then include the audience."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What does 'bridging' mean in Q&A?",
+     "options": [
+      "Linking the answer back to your key message",
+      "Building a physical bridge",
+      "Avoiding all questions",
+      "Repeating the question exactly"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Bridging steers the answer toward your main point."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which closing phrase invites questions politely?",
+     "options": [
+      "That's all. Go away.",
+      "Thank you. I'd be happy to take any questions.",
+      "No questions allowed.",
+      "Do you have any idea?"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "It is polite and clear."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which phrase politely disagrees with a questioner's claim?",
+     "options": [
+      "You're completely wrong.",
+      "That is nonsense.",
+      "I see your point, but my data suggests otherwise.",
+      "You know nothing."
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "It acknowledges the view before disagreeing."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "If nobody asks a question after your invitation, what could you do?",
+     "options": [
+      "End in total silence immediately",
+      "Criticise the audience",
+      "Repeat the entire talk",
+      "Pose a question yourself, such as 'One question I'm often asked is...'"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Starting with a common question encourages others."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which are good strategies for handling difficult questions?",
+     "options": [
+      "Argue with the questioner",
+      "Avoid eye contact entirely",
+      "Answer honestly and briefly",
+      "Stay calm",
+      "Paraphrase the question"
+     ],
+     "correct": [
+      2,
+      3,
+      4
+     ],
+     "explanation": "Calmness, paraphrasing and honesty work well."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which phrases can be used to buy time before answering?",
+     "options": [
+      "Could you clarify what you mean?",
+      "I refuse to answer.",
+      "Next!",
+      "Let me think about that for a moment.",
+      "That's an interesting question."
+     ],
+     "correct": [
+      0,
+      3,
+      4
+     ],
+     "explanation": "These phrases allow thinking time politely."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which are advantages of anticipating questions?",
+     "options": [
+      "You will never be asked anything unexpected",
+      "You can skip the conclusion",
+      "You can prepare evidence",
+      "You feel more confident",
+      "You can prepare backup slides"
+     ],
+     "correct": [
+      2,
+      3,
+      4
+     ],
+     "explanation": "Preparing gives confidence and ready material."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "It is acceptable to say 'I don't know, but I will find out' if you lack the answer.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Honest answers are better than guessing."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "You should always answer a question immediately, even if you did not understand it.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Clarify first; answering without understanding causes mistakes."
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "topic": "Voice, pace and body language",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What does 'pace' refer to in a presentation?",
+     "options": [
+      "The speed at which you speak",
+      "The volume of your voice",
+      "The length of your slides",
+      "The size of the room"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Pace is speaking speed."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Why should a speaker pause at key moments?",
+     "options": [
+      "To waste time",
+      "To emphasise important points and give listeners time to absorb them",
+      "To show nervousness",
+      "To avoid the topic"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Pauses add emphasis and aid understanding."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is 'intonation'?",
+     "options": [
+      "The loudness of the voice only",
+      "The speed of speech only",
+      "The rise and fall of the voice pitch",
+      "The words on a slide"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Intonation is pitch variation, which conveys meaning and interest."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A presenter speaks in a flat monotone. What is the likely effect?",
+     "options": [
+      "The audience pays closer attention",
+      "The talk becomes shorter",
+      "The slides improve",
+      "The audience loses interest"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Lack of variation is boring and tiring."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which is good advice about eye contact?",
+     "options": [
+      "Look at different people across the room",
+      "Stare only at the screen",
+      "Look at the floor",
+      "Look at one person throughout"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Distributing eye contact engages the whole audience."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which stance communicates confidence?",
+     "options": [
+      "Hiding behind the lectern at all times",
+      "Standing upright with feet slightly apart",
+      "Slouching with hands in pockets",
+      "Turning your back to the audience"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "An open, balanced posture appears confident."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is the best use of hand gestures?",
+     "options": [
+      "Continuous random movements",
+      "Keeping arms tightly crossed",
+      "Natural gestures that reinforce what you say",
+      "Pointing at the audience aggressively"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Natural, purposeful gestures support the message."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which habit is a distracting 'filler'?",
+     "options": [
+      "Using a short pause",
+      "Varying your tone",
+      "Smiling at the audience",
+      "Repeatedly saying 'um' and 'er'"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Fillers distract and suggest hesitation."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is meant by 'word stress'?",
+     "options": [
+      "Giving more emphasis to certain words or syllables",
+      "Being nervous about words",
+      "Writing words in bold",
+      "Using difficult vocabulary"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Stress highlights key words for meaning."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "How can a speaker control nervousness before starting?",
+     "options": [
+      "Speak as fast as possible",
+      "Take slow, deep breaths",
+      "Avoid rehearsal",
+      "Drink several coffees"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Controlled breathing reduces tension."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A large room has no microphone. What should you do?",
+     "options": [
+      "Whisper",
+      "Look at the floor while talking",
+      "Project your voice and speak clearly",
+      "Speak very quickly"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Projection ensures people at the back can hear."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which is an appropriate speaking pace for most presentations?",
+     "options": [
+      "Much faster than conversation",
+      "Without any pauses",
+      "So slow that sentences stop",
+      "Slightly slower than normal conversation"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "A moderate-slow pace aids clarity, especially for non-native listeners."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What does moving around the stage too much usually cause?",
+     "options": [
+      "It distracts the audience",
+      "It improves the slides",
+      "It reduces your volume",
+      "It makes the talk shorter"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Purposeless pacing distracts."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is a good facial expression to use at the start?",
+     "options": [
+      "A frown",
+      "A natural smile",
+      "A blank stare",
+      "Looking angry"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "A smile builds rapport."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which aspects of voice can a presenter vary for effect?",
+     "options": [
+      "Speed",
+      "Font",
+      "Slide colour",
+      "Pitch",
+      "Volume"
+     ],
+     "correct": [
+      0,
+      3,
+      4
+     ],
+     "explanation": "Volume, pitch and speed are vocal features."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which are positive body-language habits?",
+     "options": [
+      "Purposeful gestures",
+      "Eye contact",
+      "Turning away from listeners",
+      "Open posture",
+      "Folded arms"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Open posture, eye contact and gestures engage the audience."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) What can excessive speed cause?",
+     "options": [
+      "Missing pauses",
+      "Mispronunciation",
+      "More natural emphasis",
+      "Better understanding",
+      "Listeners cannot follow"
+     ],
+     "correct": [
+      0,
+      1,
+      4
+     ],
+     "explanation": "Rushing harms clarity."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Using pauses can make a presentation sound more confident.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Pauses show control and create emphasis."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Looking only at your notes is the best way to build rapport with the audience.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Rapport requires eye contact with the audience."
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "topic": "Describing data and trends",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which verb best describes a sudden large increase?",
+     "options": [
+      "Dip",
+      "Level off",
+      "Soar",
+      "Fluctuate"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "'Soar' means rise sharply."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which phrase describes a steady period without change?",
+     "options": [
+      "Plummet",
+      "Surge",
+      "Rocket",
+      "Remain stable"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "'Remain stable' means no change."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which verb describes a fall that is sharp and significant?",
+     "options": [
+      "Plummet",
+      "Edge up",
+      "Level off",
+      "Recover"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "'Plummet' means fall sharply."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Choose the correct sentence.",
+     "options": [
+      "Sales rose to 20 from 35 million.",
+      "Sales rose from 20 to 35 million.",
+      "Sales rose at 20 for 35 million.",
+      "Sales rose by 20 to 35 million."
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "'Rose from X to Y' is correct, with 'to' marking the end point."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Sales were 40 million in 2020 and 50 million in 2021. What is the percentage increase?",
+     "options": [
+      "10%",
+      "20%",
+      "25%",
+      "50%"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "(50-40)/40 = 25%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A figure fell from 80 to 60. What is the percentage decrease?",
+     "options": [
+      "20%",
+      "33%",
+      "75%",
+      "25%"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "(80-60)/80 = 25%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What does 'doubled' mean for a figure of 30?",
+     "options": [
+      "It rose to 60",
+      "It rose to 45",
+      "It rose to 90",
+      "It fell to 15"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Doubling means multiplying by two."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which phrase means the highest point on a graph?",
+     "options": [
+      "Hit a trough",
+      "Reached a peak",
+      "Levelled out",
+      "Bottomed out"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "A peak is the highest point."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which phrase means the lowest point?",
+     "options": [
+      "Peaked",
+      "Soared",
+      "Bottomed out",
+      "Surged"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "'Bottom out' means reach the lowest point."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which adjective fits: 'There was a ___ rise in prices of just 1%.'?",
+     "options": [
+      "dramatic",
+      "sharp",
+      "enormous",
+      "slight"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "A 1% rise is slight, so 'slight' is appropriate."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which sentence uses the noun form correctly?",
+     "options": [
+      "There was a sharp decline in profits.",
+      "There was a sharply decline in profits.",
+      "There declined a sharp profits.",
+      "Profits was a sharp decline in."
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Adjective + noun: 'a sharp decline'."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which verb describes going up and down repeatedly?",
+     "options": [
+      "Plateau",
+      "Fluctuate",
+      "Soar",
+      "Collapse"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "'Fluctuate' means vary up and down."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is the best way to start describing a chart?",
+     "options": [
+      "Read every figure in order",
+      "Say nothing about it",
+      "State what it shows, then the main trend",
+      "Apologise for the chart"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "An overview first gives the audience context."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which phrase means a trend stopped rising and stays level?",
+     "options": [
+      "Plunged",
+      "Rocketed",
+      "Shot up",
+      "Levelled off"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "'Levelled off' means stopped changing."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which verbs describe an upward movement?",
+     "options": [
+      "Increase",
+      "Climb",
+      "Decline",
+      "Rise",
+      "Plunge"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Rise, climb and increase mean going up."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which verbs describe a downward movement?",
+     "options": [
+      "Decline",
+      "Soar",
+      "Drop",
+      "Fall",
+      "Surge"
+     ],
+     "correct": [
+      0,
+      2,
+      3
+     ],
+     "explanation": "Drop, decline and fall mean going down."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which expressions are suitable for approximate figures?",
+     "options": [
+      "Around 200 units",
+      "Exactly 50 per cent, give or take",
+      "Precisely about 200 units",
+      "Just under 30 million",
+      "Roughly 50 per cent"
+     ],
+     "correct": [
+      0,
+      3,
+      4
+     ],
+     "explanation": "Roughly, just under and around signal approximation."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "'Increased by 10%' and 'increased to 10%' mean the same thing.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "'By' gives the amount of change; 'to' gives the final figure."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "A graph that 'peaked in June' reached its highest point in June.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "'Peak' means the highest point."
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "topic": "Persuasive techniques",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "In Aristotle's rhetoric, 'ethos' refers to...",
+     "options": [
+      "The speaker's credibility",
+      "Emotional appeal",
+      "Logical argument",
+      "The structure of a speech"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Ethos is persuasion through credibility and character."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "'Pathos' is persuasion based on...",
+     "options": [
+      "Statistics",
+      "Emotion",
+      "Credentials",
+      "Grammar"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Pathos appeals to the audience's feelings."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "'Logos' is persuasion based on...",
+     "options": [
+      "The speaker's reputation",
+      "Story-telling only",
+      "Logic and evidence",
+      "Humour"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Logos uses reasoning and data."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A presenter quotes recent research and statistics to support a claim. Which appeal is mainly used?",
+     "options": [
+      "Pathos",
+      "Ethos",
+      "Kairos",
+      "Logos"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Evidence and data are logical appeals."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Why do persuasive speakers often use groups of three, such as 'faster, cheaper, safer'?",
+     "options": [
+      "Triads create rhythm and are easy to remember",
+      "Three words are always required by law",
+      "They make the talk three minutes long",
+      "They replace the need for evidence"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Triads are balanced and memorable."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which technique repeats a word or phrase at the start of successive sentences?",
+     "options": [
+      "Metaphor",
+      "Anaphora",
+      "Simile",
+      "Hyperbole"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Anaphora is repetition at the start of clauses."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is a rhetorical question?",
+     "options": [
+      "A question needing a written answer",
+      "A question about grammar",
+      "A question asked for effect, not for an answer",
+      "A question for the chairperson only"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Rhetorical questions engage thinking."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which opening is most persuasive for a proposal?",
+     "options": [
+      "Starting with an apology",
+      "Starting with a long history",
+      "Starting with irrelevant jokes",
+      "Starting with a problem the audience cares about"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Relevance draws attention."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Telling a short story to illustrate a point mainly helps to...",
+     "options": [
+      "Make the message more memorable and emotional",
+      "Replace all evidence",
+      "Lengthen the talk",
+      "Confuse the audience"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Stories engage emotions and memory."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which is a persuasive call to action?",
+     "options": [
+      "Maybe someone might think about it.",
+      "Please approve the budget today so we can begin in March.",
+      "That is all I have.",
+      "It is up to everyone whether it matters."
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "It is specific and requests action."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is 'you-focused' language?",
+     "options": [
+      "Talking only about yourself",
+      "Avoiding the word 'you'",
+      "Addressing the audience's needs and benefits directly",
+      "Using only passive verbs"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Speaking about the audience's benefits increases persuasion."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Why do persuasive speakers address counter-arguments?",
+     "options": [
+      "It always weakens the case",
+      "It wastes time",
+      "It avoids evidence",
+      "It builds credibility and reduces objections"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Acknowledging objections shows fairness."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which statement is an example of exaggeration (hyperbole)?",
+     "options": [
+      "This idea will change the world forever.",
+      "The sales rose by 5%.",
+      "The meeting is at 3pm.",
+      "We have 12 members."
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Hyperbole uses deliberate overstatement."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which are the three classical modes of persuasion?",
+     "options": [
+      "Syntax",
+      "Ethos",
+      "Pathos",
+      "Logos",
+      "Mythos"
+     ],
+     "correct": [
+      1,
+      2,
+      3
+     ],
+     "explanation": "Ethos, pathos and logos are Aristotle's appeals."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which techniques make speech more memorable?",
+     "options": [
+      "Vivid examples",
+      "Triads",
+      "Dense statistics without explanation",
+      "Repetition",
+      "Long complex sentences"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Repetition, triads and vivid examples aid memory."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which can build credibility?",
+     "options": [
+      "Exaggerating results",
+      "Avoiding evidence",
+      "Being honest about limitations",
+      "Showing relevant experience",
+      "Citing reliable sources"
+     ],
+     "correct": [
+      2,
+      3,
+      4
+     ],
+     "explanation": "Reliable sources, experience and honesty build trust."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Using emotional appeals alone is always enough to persuade a critical audience.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Critical audiences also need logic and credibility."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "A strong call to action tells the audience what to do next.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "It makes the desired step clear."
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "topic": "Openings and conclusions",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is the main purpose of an opening?",
+     "options": [
+      "To end the talk",
+      "To attract attention and introduce the topic",
+      "To display references",
+      "To answer questions"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Openings engage the audience and set direction."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which is an effective way to begin a presentation?",
+     "options": [
+      "An unrelated long story",
+      "An apology for being unprepared",
+      "A surprising statistic related to the topic",
+      "Reading the title slowly"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "A relevant surprising fact grabs attention."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which opening uses a question to engage the audience?",
+     "options": [
+      "I will now read my notes.",
+      "Here is my CV.",
+      "Thank you for waiting.",
+      "How many of you checked your phone this morning?"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "A relevant question encourages participation."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What should an introduction include besides a hook?",
+     "options": [
+      "The topic and a brief outline",
+      "Complete data tables",
+      "A list of every source",
+      "The full conclusion"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Audience needs to know what and how."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is the main function of a conclusion?",
+     "options": [
+      "To introduce new data",
+      "To reinforce the key message",
+      "To apologise",
+      "To change the topic"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Conclusions consolidate the main point."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which should be avoided in a conclusion?",
+     "options": [
+      "Summarising key points",
+      "Giving a call to action",
+      "Introducing a completely new major point",
+      "Thanking the audience"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "New points at the end confuse listeners."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which phrase signals the start of a conclusion?",
+     "options": [
+      "First of all...",
+      "For example...",
+      "Let me begin...",
+      "To sum up..."
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "'To sum up' marks the end."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A strong final sentence is best described as...",
+     "options": [
+      "Memorable and linked to the main message",
+      "A random comment",
+      "A long apology",
+      "A new topic"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "A strong ending leaves a lasting impression."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which closing technique links back to the opening?",
+     "options": [
+      "Starting new slides",
+      "Returning to the story or question you began with",
+      "Skipping the ending",
+      "Reading references"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Circular structure gives closure."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which is an appropriate way to thank an audience?",
+     "options": [
+      "Finally, go away.",
+      "I hope that was not boring.",
+      "Thank you for your attention.",
+      "That's it, whatever."
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "It is polite and professional."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "How long should an opening usually be compared to the whole talk?",
+     "options": [
+      "Half of the total time",
+      "Longer than the body",
+      "Longer than the conclusion and body combined",
+      "Short, a small part of the total time"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Openings are brief so the body gets the time."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is a 'hook'?",
+     "options": [
+      "An attention-grabbing start",
+      "A type of slide",
+      "A closing phrase",
+      "A question from the audience"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "A hook captures interest immediately."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which closing includes a call to action?",
+     "options": [
+      "That's all I know.",
+      "I encourage you to start recycling in your office tomorrow.",
+      "Sorry for the mistakes.",
+      "Perhaps you saw something."
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "It tells the audience what to do."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which are effective ways to open a presentation?",
+     "options": [
+      "A long apology",
+      "A thought-provoking question",
+      "A relevant anecdote",
+      "A surprising fact",
+      "Reading a script"
+     ],
+     "correct": [
+      1,
+      2,
+      3
+     ],
+     "explanation": "Anecdotes, questions and facts engage."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which elements belong in a conclusion?",
+     "options": [
+      "Final key message",
+      "Summary of main points",
+      "Thanks and invitation for questions",
+      "Unrelated jokes",
+      "New detailed data"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "These elements close the talk well."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which are good functions of an introduction?",
+     "options": [
+      "Outlining the structure",
+      "Stating the purpose",
+      "Presenting all data tables",
+      "Greeting the audience",
+      "Giving the full conclusion first"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "These elements orient listeners."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "A presenter should usually state the topic and purpose in the introduction.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Listeners need orientation early."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "The conclusion is the best place to present new evidence for the first time.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "New evidence should appear in the body."
+    }
+   ]
+  }
+ ]
+}

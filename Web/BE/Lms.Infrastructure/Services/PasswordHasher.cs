@@ -17,20 +17,17 @@ public class PasswordHasher : IPasswordHasher
         if (string.IsNullOrEmpty(providedPassword) || string.IsNullOrEmpty(storedHash))
             return false;
 
-        // BCrypt hash strings start with $2a$, $2b$, or $2y$
-        if (storedHash.StartsWith("$2"))
-        {
-            try
-            {
-                return BCrypt.Net.BCrypt.EnhancedVerify(providedPassword, storedHash);
-            }
-            catch
-            {
-                return false;
-            }
-        }
+        // Chỉ chấp nhận chuỗi băm BCrypt ($2a$, $2b$, $2y$). Mật khẩu dạng chữ thường trong dữ liệu mẫu
+        // đã được DatabaseInitializer băm lại khi khởi động, nên không còn so khớp không băm.
+        if (!storedHash.StartsWith("$2")) return false;
 
-        // Fallback for legacy plain-text seed passwords (enables seamless migration)
-        return string.Equals(providedPassword, storedHash, StringComparison.Ordinal);
+        try
+        {
+            return BCrypt.Net.BCrypt.EnhancedVerify(providedPassword, storedHash);
+        }
+        catch
+        {
+            return false;
+        }
     }
 }

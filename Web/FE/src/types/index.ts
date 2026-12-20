@@ -79,6 +79,9 @@ export interface CourseDetail {
   progressPercentage: number;
   isEnrolled: boolean;
   sections: SectionSummary[];
+  semesterName?: string | null;
+  credits?: number;
+  sectionCode?: string;
 }
 
 export interface CourseItem {
@@ -95,6 +98,10 @@ export interface CourseItem {
   weightAttendance?: number;
   weightAssignments?: number;
   weightFinalExam?: number;
+  credits?: number;
+  sectionCode?: string;
+  semesterName?: string | null;
+  isCurrentSemester?: boolean;
 }
 
 export interface QuizOption {
@@ -117,6 +124,7 @@ export interface QuizDetail {
   title: string;
   passingScore: number;
   timeLimitMinutes: number;
+  remainingSeconds?: number | null;
   questions: QuizQuestion[];
 }
 
@@ -249,3 +257,47 @@ export interface AdminMajor {
 }
 
 
+
+// ---------------------------------------------------------------- Học kỳ, điểm danh, kỳ thi, phúc khảo
+
+export interface Semester {
+  id: string;
+  code: string;
+  name: string;
+  academicYear: string;
+  termNo: number;
+  startDate: string;
+  endDate: string;
+  isCurrent: boolean;
+  courseCount: number;
+}
+
+export type AttendanceStatus = 'PRESENT' | 'LATE' | 'ABSENT' | 'EXCUSED';
+export type ExamFormat = 'WRITTEN' | 'MCQ' | 'ORAL' | 'PROJECT';
+export type AppealStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
+
+export interface ExamSchedule {
+  courseId: string;
+  courseCode: string;
+  courseTitle: string;
+  sectionCode: string;
+  examDate: string;
+  durationMinutes: number;
+  room?: string | null;
+  format: ExamFormat;
+  note?: string | null;
+}
+
+export const EXAM_FORMAT_LABEL: Record<ExamFormat, string> = {
+  WRITTEN: 'Tự luận',
+  MCQ: 'Trắc nghiệm',
+  ORAL: 'Vấn đáp',
+  PROJECT: 'Đồ án / báo cáo',
+};
+
+export const ATTENDANCE_LABEL: Record<AttendanceStatus, string> = {
+  PRESENT: 'Có mặt',
+  LATE: 'Muộn',
+  ABSENT: 'Vắng',
+  EXCUSED: 'Có phép',
+};

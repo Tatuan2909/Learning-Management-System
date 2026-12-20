@@ -1,0 +1,2173 @@
+{
+ "code": "ENG2001",
+ "weeks": [
+  {
+   "week": 1,
+   "topic": "Academic vocabulary",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is the main purpose of the Academic Word List (AWL)?",
+     "options": [
+      "To list words that are common across many academic subjects but are not among the most frequent everyday words",
+      "To list the 100 most common English words",
+      "To list only technical terms used in medicine",
+      "To list slang that students use on campus"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "The AWL collects general academic words useful across disciplines."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which word is the best academic synonym for 'look at carefully' in a research report?",
+     "options": [
+      "peek",
+      "examine",
+      "glance",
+      "spot"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "'Examine' is a formal verb meaning to inspect in detail."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "The prefix 'inter-' in the word 'international' means:",
+     "options": [
+      "below",
+      "before",
+      "between",
+      "against"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "'Inter-' means between or among, so 'international' means between nations."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which word is the noun form of the verb 'analyse'?",
+     "options": [
+      "analysed",
+      "analytical",
+      "analytically",
+      "analysis"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "'Analysis' is the noun; 'analytical' is an adjective and 'analytically' an adverb."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which phrase is the most formal way to say 'get permission' in an academic text?",
+     "options": [
+      "obtain permission",
+      "get hold of permission",
+      "grab permission",
+      "pick up permission"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "'Obtain' is the formal equivalent of 'get'."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Complete the sentence: 'Researchers usually ___ a hypothesis before they collect data.'",
+     "options": [
+      "incline",
+      "formulate",
+      "inherit",
+      "compose"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "'Formulate a hypothesis' is a standard academic collocation."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "In a research context, the phrase 'a significant difference' most often means a difference that is:",
+     "options": [
+      "silent and hard to notice",
+      "very small and unimportant",
+      "large or important enough to be meaningful",
+      "purely symbolic"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "'Significant' means important or statistically meaningful."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which word means 'to make something clearer by giving more detail or explanation'?",
+     "options": [
+      "contradict",
+      "postpone",
+      "restrict",
+      "clarify"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "To clarify is to make a point easier to understand."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Read: 'The results were inconclusive; they did not prove anything either way.' What does 'inconclusive' mean?",
+     "options": [
+      "not leading to a firm conclusion",
+      "very surprising",
+      "widely published",
+      "completely correct"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "The context 'did not prove anything either way' explains the word."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which of these words is a noun?",
+     "options": [
+      "analytical",
+      "assumption",
+      "approximately",
+      "significant"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "'Assumption' names a thing; the others are adjectives or an adverb."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Complete the sentence: 'The report ___ three main causes of unemployment.'",
+     "options": [
+      "resists",
+      "recovers",
+      "identifies",
+      "pretends"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "'Identifies' collocates naturally with 'causes' in academic writing."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which word is an antonym of 'ambiguous'?",
+     "options": [
+      "vague",
+      "uncertain",
+      "confusing",
+      "clear"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "'Ambiguous' means open to more than one meaning; 'clear' is the opposite."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "'However', 'therefore' and 'moreover' are examples of:",
+     "options": [
+      "linking words (transitions)",
+      "reporting nouns",
+      "word prefixes",
+      "hedging verbs"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "They connect ideas between sentences."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is the most effective way to record a new academic word?",
+     "options": [
+      "Write only the first letter and its length",
+      "Write its word family, an example sentence and common collocations",
+      "Copy the dictionary page without reading it",
+      "Write only its translation"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Recording form, use and collocations helps long-term memory and correct use."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which words are close synonyms of 'important'?",
+     "options": [
+      "crucial",
+      "minor",
+      "significant",
+      "trivial",
+      "essential"
+     ],
+     "correct": [
+      0,
+      2,
+      4
+     ],
+     "explanation": "Significant, crucial and essential all show importance; trivial and minor do not."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which expressions are suitable formal replacements for 'look into' in a research paper?",
+     "options": [
+      "examine",
+      "investigate",
+      "have a look at",
+      "check out"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "Investigate and examine are formal; the others are informal."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which suffixes are commonly used to form nouns?",
+     "options": [
+      "-ment",
+      "-ous",
+      "-ly",
+      "-tion"
+     ],
+     "correct": [
+      0,
+      3
+     ],
+     "explanation": "-tion and -ment make nouns (creation, development); -ly and -ous form adverbs and adjectives."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "A word family includes related forms of a word, such as 'create', 'creation' and 'creative'.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Word families group a base word with its derived forms."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Contractions such as 'don't' and 'can't' are normally appropriate in formal academic writing.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Formal academic writing generally avoids contractions."
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "topic": "Paragraph structure",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which sentence states the main idea of a paragraph?",
+     "options": [
+      "The reference",
+      "The concluding sentence",
+      "The topic sentence",
+      "The supporting example"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "The topic sentence introduces the central idea."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is the main function of a concluding sentence?",
+     "options": [
+      "To add a new statistic",
+      "To introduce an unrelated topic",
+      "To list all the sources",
+      "To summarise or restate the main point of the paragraph"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "It closes the paragraph by reinforcing the key idea."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A paragraph with 'unity' is one in which:",
+     "options": [
+      "all sentences support one controlling idea",
+      "all sentences begin with the same word",
+      "every sentence has the same length",
+      "the paragraph has exactly five sentences"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Unity means staying focused on a single idea."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which sentence is the best topic sentence for a paragraph about online learning?",
+     "options": [
+      "Online learning.",
+      "Online learning offers three main advantages for working students.",
+      "I like online learning.",
+      "Many universities in Vietnam."
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "It names the topic and a clear controlling idea."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A paragraph has 'coherence' when:",
+     "options": [
+      "it contains many quotations",
+      "it avoids all linking words",
+      "ideas flow logically and are clearly connected",
+      "it uses only short sentences"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Coherence is the smooth, logical connection between ideas."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which transition word signals contrast?",
+     "options": [
+      "Moreover",
+      "Similarly",
+      "Therefore",
+      "However"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "'However' introduces a contrasting idea."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which transition is used to introduce an example?",
+     "options": [
+      "For instance",
+      "In contrast",
+      "As a result",
+      "Nevertheless"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "'For instance' signals that an example follows."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "In the sentence 'Social media has a negative effect on students' concentration', the controlling idea is:",
+     "options": [
+      "Social media",
+      "a negative effect on students' concentration",
+      "has",
+      "students"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "The controlling idea is what the writer says about the topic."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Topic: 'Regular exercise improves health.' Which sentence is the best supporting detail?",
+     "options": [
+      "In conclusion, exercise matters.",
+      "Many people enjoy sports.",
+      "Studies show that adults who exercise three times a week often have lower blood pressure.",
+      "Exercise is good."
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Specific evidence supports the controlling idea; the others are vague or are not support."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A paragraph begins: 'Libraries provide ideal places for students to study.' Which sentence would reduce its unity?",
+     "options": [
+      "Many libraries also provide free access to academic journals.",
+      "They offer quiet spaces without distractions.",
+      "Librarians can help students find reliable sources.",
+      "Ticket prices at the local cinema have risen this year."
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "The cinema sentence is off-topic."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is the usual order of a basic academic paragraph?",
+     "options": [
+      "Topic sentence, supporting sentences, concluding sentence",
+      "Supporting sentences, title, topic sentence",
+      "Examples, references, topic sentence",
+      "Concluding sentence, topic sentence, examples"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "This is the standard paragraph pattern."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "In 'Tuition fees have risen sharply. This trend worries many families.', the phrase 'This trend' mainly:",
+     "options": [
+      "introduces a contrast",
+      "refers back to the previous idea to link the sentences",
+      "gives a counter-example",
+      "hedges the claim"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Reference words create cohesion between sentences."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which transition signals a result?",
+     "options": [
+      "Similarly",
+      "On the other hand",
+      "As a result",
+      "In addition"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "'As a result' shows consequence."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "How many main ideas should a well-formed paragraph normally develop?",
+     "options": [
+      "None",
+      "Two or three",
+      "As many as possible",
+      "One"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "A paragraph should focus on one main idea."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which elements are parts of a well-built paragraph?",
+     "options": [
+      "a concluding sentence",
+      "supporting evidence",
+      "a table of contents",
+      "a reference list",
+      "a topic sentence"
+     ],
+     "correct": [
+      0,
+      1,
+      4
+     ],
+     "explanation": "Topic sentence, support and conclusion form a paragraph; reference lists and tables of contents belong to whole documents."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which transitions signal addition of information?",
+     "options": [
+      "Moreover",
+      "In contrast",
+      "Therefore",
+      "Furthermore"
+     ],
+     "correct": [
+      0,
+      3
+     ],
+     "explanation": "Moreover and furthermore add ideas."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which can serve as supporting details in a paragraph?",
+     "options": [
+      "unrelated personal complaints",
+      "examples",
+      "expert opinions",
+      "a repeated topic sentence",
+      "statistics"
+     ],
+     "correct": [
+      1,
+      2,
+      4
+     ],
+     "explanation": "Facts, examples and expert views support the main idea."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Transition words help readers follow the relationships between ideas.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Transitions make connections explicit."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "A concluding sentence should introduce a completely new argument.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "A concluding sentence should wrap up, not add new arguments."
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "topic": "Reading for main ideas",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Skimming is the reading technique of:",
+     "options": [
+      "reading quickly to get the general idea",
+      "searching for one specific number",
+      "translating each sentence",
+      "reading every word slowly"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Skimming gives an overview of the text."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "You need to find the date of a conference in a long text. Which technique is most efficient?",
+     "options": [
+      "Skimming",
+      "Scanning",
+      "Intensive reading",
+      "Summarising"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Scanning is looking for specific information."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Where is the main idea of a paragraph most often found?",
+     "options": [
+      "In the last word",
+      "In the reference list",
+      "In the topic sentence, often the first sentence",
+      "In the page number"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Academic paragraphs usually state the main idea early."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is the best first step before reading an academic article in detail?",
+     "options": [
+      "Read the last page only",
+      "Look up every unfamiliar word",
+      "Memorise the references",
+      "Preview the title, headings and abstract"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Previewing builds a mental framework."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Read: 'Urban farming is growing in many cities. Rooftop gardens supply fresh vegetables. Community plots bring neighbours together.' What is the main idea?",
+     "options": [
+      "Urban farming is becoming more common in cities.",
+      "Rooftop gardens grow vegetables.",
+      "Vegetables are expensive.",
+      "Neighbours dislike urban farming."
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "The other sentences are supporting details."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Read: 'Although Lan studied for weeks, she left the exam room smiling and told friends it was easy.' What can you infer?",
+     "options": [
+      "Lan did not study.",
+      "Lan probably felt well prepared.",
+      "Lan failed the exam.",
+      "Lan hates exams."
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Her smile and comment suggest confidence."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Read: 'The findings were corroborated by two independent teams, so we can trust them.' What does 'corroborated' mean?",
+     "options": [
+      "hidden",
+      "delayed",
+      "confirmed",
+      "rejected"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Independent confirmation makes the findings trustworthy."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A text presents statistics and argues that a government policy should change. What is the author's main purpose?",
+     "options": [
+      "To entertain",
+      "To describe a place",
+      "To give instructions",
+      "To persuade"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Arguing for a change shows a persuasive purpose."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "An abstract is:",
+     "options": [
+      "a short summary of an article",
+      "a list of references",
+      "the acknowledgements",
+      "a table of data"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "The abstract summarises purpose, method and findings."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Phrases such as 'In conclusion' and 'To sum up' usually signal:",
+     "options": [
+      "a new example",
+      "the writer's main point or summary",
+      "a contrast",
+      "a definition"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "They introduce concluding statements."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which of the following is a topic rather than a main idea?",
+     "options": [
+      "Wind farms have created thousands of jobs.",
+      "Governments should invest more in solar power.",
+      "Renewable energy",
+      "Renewable energy is cheaper than coal in many countries."
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "A topic is a general subject; a main idea makes a statement about it."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "In a passage, the word 'however' typically signals:",
+     "options": [
+      "time sequence",
+      "example",
+      "cause",
+      "contrast"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "'However' introduces an opposing idea."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which sentence expresses the author's opinion rather than a fact?",
+     "options": [
+      "It is unfortunate that fees are so high.",
+      "The study ran for six months.",
+      "Tuition rose 5% in 2022.",
+      "Of the sample, 60% were women."
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "'Unfortunate' is an evaluation, not a verifiable fact."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Before reading a long article closely, which approach helps you grasp the argument quickly?",
+     "options": [
+      "Skip the headings",
+      "Read the introduction and conclusion first",
+      "Read only the middle paragraph",
+      "Read the bibliography first"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Introductions and conclusions usually state the thesis and findings."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which actions are typical of skimming?",
+     "options": [
+      "reading every word carefully",
+      "reading headings",
+      "looking up every unknown word",
+      "reading the first sentence of each paragraph"
+     ],
+     "correct": [
+      1,
+      3
+     ],
+     "explanation": "Skimming is fast and selective."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which features help you identify the main idea of a text?",
+     "options": [
+      "the topic sentence",
+      "headings",
+      "the font size of footnotes",
+      "the longest word in the text",
+      "repeated key words"
+     ],
+     "correct": [
+      0,
+      1,
+      4
+     ],
+     "explanation": "Structure and repetition point to the main idea."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which strategies help you deal with an unknown word while reading?",
+     "options": [
+      "skip the whole chapter",
+      "decide its part of speech",
+      "stop reading the text",
+      "analyse prefixes and suffixes",
+      "use context clues"
+     ],
+     "correct": [
+      1,
+      3,
+      4
+     ],
+     "explanation": "Context, word parts and grammar help infer meaning."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "The main idea of a text is always stated in the first sentence.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "It may appear elsewhere or be implied."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Scanning is suitable when you need to find a specific date or name.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Scanning targets specific details."
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "topic": "Note-taking in lectures",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "In the Cornell method, the page is divided into:",
+     "options": [
+      "two columns of vocabulary",
+      "a diagram and a title",
+      "a cue column, a notes area and a summary section",
+      "a timeline and a bibliography"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "This is the structure of Cornell notes."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which abbreviation is commonly used to mean 'for example'?",
+     "options": [
+      "vs.",
+      "etc.",
+      "i.e.",
+      "e.g."
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "'e.g.' comes from Latin exempli gratia."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What does the abbreviation 'i.e.' mean?",
+     "options": [
+      "that is / in other words",
+      "for example",
+      "and so on",
+      "compared with"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "'i.e.' introduces a restatement or clarification."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "In lecture notes, the symbol '→' is most often used to mean:",
+     "options": [
+      "is opposite to",
+      "leads to or causes",
+      "is unimportant",
+      "is a quotation"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Arrows show cause and result or direction."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What should you mainly record in lecture notes?",
+     "options": [
+      "Every word the lecturer says",
+      "Only the page numbers of the slides",
+      "Key points, examples and definitions in short form",
+      "Only the lecturer's jokes"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Selective notes are more useful and manageable."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "The lecturer says: 'There are three main reasons for this.' What should you do?",
+     "options": [
+      "Write the sentence in full and wait",
+      "Ignore the next sentence",
+      "Stop writing",
+      "Prepare to number three points"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Number signals help you organise notes."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "When is the best time to first review your lecture notes?",
+     "options": [
+      "Within 24 hours",
+      "A month later",
+      "Never; the slides are enough",
+      "Just before the final exam"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Early review reduces forgetting."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "The outline method of note-taking uses:",
+     "options": [
+      "only colours",
+      "indentation to show main points and sub-points",
+      "one long paragraph",
+      "only pictures"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Indented levels show the hierarchy of ideas."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A mind map is most useful for:",
+     "options": [
+      "copying slides word for word",
+      "recording exact quotations",
+      "showing relationships between ideas visually",
+      "listing references alphabetically"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Mind maps connect ideas in a visual network."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "The lecturer says: 'The most important point is...' You should:",
+     "options": [
+      "write it in the margin as a joke",
+      "skip it",
+      "stop listening",
+      "mark what follows as a key point"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Such phrases signal key information."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "The lecturer speaks very fast. What is the best strategy?",
+     "options": [
+      "Write keywords and abbreviations and leave gaps to complete later",
+      "Stop taking notes",
+      "Try to write full sentences",
+      "Record everything word by word"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Keywords keep up with the speaker; gaps can be filled afterwards."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which activity best prepares you for a lecture?",
+     "options": [
+      "Sleeping late",
+      "Previewing the slides or reading assigned material",
+      "Skipping the topic list",
+      "Reading unrelated books"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Preview gives background and makes listening easier."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "When a lecturer says 'In contrast,...', you should expect:",
+     "options": [
+      "a definition",
+      "the end of the course",
+      "an opposite or different idea",
+      "a repeated example"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "'In contrast' introduces a difference."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "The lecturer says: 'Photosynthesis is the process by which plants convert light energy into chemical energy.' Which note is most effective?",
+     "options": [
+      "Photosynthesis - important.",
+      "Photosynthesis is the process by which plants convert light energy into chemical energy and it was said.",
+      "Plants.",
+      "Photosynth. = plants: light → chemical energy"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "It is brief, accurate and uses abbreviations and a symbol."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which are recognised note-taking systems?",
+     "options": [
+      "outline method",
+      "word-for-word dictation",
+      "Cornell method",
+      "mind map",
+      "random doodling"
+     ],
+     "correct": [
+      0,
+      2,
+      3
+     ],
+     "explanation": "Cornell, outline and mind map are standard methods."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which are typical verbal signals of an important point in a lecture?",
+     "options": [
+      "'The key point is...'",
+      "'There are two types of...'",
+      "'Sorry, the projector is not working.'",
+      "'Let's take a short break.'"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "Signposting phrases highlight content to note."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which activities improve your notes after a lecture?",
+     "options": [
+      "filling in missing information",
+      "comparing them with a classmate's",
+      "summarising them in your own words",
+      "copying them without reading",
+      "throwing them away"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Active review makes notes more complete and memorable."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "You should try to write down every word the lecturer says.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Selective note-taking is more effective."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Using your own abbreviations is acceptable if you can understand them later.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Personal abbreviations are fine if consistent and readable."
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "topic": "Paraphrasing and summarising",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A paraphrase is:",
+     "options": [
+      "a restatement of a passage in your own words and sentence structure with the same meaning",
+      "a word-for-word copy in quotation marks",
+      "a personal opinion about the passage",
+      "a very short list of keywords"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Paraphrasing keeps meaning but changes wording and structure."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A summary is:",
+     "options": [
+      "a list of all the examples",
+      "a shorter version that gives only the main ideas",
+      "a critique of the author",
+      "a copy of the whole text"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Summaries condense the main points."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Original: 'The rapid growth of cities has created housing shortages.' Which is the best paraphrase?",
+     "options": [
+      "Cities have no housing.",
+      "Housing is cheap in fast-growing cities.",
+      "Housing is scarce because urban populations have expanded quickly.",
+      "The rapid growth of cities has produced shortages of housing."
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "It keeps the meaning but changes both words and structure; the others copy, distort or reverse the meaning."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "'Patchwriting' means:",
+     "options": [
+      "translating into another language",
+      "summarising in one sentence",
+      "quoting with a citation",
+      "changing only a few words while keeping the original structure"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Patchwriting is too close to the source."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is the first step when paraphrasing?",
+     "options": [
+      "Read and understand the original passage",
+      "Add your opinion",
+      "Delete the main idea",
+      "Replace every word with a synonym"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "You cannot paraphrase accurately without understanding."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which reporting verb is the most neutral?",
+     "options": [
+      "insists",
+      "states",
+      "claims",
+      "complains"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "'States' does not add attitude; 'claims' can suggest doubt."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A good summary should contain:",
+     "options": [
+      "your own evaluation",
+      "exact quotations throughout",
+      "only the main ideas, without personal opinion",
+      "all the examples"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Summaries are objective and concise."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which of the following should NOT appear in a summary?",
+     "options": [
+      "Key supporting points",
+      "The main argument",
+      "The author's conclusion",
+      "The summariser's personal opinion"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Summaries report the source, not your views."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "After paraphrasing an idea from an article, you should:",
+     "options": [
+      "still cite the source",
+      "add quotation marks only",
+      "omit the citation because the words are yours",
+      "delete the author's name"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "The idea belongs to the source, so it must be cited."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which type of word should you usually keep unchanged in a paraphrase?",
+     "options": [
+      "Adjectives",
+      "Technical terms with no suitable synonym",
+      "Common verbs",
+      "Linking words"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Technical terms usually have no equivalent, so they stay."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Compared with the original text, a summary is usually:",
+     "options": [
+      "exactly the same length",
+      "unrelated",
+      "much shorter",
+      "longer"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Summarising means condensing."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Changing 'Economic growth slowed' into 'The economy grew more slowly' uses which paraphrasing technique?",
+     "options": [
+      "adding a quotation",
+      "deleting information",
+      "copying the structure",
+      "changing the word class"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "'Growth' (noun) becomes 'grew' (verb) and 'slowed' becomes 'more slowly'."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Changing 'Researchers conducted the survey' to 'The survey was conducted by researchers' uses which technique?",
+     "options": [
+      "changing active to passive voice",
+      "adding an example",
+      "changing the tense to the future",
+      "adding hedging"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "The sentence structure is changed from active to passive."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "After writing a paraphrase, what should you check?",
+     "options": [
+      "That it is longer than the original",
+      "That the meaning is unchanged and the wording and structure differ from the original",
+      "That the author is not named",
+      "That it contains more adjectives"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Accuracy and difference from the source are both required."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which are effective paraphrasing techniques?",
+     "options": [
+      "changing the word class",
+      "changing the sentence structure",
+      "deleting the key idea",
+      "using synonyms",
+      "copying phrases without quotation marks"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "These techniques alter wording while keeping meaning."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which are features of a good summary?",
+     "options": [
+      "it includes the main ideas",
+      "it is objective",
+      "it is written in your own words",
+      "it keeps all the detailed examples",
+      "it includes your personal opinion"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Good summaries are concise, original and neutral."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which words are typical reporting verbs?",
+     "options": [
+      "suggests",
+      "wanders",
+      "bakes",
+      "argues"
+     ],
+     "correct": [
+      0,
+      3
+     ],
+     "explanation": "Argues and suggests introduce what an author says."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "A paraphrase must still be cited.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "The ideas come from the source."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Replacing every word with a synonym while keeping the same structure is the best way to paraphrase.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "That is patchwriting; structure should change too."
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "topic": "Citing sources and avoiding plagiarism",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Plagiarism is best defined as:",
+     "options": [
+      "quoting a source with a citation",
+      "writing a summary in your own words and citing it",
+      "using someone else's words or ideas without proper acknowledgement",
+      "using a dictionary"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Failing to acknowledge sources is plagiarism."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which is a correct APA-style in-text citation?",
+     "options": [
+      "[Smith 2020 p]",
+      "Smith: 2020 (in brackets)",
+      "(2020, Smith the author)",
+      "(Smith, 2020)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "APA uses author surname and year in parentheses."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What does a reference list contain?",
+     "options": [
+      "Full details of all the sources cited in the text",
+      "A summary of the essay",
+      "Only the sources you liked",
+      "Your own opinions"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "It lets readers find every source."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A direct quotation must be:",
+     "options": [
+      "hidden in a footnote only",
+      "placed in quotation marks and cited",
+      "rewritten without citation",
+      "shortened and left uncited"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Exact words need quotation marks and a source."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which statement usually does NOT need a citation?",
+     "options": [
+      "Unemployment fell by 3.2% last year according to the ministry.",
+      "Dr Lee argues that sleep improves memory.",
+      "Hanoi is the capital of Vietnam.",
+      "A 2021 survey found that 62% of students used mobile apps to study."
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Widely known facts are common knowledge."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Self-plagiarism means:",
+     "options": [
+      "using a reference list",
+      "citing yourself correctly",
+      "quoting another student",
+      "submitting your own earlier work again without acknowledgement or permission"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Reusing your earlier assignment without permission is a breach."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "If you paraphrase a source but do not cite it, this is:",
+     "options": [
+      "still plagiarism",
+      "acceptable",
+      "a good summary",
+      "common knowledge"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Ideas must be credited even when reworded."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "In a citation, 'et al.' means:",
+     "options": [
+      "for example",
+      "and others",
+      "and so on",
+      "in other words"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "It is used when a source has several authors."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which is the most reliable source for an academic essay?",
+     "options": [
+      "An anonymous blog post",
+      "A social media comment",
+      "A peer-reviewed journal article",
+      "A discussion forum thread"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Peer-reviewed articles are checked by experts."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "In APA style, how is a reference list normally ordered?",
+     "options": [
+      "By page length",
+      "By date of reading",
+      "By the title's length",
+      "Alphabetically by the first author's surname"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "APA reference lists are alphabetical."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which is a typical consequence of plagiarism at university?",
+     "options": [
+      "A failing mark or disciplinary action",
+      "Exemption from exams",
+      "A scholarship",
+      "Bonus marks"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Universities treat plagiarism as misconduct."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which sentence is correctly introduced with a citation?",
+     "options": [
+      "According to Nguyen: 2019 online learning increases flexibility.",
+      "According to Nguyen (2019), online learning increases flexibility.",
+      "According to, Nguyen 2019 online learning increases flexibility.",
+      "According to (Nguyen), 2019 online learning increases flexibility."
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "The author is named in the sentence with the year in brackets."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Collusion in academic integrity means:",
+     "options": [
+      "using a group reference",
+      "citing a group of authors",
+      "working improperly with others on an assignment that should be individual",
+      "studying in a library"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Unauthorised collaboration is academic misconduct."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A similarity-checking tool such as Turnitin mainly:",
+     "options": [
+      "corrects your grammar automatically",
+      "writes your essay for you",
+      "translates your essay",
+      "compares your text with a database and highlights matching passages"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "It reports text matches; staff then interpret them."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which of the following need a citation?",
+     "options": [
+      "well-known common knowledge",
+      "direct quotations",
+      "statistics from a report",
+      "your own opinion",
+      "paraphrased ideas from an article"
+     ],
+     "correct": [
+      1,
+      2,
+      4
+     ],
+     "explanation": "Other people's words, ideas and data must be credited."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which are examples of plagiarism?",
+     "options": [
+      "copying a paragraph without quotation marks",
+      "quoting a source with quotation marks and a citation",
+      "summarising an article and citing it",
+      "submitting an essay written by someone else"
+     ],
+     "correct": [
+      0,
+      3
+     ],
+     "explanation": "The first two present others' work as your own."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which details typically appear in an APA reference for a journal article?",
+     "options": [
+      "the colour of the cover",
+      "year of publication",
+      "the date you started reading",
+      "author name(s)",
+      "journal name"
+     ],
+     "correct": [
+      1,
+      3,
+      4
+     ],
+     "explanation": "Author, year, title and journal identify the source."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Citing sources helps readers locate the original information.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Citations and references make sources traceable."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "You do not need to cite a source if you found it on the internet for free.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Free sources must still be acknowledged."
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "topic": "Academic grammar: passive voice and hedging",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "How is the passive voice formed?",
+     "options": [
+      "be + past participle",
+      "have + infinitive",
+      "be + present participle",
+      "will + base verb"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "The passive uses a form of 'be' with the past participle."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which is the correct passive form of 'Researchers collected the data.'?",
+     "options": [
+      "The data had collect by researchers.",
+      "The data were collected by researchers.",
+      "The data were collecting by researchers.",
+      "The data collected by researchers."
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Past simple passive: were + past participle."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Why is the passive voice often used in academic writing?",
+     "options": [
+      "It makes sentences shorter in every case",
+      "It is required in every sentence",
+      "It focuses on the action or result and sounds impersonal",
+      "It avoids all verbs"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "The passive shifts focus away from the doer."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is hedging in academic writing?",
+     "options": [
+      "Using slang",
+      "Repeating the same claim strongly",
+      "Citing many sources",
+      "Using cautious language to avoid overstating claims"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Hedging expresses an appropriate level of certainty."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which sentence is hedged most appropriately?",
+     "options": [
+      "These findings suggest that sleep may influence memory.",
+      "This proves that the theory is right.",
+      "Everyone knows that exams are stressful.",
+      "Smoking definitely causes all lung problems."
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "'Suggest' and 'may' limit the claim."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which phrase is a hedging verb phrase?",
+     "options": [
+      "never fail to",
+      "tend to",
+      "prove",
+      "always"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "'Tend to' expresses a general tendency, not a certainty."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which expression shows the lowest degree of certainty?",
+     "options": [
+      "is going to",
+      "must",
+      "might",
+      "will"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "'Might' suggests a weak possibility."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which is the correct present perfect passive?",
+     "options": [
+      "The experiment have been repeat three times.",
+      "The experiment is been repeated three times.",
+      "The experiment has repeated by three times.",
+      "The experiment has been repeated three times."
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Present perfect passive: has/have been + past participle."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which sentence uses the past simple passive correctly?",
+     "options": [
+      "The samples were tested in the laboratory.",
+      "The samples was test in the laboratory.",
+      "The samples tested in the laboratory.",
+      "The samples are tested yesterday."
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Past simple passive is was/were + past participle."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which verb cannot normally be used in the passive voice?",
+     "options": [
+      "build",
+      "occur",
+      "measure",
+      "write"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "'Occur' is intransitive and takes no object."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which adverb works as a hedge?",
+     "options": [
+      "clearly",
+      "definitely",
+      "probably",
+      "always"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "'Probably' shows a degree of uncertainty."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which of these is an impersonal passive structure?",
+     "options": [
+      "People I know believe diet affects mood.",
+      "I believe that diet affects mood.",
+      "We all know that diet affects mood.",
+      "It is believed that diet affects mood."
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "'It is believed that...' avoids naming the believer."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which revision best hedges the overgeneralisation 'All teenagers are addicted to their phones'?",
+     "options": [
+      "Some teenagers may spend excessive time on their phones.",
+      "Obviously, all teenagers use phones too much.",
+      "Teenagers always spend too much time on their phones.",
+      "Every teenager is certainly addicted to a phone."
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "'Some' and 'may' limit the claim."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which expressions are hedging devices?",
+     "options": [
+      "may",
+      "generally",
+      "certainly",
+      "appears to",
+      "undoubtedly"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "May, appears to and generally soften claims."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which sentences are in the passive voice?",
+     "options": [
+      "Many countries speak English.",
+      "English is spoken in many countries.",
+      "Students completed the survey.",
+      "The survey was completed by 200 students."
+     ],
+     "correct": [
+      1,
+      3
+     ],
+     "explanation": "The first two use be + past participle."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) When is the passive voice appropriate in academic writing?",
+     "options": [
+      "when you want to make sentences longer",
+      "when the doer is unknown or unimportant",
+      "when the process or result is the focus",
+      "when the verb is intransitive"
+     ],
+     "correct": [
+      1,
+      2
+     ],
+     "explanation": "Passive is used to focus on the action; intransitive verbs cannot be passive."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Hedging helps writers avoid claiming more certainty than the evidence supports.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Hedging keeps claims in proportion to the evidence."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "The passive voice is formed with 'have' plus an infinitive.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "It is formed with 'be' plus the past participle."
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "topic": "Writing a short essay",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What are the three main parts of a short essay?",
+     "options": [
+      "Abstract, method and results",
+      "Introduction, body and conclusion",
+      "Title, quotation and glossary",
+      "Summary, appendix and index"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "This is the basic essay structure."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A thesis statement is:",
+     "options": [
+      "the last sentence of the conclusion",
+      "a quotation from a source",
+      "the main argument of the essay, usually at the end of the introduction",
+      "a list of references"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "It tells the reader what the essay will argue."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is the purpose of a hook in an introduction?",
+     "options": [
+      "To summarise the conclusion",
+      "To define every term",
+      "To list references",
+      "To attract the reader's attention"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "A hook engages the reader at the start."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which thesis statement is the strongest for an essay on online learning?",
+     "options": [
+      "Universities should expand online courses because they increase access and reduce costs for students.",
+      "This essay is about online learning.",
+      "Online learning exists.",
+      "Many people like online learning."
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "It is specific, arguable and previews the reasons."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A well-built body paragraph typically contains:",
+     "options": [
+      "only a question",
+      "a topic sentence, evidence, explanation and a link to the thesis",
+      "only a quotation",
+      "only a conclusion"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Evidence must be explained and linked to the argument."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "A good conclusion should:",
+     "options": [
+      "introduce a new argument",
+      "add a new set of sources",
+      "restate the thesis in new words and summarise the main points",
+      "apologise for the essay's length"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Conclusions wrap up without new arguments."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "What is the main benefit of writing an outline?",
+     "options": [
+      "It replaces the draft",
+      "It removes the need for references",
+      "It shortens the essay",
+      "It organises ideas before drafting"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Outlines plan structure and logic."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which order best describes the writing process?",
+     "options": [
+      "Plan, draft, revise, proofread",
+      "Draft, proofread, plan, revise",
+      "Revise, plan, proofread, draft",
+      "Proofread, draft, plan, revise"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "You must plan and draft before revising and proofreading."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Revising an essay mainly involves:",
+     "options": [
+      "changing the font",
+      "improving content, organisation and clarity",
+      "adding a title page",
+      "only checking spelling"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Revision addresses larger issues; proofreading catches surface errors."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "The main aim of an argumentative essay is to:",
+     "options": [
+      "list facts without a position",
+      "tell a personal story",
+      "convince the reader with reasons and evidence",
+      "entertain with humour"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Argumentative essays take a position and support it."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which sentence is most appropriate for an academic essay?",
+     "options": [
+      "Reading is awesome for little kids!",
+      "Kids totally love reading, you know.",
+      "Lots of kids like books, I guess.",
+      "Children benefit from early exposure to reading."
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "It is formal, precise and free of slang."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which phrase best begins a body paragraph presenting a second reason?",
+     "options": [
+      "A second reason why universities should act is cost.",
+      "By the way, cost.",
+      "Anyway, so, cost.",
+      "Like I said, cost."
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "It uses a clear, formal signpost."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Which question best checks the unity of an essay?",
+     "options": [
+      "Is the essay printed in colour?",
+      "Does every paragraph support the thesis?",
+      "Does each line start with a capital?",
+      "Is the paper white?"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Unity means all parts support the central argument."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which are features of an effective thesis statement?",
+     "options": [
+      "it is a long quotation",
+      "it is clear",
+      "it is a fact everyone agrees on",
+      "it is arguable",
+      "it is specific"
+     ],
+     "correct": [
+      1,
+      3,
+      4
+     ],
+     "explanation": "A thesis needs to be clear, arguable and specific."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which elements may appear in a conclusion?",
+     "options": [
+      "a restated thesis",
+      "a new unrelated argument",
+      "a summary of main points",
+      "a final recommendation",
+      "new evidence from a new source"
+     ],
+     "correct": [
+      0,
+      2,
+      3
+     ],
+     "explanation": "Conclusions should not open new lines of argument."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Choose all that apply) Which checks are useful when revising an essay?",
+     "options": [
+      "Is the font colour blue?",
+      "Is the page number in the corner?",
+      "Does each paragraph support the thesis?",
+      "Are ideas in a logical order?"
+     ],
+     "correct": [
+      2,
+      3
+     ],
+     "explanation": "Revision concerns content and organisation."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Each body paragraph should focus on one main point that supports the thesis.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "One point per paragraph keeps the essay unified."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "A conclusion is the best place to introduce a brand-new argument.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "New arguments belong in the body."
+    }
+   ]
+  }
+ ]
+}

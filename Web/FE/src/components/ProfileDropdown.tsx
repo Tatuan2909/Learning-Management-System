@@ -41,27 +41,19 @@ export const ProfileDropdown: React.FC<Props> = ({
       {/* Profile Trigger Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-3 p-1.5 rounded-xl hover:bg-slate-100 border border-transparent hover:border-slate-200 transition-all focus:outline-none"
+        className="flex items-center gap-3 p-1.5 rounded-xl hover:bg-slate-100 border border-transparent hover:border-slate-200 transition-colors focus:outline-none"
       >
-        <div className="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold text-xs shadow-md shadow-blue-500/20">
+        <div className="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center text-white font-medium text-xs">
           {user.fullName.charAt(0)}
         </div>
         <div className="hidden sm:flex flex-col text-left">
-          <span className="text-xs font-bold leading-none text-slate-900 whitespace-nowrap">{user.fullName}</span>
+          <span className="text-xs font-medium leading-none text-slate-900 whitespace-nowrap">{user.fullName}</span>
           <div className="flex items-center gap-1.5 mt-1">
-            <span
-              className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full leading-none ${
-                user.role === 'ADMIN'
-                  ? 'bg-purple-100 text-purple-700 border border-purple-200'
-                  : user.role === 'TEACHER'
-                  ? 'bg-indigo-100 text-indigo-700 border border-indigo-200'
-                  : 'bg-blue-100 text-blue-700 border border-blue-200'
-              }`}
-            >
-              {user.role}
+            <span className="text-xs text-slate-500 leading-none">
+              {user.role === 'ADMIN' ? 'Quản trị viên' : user.role === 'TEACHER' ? 'Giảng viên' : 'Sinh viên'}
             </span>
             {(user.studentCode || user.teacherCode) && (
-              <span className="text-[11px] text-slate-500 font-mono leading-none whitespace-nowrap">
+              <span className="text-xs text-slate-500 figure leading-none whitespace-nowrap">
                 • {user.studentCode || user.teacherCode}
               </span>
             )}
@@ -72,22 +64,22 @@ export const ProfileDropdown: React.FC<Props> = ({
 
       {/* Profile Dropdown Menu Panel (Clean Light Theme) */}
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-72 bg-white border border-slate-200 rounded-2xl shadow-xl z-50 overflow-visible text-slate-900 animate-in fade-in slide-in-from-top-2 duration-150">
+        <div className="absolute right-0 mt-2 w-72 bg-white border border-slate-200 rounded-2xl shadow-sm z-50 overflow-visible text-slate-900 animate-in fade-in slide-in-from-top-2 duration-150">
           {/* User Info Header */}
           <div className="p-4 bg-slate-50/80 border-b border-slate-200 rounded-t-2xl">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-blue-500/20">
+              <div className="w-11 h-11 rounded-full bg-blue-600 flex items-center justify-center text-white font-medium text-sm">
                 {user.fullName.charAt(0)}
               </div>
               <div className="flex flex-col text-left min-w-0">
-                <span className="text-sm font-extrabold leading-tight text-slate-900 truncate">{user.fullName}</span>
+                <span className="text-sm font-semibold leading-tight text-slate-900 truncate">{user.fullName}</span>
                 <span className="text-xs text-slate-500 truncate mt-0.5">{user.email}</span>
                 <div className="flex items-center gap-2 mt-1.5">
-                  <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 border border-blue-200">
-                    {user.role}
+                  <span className="text-xs text-slate-600">
+                    {user.role === 'ADMIN' ? 'Quản trị viên' : user.role === 'TEACHER' ? 'Giảng viên' : 'Sinh viên'}
                   </span>
                   {(user.studentCode || user.teacherCode) && (
-                    <span className="text-xs text-slate-500 font-mono">
+                    <span className="text-xs text-slate-500 figure">
                       {user.role === 'STUDENT' ? `${t('studentCode')}: ${user.studentCode}` : `${t('teacherCode')}: ${user.teacherCode}`}
                     </span>
                   )}
@@ -104,24 +96,24 @@ export const ProfileDropdown: React.FC<Props> = ({
                 setIsOpen(false);
                 onOpenProfilePage();
               }}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-100 text-slate-700 hover:text-slate-900 transition-colors text-left"
+              className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-slate-100 text-slate-700 hover:text-slate-900 transition-colors text-left"
             >
               <div className="flex items-center gap-3">
                 <User className="w-4 h-4 text-blue-600 flex-shrink-0" />
                 <div className="flex flex-col">
                   <span className="font-semibold text-slate-900">{t('accountInfo')}</span>
-                  <span className="text-[10px] text-slate-500">{t('viewProfileAndChangePassword')}</span>
+                  <span className="text-xs text-slate-500">{t('viewProfileAndChangePassword')}</span>
                 </div>
               </div>
               <ChevronRight className="w-4 h-4 text-slate-400" />
             </button>
 
             {/* 2. Menu Item: Ngôn ngữ / Language (Inline Accordion) */}
-            <div className="rounded-xl overflow-hidden transition-all">
+            <div className="rounded-xl overflow-hidden transition-colors">
               <button
                 type="button"
                 onClick={() => setShowLanguageOptions(!showLanguageOptions)}
-                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition-all text-left ${
+                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition-colors text-left ${
                   showLanguageOptions ? 'bg-slate-100 text-slate-900' : 'hover:bg-slate-100 text-slate-700 hover:text-slate-900'
                 }`}
               >
@@ -130,7 +122,7 @@ export const ProfileDropdown: React.FC<Props> = ({
                   <span className="font-semibold text-slate-900">{t('language')}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-extrabold bg-blue-100 text-blue-700 border border-blue-200 px-2 py-0.5 rounded-full whitespace-nowrap">
+                  <span className="text-xs font-semibold bg-blue-100 text-blue-700 border border-blue-200 px-2 py-0.5 rounded-full whitespace-nowrap">
                     {language === 'VI' ? 'Tiếng Việt' : 'English'}
                   </span>
                   <ChevronDown
@@ -147,9 +139,9 @@ export const ProfileDropdown: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={() => handleSelectLanguage('VI')}
-                    className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition-all ${
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
                       language === 'VI'
-                        ? 'bg-blue-600 text-white shadow-2xs font-bold'
+                        ? 'bg-slate-100 text-slate-900 font-medium shadow-[inset_0_0_0_1px_rgba(15,23,42,0.08)]'
                         : 'text-slate-700 hover:bg-slate-200/70'
                     }`}
                   >
@@ -163,9 +155,9 @@ export const ProfileDropdown: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={() => handleSelectLanguage('EN')}
-                    className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition-all ${
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
                       language === 'EN'
-                        ? 'bg-blue-600 text-white shadow-2xs font-bold'
+                        ? 'bg-slate-100 text-slate-900 font-medium shadow-[inset_0_0_0_1px_rgba(15,23,42,0.08)]'
                         : 'text-slate-700 hover:bg-slate-200/70'
                     }`}
                   >
@@ -187,7 +179,7 @@ export const ProfileDropdown: React.FC<Props> = ({
                 setIsOpen(false);
                 onLogout();
               }}
-              className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-rose-600 hover:bg-rose-50 transition-colors text-left text-xs font-bold"
+              className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-rose-600 hover:bg-rose-50 transition-colors text-left text-xs font-medium"
             >
               <LogOut className="w-4 h-4 text-rose-600" />
               <span>{t('logout')}</span>

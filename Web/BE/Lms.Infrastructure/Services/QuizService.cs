@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using Lms.Application.DTOs;
+using Lms.Application.Grading;
 using Lms.Application.Interfaces;
 using Lms.Domain.Entities;
 using Lms.Infrastructure.Data;
@@ -13,10 +14,12 @@ namespace Lms.Infrastructure.Services;
 public class QuizService : IQuizService
 {
     private readonly LmsDbContext _db;
+    private readonly ILessonProgressService _progressService;
 
-    public QuizService(LmsDbContext db)
+    public QuizService(LmsDbContext db, ILessonProgressService progressService)
     {
         _db = db;
+        _progressService = progressService;
     }
 
     public async Task<QuizDetailDto?> GetQuizDetailAsync(Guid quizId)
@@ -67,6 +70,60 @@ public class QuizService : IQuizService
         return string.Equals(quiz.Password.Trim(), password?.Trim(), StringComparison.Ordinal);
     }
 
+    public async Task<int?> StartOrResumeAttemptAsync(Guid quizId, Guid studentId)
+    {
+        var quiz = await _db.Quizzes
+            .FirstOrDefaultAsync(q => q.Id == quizId || q.LessonId == quizId);
+        if (quiz == null) return null;
+
+        bool hasTimeLimit = quiz.TimeLimitMinutes.HasValue && quiz.TimeLimitMinutes.Value > 0;
+        var now = DateTime.UtcNow;
+
+        // Không mở lượt mới nếu đã dùng hết số lần làm bài
+        int submittedCount = await _db.QuizAttempts
+            .CountAsync(qa => qa.QuizId == quiz.Id && qa.StudentId == studentId && qa.SubmittedAt != null);
+        if (quiz.MaxAttempts.HasValue && quiz.MaxAttempts.Value > 0 && submittedCount >= quiz.MaxAttempts.Value)
+        {
+            return hasTimeLimit ? quiz.TimeLimitMinutes!.Value * 60 : null;
+        }
+
+        var openAttempt = await _db.QuizAttempts
+            .Where(qa => qa.QuizId == quiz.Id && qa.StudentId == studentId && qa.SubmittedAt == null)
+            .OrderBy(qa => qa.StartedAt)
+            .FirstOrDefaultAsync();
+
+        if (openAttempt != null && hasTimeLimit && IsExpired(openAttempt, quiz.TimeLimitMinutes!.Value, now))
+        {
+            // Phiên đã hết giờ mà chưa nộp: đóng phiên với 0 điểm và tính là một lượt đã dùng,
+            // KHÔNG đặt lại giờ bắt đầu (tránh tải lại trang để có thêm thời gian).
+            CloseExpiredAttempt(openAttempt, quiz.TimeLimitMinutes!.Value);
+            await _db.SaveChangesAsync();
+            openAttempt = null;
+            submittedCount++;
+            if (quiz.MaxAttempts.HasValue && quiz.MaxAttempts.Value > 0 && submittedCount >= quiz.MaxAttempts.Value)
+                return 0;
+        }
+
+        if (openAttempt == null)
+        {
+            openAttempt = new QuizAttempt
+            {
+                QuizId = quiz.Id,
+                StudentId = studentId,
+                AttemptNumber = submittedCount + 1,
+                StartedAt = now,
+                SubmittedAt = null
+            };
+            _db.QuizAttempts.Add(openAttempt);
+            await _db.SaveChangesAsync();
+        }
+
+        if (!hasTimeLimit) return null;
+
+        var elapsed = (int)(now - openAttempt.StartedAt).TotalSeconds;
+        return Math.Max(0, quiz.TimeLimitMinutes!.Value * 60 - elapsed);
+    }
+
     public async Task<SubmitQuizResponse> SubmitQuizAsync(SubmitQuizRequest request)
     {
         var quiz = await _db.Quizzes
@@ -110,9 +167,9 @@ public class QuizService : IQuizService
             }
         }
 
-        // 3. Kiểm tra số lần làm bài tối đa (MaxAttempts)
+        // 3. Kiểm tra số lần làm bài tối đa (MaxAttempts) - chỉ tính các lượt đã nộp
         int attemptCount = await _db.QuizAttempts
-            .CountAsync(qa => qa.QuizId == quiz.Id && qa.StudentId == request.StudentId);
+            .CountAsync(qa => qa.QuizId == quiz.Id && qa.StudentId == request.StudentId && qa.SubmittedAt != null);
 
         if (quiz.MaxAttempts.HasValue && quiz.MaxAttempts.Value > 0 && attemptCount >= quiz.MaxAttempts.Value)
         {
@@ -120,15 +177,32 @@ public class QuizService : IQuizService
         }
 
         // 4. Kiểm tra thời gian làm bài (TimeLimitMinutes)
-        var startedAt = request.StartedAt ?? DateTime.UtcNow.AddMinutes(-1);
+        // Bảo mật: thời điểm bắt đầu lấy từ lượt làm bài đang mở do server ghi nhận khi phát đề,
+        // KHÔNG tin vào request.StartedAt do client gửi lên.
+        var openAttempt = await _db.QuizAttempts
+            .Where(qa => qa.QuizId == quiz.Id && qa.StudentId == request.StudentId && qa.SubmittedAt == null)
+            .OrderBy(qa => qa.StartedAt)
+            .FirstOrDefaultAsync();
+
+        bool hasTimeLimit = quiz.TimeLimitMinutes.HasValue && quiz.TimeLimitMinutes.Value > 0;
         var submittedAt = DateTime.UtcNow;
 
-        if (quiz.TimeLimitMinutes.HasValue && quiz.TimeLimitMinutes.Value > 0)
+        if (openAttempt == null && hasTimeLimit)
+        {
+            throw new InvalidOperationException("Không tìm thấy phiên làm bài hợp lệ. Vui lòng tải lại bài trắc nghiệm rồi làm lại.");
+        }
+
+        var startedAt = openAttempt?.StartedAt ?? submittedAt;
+
+        if (hasTimeLimit)
         {
             // Cho phép độ trễ mạng tối đa 2 phút
-            var allowedDuration = TimeSpan.FromMinutes(quiz.TimeLimitMinutes.Value + 2);
+            var allowedDuration = TimeSpan.FromMinutes(quiz.TimeLimitMinutes!.Value + 2);
             if (submittedAt - startedAt > allowedDuration)
             {
+                // Nộp quá giờ: đóng phiên với 0 điểm để không thể mở lại phiên này
+                CloseExpiredAttempt(openAttempt!, quiz.TimeLimitMinutes!.Value);
+                await _db.SaveChangesAsync();
                 throw new InvalidOperationException("Thời gian làm bài đã vượt quá giới hạn quy định của bài thi.");
             }
         }
@@ -136,14 +210,15 @@ public class QuizService : IQuizService
         decimal totalMaxPoints = quiz.Questions.Sum(q => q.Points);
         if (totalMaxPoints <= 0) totalMaxPoints = 10.00m;
 
-        var attempt = new QuizAttempt
+        bool isNewAttempt = openAttempt == null;
+        var attempt = openAttempt ?? new QuizAttempt
         {
             QuizId = quiz.Id,
             StudentId = request.StudentId,
-            AttemptNumber = attemptCount + 1,
-            StartedAt = startedAt,
-            SubmittedAt = submittedAt
+            StartedAt = startedAt
         };
+        attempt.AttemptNumber = attemptCount + 1;
+        attempt.SubmittedAt = submittedAt;
 
         decimal earnedPoints = 0.00m;
 
@@ -193,43 +268,28 @@ public class QuizService : IQuizService
         }
 
         // Score percentage / calculated out of max_score
-        decimal percentageScore = Math.Round((earnedPoints / totalMaxPoints) * quiz.MaxScore, 2);
+        decimal percentageScore = GradeCalculator.QuizScore(earnedPoints, totalMaxPoints, quiz.MaxScore);
         bool isPassed = percentageScore >= quiz.PassingScore;
 
         attempt.ScoreAchieved = percentageScore;
         attempt.IsPassed = isPassed;
-        _db.QuizAttempts.Add(attempt);
+        if (isNewAttempt)
+        {
+            _db.QuizAttempts.Add(attempt);
+        }
+        else
+        {
+            // Lượt làm bài đã tồn tại (đang được track): đánh dấu rõ các câu trả lời mới là Added
+            _db.QuizAttemptAnswers.AddRange(attempt.Answers);
+        }
 
         bool lessonProgressUpdated = false;
 
-        if (isPassed)
+        if (isPassed && enrollment != null)
         {
-            if (enrollment != null)
-            {
-                var progress = await _db.LessonProgresses
-                    .FirstOrDefaultAsync(lp => lp.EnrollmentId == enrollment.Id && lp.LessonId == quiz.LessonId);
-
-                if (progress == null)
-                {
-                    progress = new LessonProgress
-                    {
-                        EnrollmentId = enrollment.Id,
-                        LessonId = quiz.LessonId,
-                        IsCompleted = true,
-                        QuizPassed = true,
-                        CompletedAt = DateTime.UtcNow
-                    };
-                    _db.LessonProgresses.Add(progress);
-                }
-                else
-                {
-                    progress.IsCompleted = true;
-                    progress.QuizPassed = true;
-                    progress.CompletedAt = DateTime.UtcNow;
-                }
-
-                lessonProgressUpdated = true;
-            }
+            // Đạt bài trắc nghiệm => hoàn thành bài học và cập nhật % tiến độ khóa học
+            await _progressService.ApplyCompletionAsync(enrollment.Id, quiz.LessonId, quizPassed: true);
+            lessonProgressUpdated = true;
         }
 
         await _db.SaveChangesAsync();
@@ -307,8 +367,8 @@ public class QuizService : IQuizService
     {
         var attempt = await _db.QuizAttempts
             .Include(qa => qa.Quiz)
-            .Where(qa => (qa.QuizId == quizId || qa.Quiz.LessonId == quizId) && qa.StudentId == studentId)
-            .OrderByDescending(qa => qa.SubmittedAt ?? qa.StartedAt)
+            .Where(qa => (qa.QuizId == quizId || qa.Quiz.LessonId == quizId) && qa.StudentId == studentId && qa.SubmittedAt != null)
+            .OrderByDescending(qa => qa.SubmittedAt)
             .FirstOrDefaultAsync();
 
         if (attempt == null) return null;
@@ -324,5 +384,17 @@ public class QuizService : IQuizService
             IsPassed = attempt.IsPassed,
             SubmittedAt = attempt.SubmittedAt
         };
+    }
+
+    /// <summary>Thời gian cho phép (giới hạn + 2 phút bù trễ mạng) đã trôi qua.</summary>
+    private static bool IsExpired(QuizAttempt attempt, int timeLimitMinutes, DateTime now) =>
+        now - attempt.StartedAt > TimeSpan.FromMinutes(timeLimitMinutes + 2);
+
+    /// <summary>Đóng lượt làm bài hết giờ: 0 điểm, không đạt, nộp vào thời điểm hết giờ.</summary>
+    private static void CloseExpiredAttempt(QuizAttempt attempt, int timeLimitMinutes)
+    {
+        attempt.SubmittedAt = attempt.StartedAt.AddMinutes(timeLimitMinutes);
+        attempt.ScoreAchieved = 0m;
+        attempt.IsPassed = false;
     }
 }

@@ -1,3 +1,4 @@
+using Lms.Application.Interfaces;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -16,10 +17,12 @@ namespace Lms.Api.Controllers;
 public class LessonsController : ControllerBase
 {
     private readonly LmsDbContext _db;
+    private readonly ILessonProgressService _progressService;
 
-    public LessonsController(LmsDbContext db)
+    public LessonsController(LmsDbContext db, ILessonProgressService progressService)
     {
         _db = db;
+        _progressService = progressService;
     }
 
     /// <summary>
@@ -40,7 +43,7 @@ public class LessonsController : ControllerBase
         var currentUserId = User.GetUserId();
         bool isPrivileged = User.IsAdmin() || (currentUserId.HasValue && lesson.Course.TeacherId == currentUserId.Value);
 
-        var targetStudentId = currentUserId ?? (studentId.HasValue ? studentId.Value : null);
+        var targetStudentId = currentUserId;
         if (User.IsAdmin() && studentId.HasValue)
         {
             targetStudentId = studentId.Value;
@@ -114,80 +117,29 @@ public class LessonsController : ControllerBase
     [HttpPost("{id}/complete")]
     public async Task<IActionResult> MarkCompleted(Guid id, [FromBody] StudentIdRequest request)
     {
-        var lesson = await _db.Lessons
-            .Include(l => l.Section)
-            .FirstOrDefaultAsync(l => l.Id == id);
-        if (lesson == null) return NotFound(new { message = "Không tìm thấy bài học." });
-
-        if (lesson.IsLocked || (lesson.Section != null && lesson.Section.IsLocked))
-        {
-            return BadRequest(new { message = "Không thể đánh dấu hoàn thành bài học khi bài học hoặc chương mục đang bị khóa." });
-        }
-
         var currentUserId = User.GetUserId();
         if (currentUserId == null)
         {
             return Unauthorized(new { message = "Không xác thực được danh tính người dùng." });
         }
 
+        // Chỉ Admin được đánh dấu thay cho sinh viên khác; người dùng thường chỉ cho chính mình
         var targetStudentId = User.IsAdmin() && request.StudentId != Guid.Empty
             ? request.StudentId
             : currentUserId.Value;
 
-        var enrollment = await _db.Enrollments
-            .Include(e => e.Course)
-                .ThenInclude(c => c.Lessons)
-            .FirstOrDefaultAsync(e => e.CourseId == lesson.CourseId && e.StudentId == targetStudentId);
-
-        if (enrollment == null || enrollment.Status != "ACTIVE")
+        var result = await _progressService.MarkCompletedAsync(id, targetStudentId);
+        return result.Status switch
         {
-            return StatusCode(403, new { message = "Bạn cần có ghi danh ACTIVE trong khóa học này để đánh dấu hoàn thành bài học." });
-        }
-
-        var progress = await _db.LessonProgresses
-            .FirstOrDefaultAsync(lp => lp.EnrollmentId == enrollment.Id && lp.LessonId == id);
-
-        if (progress == null)
-        {
-            progress = new LessonProgress
+            LessonCompletionStatus.LessonNotFound => NotFound(new { message = "Không tìm thấy bài học." }),
+            LessonCompletionStatus.LessonLocked => BadRequest(new { message = "Không thể đánh dấu hoàn thành bài học khi bài học hoặc chương mục đang bị khóa." }),
+            LessonCompletionStatus.NotEnrolled => StatusCode(403, new { message = "Bạn cần có ghi danh ACTIVE trong khóa học này để đánh dấu hoàn thành bài học." }),
+            _ => Ok(new
             {
-                EnrollmentId = enrollment.Id,
-                LessonId = id,
-                IsCompleted = true,
-                CompletedAt = DateTime.UtcNow
-            };
-            _db.LessonProgresses.Add(progress);
-        }
-        else
-        {
-            progress.IsCompleted = true;
-            progress.CompletedAt = DateTime.UtcNow;
-        }
-
-        await _db.SaveChangesAsync();
-
-        // Recalculate course progress percentage
-        int totalLessons = await _db.Lessons.CountAsync(l => l.CourseId == lesson.CourseId);
-        if (totalLessons > 0)
-        {
-            int completedLessons = await _db.LessonProgresses
-                .CountAsync(lp => lp.EnrollmentId == enrollment.Id && lp.IsCompleted);
-
-            decimal percentage = Math.Round(((decimal)completedLessons / totalLessons) * 100m, 2);
-            enrollment.ProgressPercentage = percentage;
-            if (percentage >= 100m)
-            {
-                enrollment.IsCompleted = true;
-                enrollment.CompletedAt = DateTime.UtcNow;
-            }
-            await _db.SaveChangesAsync();
-        }
-
-        return Ok(new
-        {
-            message = "Đã cập nhật tiến độ học tập thành công!",
-            isCompleted = true,
-            courseProgress = enrollment.ProgressPercentage
-        });
+                message = "Đã cập nhật tiến độ học tập thành công!",
+                isCompleted = true,
+                courseProgress = result.CourseProgress
+            })
+        };
     }
 }

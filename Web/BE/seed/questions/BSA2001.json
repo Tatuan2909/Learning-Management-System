@@ -1,0 +1,2189 @@
+{
+ "code": "BSA2001",
+ "weeks": [
+  {
+   "week": 1,
+   "topic": "Tổng quan về quản trị",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo nghĩa phổ biến nhất, quản trị là quá trình:",
+     "options": [
+      "làm việc với và thông qua người khác để hoàn thành mục tiêu của tổ chức một cách hiệu quả và hiệu suất",
+      "tự mình thực hiện mọi công việc chuyên môn của tổ chức",
+      "chỉ giám sát nhân viên tuân thủ nội quy",
+      "chỉ ra quyết định đầu tư tài chính cho tổ chức"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Quản trị gắn với việc đạt mục tiêu thông qua nỗ lực của người khác với hiệu quả và hiệu suất."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bốn chức năng cơ bản của quản trị theo cách tiếp cận phổ biến là:",
+     "options": [
+      "hoạch định, tuyển dụng, đào tạo, trả lương",
+      "sản xuất, marketing, tài chính, nhân sự",
+      "dự báo, chỉ huy, phối hợp, kiểm tra",
+      "hoạch định, tổ chức, lãnh đạo, kiểm soát"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Bốn chức năng: hoạch định, tổ chức, lãnh đạo và kiểm soát."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hiệu suất (efficiency) trong quản trị được hiểu là:",
+     "options": [
+      "làm đúng việc, tức chọn đúng mục tiêu cần đạt",
+      "làm đúng cách, tức dùng ít nguồn lực nhất cho một kết quả nhất định",
+      "đạt được mọi mục tiêu bất kể chi phí",
+      "tăng số lượng nhân viên trong tổ chức"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Hiệu suất là quan hệ giữa đầu ra và đầu vào; hiệu quả (effectiveness) mới là làm đúng việc."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hiệu quả (effectiveness) trong quản trị gắn với:",
+     "options": [
+      "việc tiết kiệm tối đa chi phí đầu vào",
+      "việc tăng tốc độ làm việc của nhân viên",
+      "việc hoàn thành mục tiêu, tức làm đúng việc",
+      "việc giảm số cấp quản lý trung gian"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Hiệu quả là mức độ đạt mục tiêu; hiệu suất là cách dùng nguồn lực."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo Henry Mintzberg, vai trò nào thuộc nhóm vai trò quan hệ con người?",
+     "options": [
+      "Đại diện (figurehead)",
+      "Phát ngôn viên (spokesperson)",
+      "Doanh nhân (entrepreneur)",
+      "Người phân bổ nguồn lực"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Nhóm vai trò quan hệ gồm đại diện, lãnh đạo và liên lạc."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo Katz, kỹ năng nào quan trọng NHẤT đối với nhà quản trị cấp cao?",
+     "options": [
+      "Kỹ năng kỹ thuật",
+      "Kỹ năng thao tác tay nghề",
+      "Kỹ năng bán hàng",
+      "Kỹ năng tư duy (nhận thức)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Càng lên cấp cao, kỹ năng tư duy càng quan trọng, kỹ năng kỹ thuật càng giảm."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Giám đốc phòng, trưởng ca sản xuất trực tiếp điều hành nhân viên tác nghiệp thuộc cấp quản trị nào?",
+     "options": [
+      "Quản trị cấp cao",
+      "Quản trị cấp cơ sở (cấp thấp)",
+      "Quản trị cấp trung",
+      "Hội đồng quản trị"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Quản trị viên cấp cơ sở trực tiếp giám sát người thực hiện công việc tác nghiệp."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Frederick Taylor là đại diện tiêu biểu của trường phái nào?",
+     "options": [
+      "Quan hệ con người",
+      "Quản trị hành chính",
+      "Quản trị khoa học",
+      "Quản trị theo tình huống"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Taylor là cha đẻ của quản trị khoa học với nghiên cứu thao tác và thời gian."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Henri Fayol được biết đến với đóng góp nổi bật nào?",
+     "options": [
+      "14 nguyên tắc quản trị và các chức năng quản trị",
+      "Thí nghiệm Hawthorne",
+      "Lý thuyết hai yếu tố",
+      "Mô hình 5 áp lực cạnh tranh"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Fayol đại diện cho trường phái quản trị hành chính với 14 nguyên tắc."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thí nghiệm Hawthorne do Elton Mayo tiến hành cho thấy điều gì?",
+     "options": [
+      "Năng suất chỉ phụ thuộc vào điều kiện vật chất như ánh sáng",
+      "Tiền lương là động lực duy nhất của người lao động",
+      "Phân công lao động càng chi tiết thì năng suất càng cao",
+      "Yếu tố xã hội và sự quan tâm của quản lý ảnh hưởng mạnh đến năng suất"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Hawthorne mở đầu cho trường phái quan hệ con người, nhấn mạnh yếu tố xã hội."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Max Weber đề xuất mô hình tổ chức nào trong quản trị cổ điển?",
+     "options": [
+      "Tổ chức ma trận",
+      "Tổ chức quan liêu (bộ máy hành chính lý tưởng)",
+      "Tổ chức học tập",
+      "Tổ chức mạng lưới"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Weber đề xuất mô hình quan liêu với quy tắc, thứ bậc và phân công rõ ràng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một trưởng phòng dành phần lớn thời gian lập kế hoạch quý, phân công nhiệm vụ, động viên nhân viên và kiểm tra tiến độ. Ông ta đang thực hiện:",
+     "options": [
+      "chỉ công việc tác nghiệp chuyên môn",
+      "chỉ vai trò đại diện nghi lễ",
+      "các chức năng quản trị",
+      "chỉ hoạt động marketing"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Lập kế hoạch, phân công, động viên và kiểm tra tương ứng với bốn chức năng quản trị."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Quản trị viên được phân biệt với nhân viên tác nghiệp ở điểm nào?",
+     "options": [
+      "Quản trị viên chịu trách nhiệm về kết quả công việc của người khác",
+      "Quản trị viên không bao giờ làm việc chuyên môn",
+      "Quản trị viên luôn có mức lương cao nhất",
+      "Quản trị viên chỉ có ở doanh nghiệp lớn"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Đặc trưng của quản trị viên là điều phối và chịu trách nhiệm về công việc của người khác."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Quản trị học được xem là:",
+     "options": [
+      "chỉ là khoa học thuần túy",
+      "chỉ là nghệ thuật, không có quy luật chung",
+      "chỉ là kỹ thuật nghiệp vụ kế toán",
+      "vừa là khoa học vừa là nghệ thuật"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Quản trị có hệ thống tri thức khoa học nhưng vận dụng đòi hỏi sự linh hoạt, sáng tạo."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những vai trò nào sau đây thuộc nhóm vai trò thông tin của Mintzberg? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Phổ biến thông tin (disseminator)",
+      "Lãnh đạo",
+      "Phát ngôn viên (spokesperson)",
+      "Thu thập thông tin (monitor)",
+      "Giải quyết xáo trộn"
+     ],
+     "correct": [
+      0,
+      2,
+      3
+     ],
+     "explanation": "Nhóm thông tin gồm thu thập, phổ biến và phát ngôn."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Các kỹ năng nào nằm trong ba nhóm kỹ năng quản trị của Robert Katz? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Kỹ năng tư duy",
+      "Kỹ năng kỹ thuật",
+      "Kỹ năng ngoại ngữ",
+      "Kỹ năng nhân sự (quan hệ con người)",
+      "Kỹ năng tài chính"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Katz nêu ba kỹ năng: kỹ thuật, nhân sự và tư duy."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những lý thuyết nào thuộc trường phái quản trị cổ điển? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Thí nghiệm Hawthorne của Mayo",
+      "Quản trị hành chính của Fayol",
+      "Lý thuyết tình huống của Fiedler",
+      "Mô hình quan liêu của Weber",
+      "Quản trị khoa học của Taylor"
+     ],
+     "correct": [
+      1,
+      3,
+      4
+     ],
+     "explanation": "Trường phái cổ điển gồm quản trị khoa học, hành chính và quan liêu."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Hiệu suất và hiệu quả là hai khái niệm giống hệt nhau trong quản trị.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Hiệu suất là làm đúng cách, hiệu quả là làm đúng việc; hai khái niệm khác nhau."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Kỹ năng nhân sự cần thiết ở mọi cấp quản trị.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Theo Katz, kỹ năng nhân sự quan trọng như nhau ở các cấp vì nhà quản trị luôn làm việc với con người."
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "topic": "Hoạch định và ra quyết định",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hoạch định là chức năng quản trị bao gồm:",
+     "options": [
+      "phân công nhiệm vụ và quyền hạn cho từng bộ phận",
+      "đo lường kết quả và điều chỉnh sai lệch",
+      "tạo động lực cho nhân viên làm việc",
+      "xác định mục tiêu và lựa chọn phương thức hành động để đạt mục tiêu"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Hoạch định là xác định mục tiêu và các hành động cần thiết để đạt được chúng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Kế hoạch chiến lược khác kế hoạch tác nghiệp chủ yếu ở điểm nào?",
+     "options": [
+      "Chiến lược do nhân viên cấp cơ sở lập",
+      "Chiến lược có phạm vi toàn tổ chức và khung thời gian dài hơn",
+      "Chiến lược luôn có chi tiết hơn tác nghiệp",
+      "Chiến lược chỉ áp dụng trong một ca làm việc"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Kế hoạch chiến lược bao quát toàn tổ chức, dài hạn; kế hoạch tác nghiệp chi tiết, ngắn hạn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mục tiêu theo tiêu chí SMART, chữ \"M\" có nghĩa là:",
+     "options": [
+      "Manageable (dễ quản lý)",
+      "Motivating (có tính động viên)",
+      "Measurable (đo lường được)",
+      "Mandatory (bắt buộc)"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "SMART gồm Specific, Measurable, Achievable, Relevant, Time-bound."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong mô hình SWOT, \"Cơ hội\" và \"Thách thức\" thuộc nhóm yếu tố:",
+     "options": [
+      "bên ngoài tổ chức",
+      "bên trong tổ chức",
+      "nhân sự nội bộ",
+      "tài chính nội bộ"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Điểm mạnh và điểm yếu là yếu tố bên trong, cơ hội và thách thức là yếu tố bên ngoài."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một công ty có thương hiệu mạnh (điểm mạnh) và thị trường xuất khẩu mới mở cửa (cơ hội). Chiến lược kết hợp này là:",
+     "options": [
+      "chiến lược WT (giảm điểm yếu để tránh thách thức)",
+      "chiến lược WO (khắc phục điểm yếu để nắm cơ hội)",
+      "chiến lược ST (dùng điểm mạnh để né thách thức)",
+      "chiến lược SO (tận dụng điểm mạnh để khai thác cơ hội)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "SO là kết hợp điểm mạnh với cơ hội."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Quản trị theo mục tiêu (MBO) nhấn mạnh điều gì?",
+     "options": [
+      "Cấp trên áp đặt mục tiêu mà không thảo luận",
+      "Cấp trên và cấp dưới cùng xác định mục tiêu và đánh giá theo mục tiêu đó",
+      "Chỉ đánh giá nhân viên theo thâm niên",
+      "Bỏ qua việc đo lường kết quả"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "MBO của Drucker dựa trên việc cùng đặt mục tiêu và đánh giá kết quả theo mục tiêu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Quyết định có tính lặp lại, có quy trình giải quyết sẵn được gọi là quyết định:",
+     "options": [
+      "phi cấu trúc",
+      "chiến lược mới",
+      "có cấu trúc (được lập trình hóa)",
+      "mang tính trực giác thuần túy"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Quyết định có cấu trúc xử lý vấn đề quen thuộc theo quy trình, quy tắc có sẵn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bước đầu tiên trong quy trình ra quyết định hợp lý là:",
+     "options": [
+      "nhận diện và xác định vấn đề",
+      "đánh giá từng phương án",
+      "thực hiện quyết định",
+      "kiểm tra kết quả thực hiện"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Phải nhận diện vấn đề trước khi tìm phương án giải quyết."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mô hình ra quyết định \"hợp lý có giới hạn\" (bounded rationality) của Herbert Simon cho rằng nhà quản trị:",
+     "options": [
+      "luôn tìm được phương án tối ưu tuyệt đối",
+      "chỉ ra quyết định bằng cảm tính",
+      "không cần thông tin khi ra quyết định",
+      "thường chọn phương án thỏa đáng vì hạn chế về thông tin, thời gian và nhận thức"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Simon cho rằng con người chọn giải pháp \"đủ tốt\" (satisficing) do hạn chế nhận thức."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công cụ nào thường dùng để ra quyết định nhóm bằng cách thu thập ý kiến chuyên gia qua nhiều vòng, không gặp mặt trực tiếp?",
+     "options": [
+      "Kỹ thuật động não (brainstorming)",
+      "Kỹ thuật Delphi",
+      "Ma trận BCG",
+      "Sơ đồ xương cá"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Delphi lấy ý kiến chuyên gia nhiều vòng ẩn danh để đi đến đồng thuận."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một nhóm đưa ra càng nhiều ý tưởng càng tốt, chưa đánh giá, phê bình trong lúc đó. Đây là kỹ thuật:",
+     "options": [
+      "Delphi",
+      "danh nghĩa (nominal group)",
+      "động não (brainstorming)",
+      "phân tích SWOT"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Động não khuyến khích tạo ý tưởng tự do, hoãn việc đánh giá."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Kế hoạch dùng một lần cho một tình huống riêng, như dự án khai trương chi nhánh, gọi là:",
+     "options": [
+      "kế hoạch đơn dụng (single-use plan)",
+      "kế hoạch thường trực (standing plan)",
+      "chính sách",
+      "quy trình tác nghiệp chuẩn"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Chương trình, dự án là kế hoạch đơn dụng; chính sách, thủ tục là kế hoạch thường trực."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công ty xác định sứ mệnh để trả lời câu hỏi nào?",
+     "options": [
+      "Tổ chức sẽ chi bao nhiêu trong năm tới",
+      "Ai sẽ là giám đốc tiếp theo",
+      "Tổ chức có bao nhiêu nhân viên",
+      "Tổ chức tồn tại để làm gì"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Sứ mệnh nêu lý do tồn tại và mục đích cơ bản của tổ chức."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Ma trận BCG phân loại các đơn vị kinh doanh theo hai tiêu chí:",
+     "options": [
+      "doanh thu và lợi nhuận",
+      "tốc độ tăng trưởng thị trường và thị phần tương đối",
+      "chi phí và giá bán",
+      "số nhân viên và số cửa hàng"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "BCG dùng tăng trưởng thị trường và thị phần tương đối để chia thành Ngôi sao, Bò sữa, Dấu hỏi, Chó."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những yếu tố nào sau đây là điểm mạnh hoặc điểm yếu (yếu tố nội bộ) trong SWOT? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Mức độ nhận biết thương hiệu của công ty",
+      "Đội ngũ nhân viên có tay nghề cao",
+      "Chính sách thuế mới của Chính phủ",
+      "Hệ thống máy móc lạc hậu",
+      "Đối thủ mới gia nhập thị trường"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Nhân lực, máy móc và thương hiệu là nguồn lực nội bộ; thuế và đối thủ là yếu tố bên ngoài."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Đặc điểm nào đúng với mục tiêu tốt theo tiêu chí SMART? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Không cần đo lường",
+      "Có thể đạt được bằng nguồn lực hiện có",
+      "Cụ thể, rõ ràng",
+      "Càng mơ hồ càng linh hoạt",
+      "Có thời hạn hoàn thành"
+     ],
+     "correct": [
+      1,
+      2,
+      4
+     ],
+     "explanation": "Mục tiêu SMART cụ thể, đo lường được, khả thi, phù hợp và có thời hạn."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Các bước nào thuộc quy trình ra quyết định hợp lý? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Bỏ qua phản hồi sau khi thực hiện",
+      "Đánh giá và lựa chọn phương án",
+      "Xác định tiêu chí quyết định",
+      "Giải thể bộ phận xảy ra vấn đề",
+      "Xây dựng các phương án"
+     ],
+     "correct": [
+      1,
+      2,
+      4
+     ],
+     "explanation": "Quy trình gồm xác định vấn đề, tiêu chí, phương án, đánh giá, chọn, thực hiện và đánh giá kết quả."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Kế hoạch tác nghiệp thường chi tiết và có thời hạn ngắn hơn kế hoạch chiến lược.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Kế hoạch tác nghiệp cụ thể hóa chiến lược cho từng bộ phận trong thời gian ngắn."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Theo mô hình hợp lý hoàn toàn, nhà quản trị luôn có đầy đủ thông tin để chọn phương án tối ưu trong mọi trường hợp thực tế.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Thực tế bị giới hạn về thông tin và thời gian nên mô hình hợp lý có giới hạn phản ánh đúng hơn."
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "topic": "Cơ cấu tổ chức",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Chức năng tổ chức trong quản trị chủ yếu là:",
+     "options": [
+      "xác định sứ mệnh của doanh nghiệp",
+      "thiết kế cơ cấu, phân chia công việc và bố trí nguồn lực",
+      "đo lường kết quả so với chuẩn mực",
+      "thúc đẩy nhân viên bằng khen thưởng"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Tổ chức là thiết lập cơ cấu và mối quan hệ công việc để thực hiện kế hoạch."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Chuyên môn hóa công việc (work specialization) có ưu điểm chính là:",
+     "options": [
+      "giúp công việc luôn đa dạng, hấp dẫn",
+      "giảm nhu cầu phối hợp giữa các bộ phận",
+      "tăng năng suất do người lao động thành thạo một phần việc hẹp",
+      "xóa bỏ hoàn toàn sự nhàm chán"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Chuyên môn hóa giúp thành thạo nhưng có thể gây nhàm chán."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Việc nhóm các công việc theo chức năng như sản xuất, marketing, tài chính được gọi là phân chia bộ phận theo:",
+     "options": [
+      "chức năng",
+      "sản phẩm",
+      "khu vực địa lý",
+      "khách hàng"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Phân chia theo chức năng gom các hoạt động cùng chuyên môn vào một bộ phận."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tầm quản trị (span of control) là:",
+     "options": [
+      "số cấp quản lý trong tổ chức",
+      "số bộ phận trong công ty",
+      "quyền ra quyết định của nhân viên",
+      "số nhân viên cấp dưới mà một nhà quản trị có thể điều hành hiệu quả"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Tầm quản trị là số người trực tiếp báo cáo cho một nhà quản trị."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Khi tầm quản trị rộng thì cơ cấu tổ chức thường:",
+     "options": [
+      "nhiều cấp quản lý hơn (cơ cấu cao)",
+      "ít cấp quản lý hơn (cơ cấu dẹt)",
+      "không có nhà quản trị cấp trung",
+      "có tính tập quyền tuyệt đối"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Tầm quản trị rộng cần ít cấp để bao quát cùng số nhân viên."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một bộ phận có 60 nhân viên tác nghiệp. Nếu mỗi trưởng nhóm điều hành 6 người thì cần bao nhiêu trưởng nhóm?",
+     "options": [
+      "6",
+      "12",
+      "10",
+      "60"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "60 : 6 = 10 trưởng nhóm."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Chuỗi mệnh lệnh (chain of command) thể hiện:",
+     "options": [
+      "đường quyền hạn liên tục từ cấp cao nhất đến cấp thấp nhất",
+      "mối quan hệ cạnh tranh giữa các phòng ban",
+      "danh sách nhân viên theo thâm niên",
+      "tiến độ hoàn thành công việc"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Chuỗi mệnh lệnh xác định ai báo cáo cho ai."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nguyên tắc thống nhất mệnh lệnh yêu cầu:",
+     "options": [
+      "mỗi nhân viên có hai cấp trên trực tiếp",
+      "mọi nhân viên cùng nhận lệnh từ ban giám đốc",
+      "không có cấp trên trực tiếp",
+      "mỗi nhân viên chỉ báo cáo cho một cấp trên duy nhất"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Thống nhất mệnh lệnh tránh mâu thuẫn chỉ đạo."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cơ cấu tổ chức nào có đặc điểm nhân viên chịu sự quản lý của cả trưởng bộ phận chức năng lẫn trưởng dự án?",
+     "options": [
+      "Cơ cấu trực tuyến",
+      "Cơ cấu ma trận",
+      "Cơ cấu chức năng thuần túy",
+      "Cơ cấu đơn giản"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Ma trận vi phạm nguyên tắc một chỉ huy, nhân viên có hai cấp trên."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cơ cấu tổ chức trực tuyến (đơn giản) phù hợp nhất với:",
+     "options": [
+      "tập đoàn đa quốc gia nhiều ngành",
+      "dự án nghiên cứu liên ngành phức tạp",
+      "doanh nghiệp nhỏ, quy mô và hoạt động đơn giản",
+      "tổ chức cần phối hợp phức tạp giữa nhiều chuyên gia"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Cơ cấu trực tuyến gọn nhẹ, quyền hạn rõ nhưng khó đáp ứng quy mô lớn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tập quyền (centralization) là tình trạng:",
+     "options": [
+      "quyền ra quyết định tập trung ở cấp quản lý cao",
+      "quyết định được trao rộng rãi cho cấp dưới",
+      "mọi nhân viên đều có quyền như nhau",
+      "không có ai ra quyết định"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Phân quyền là ngược lại: trao quyền quyết định xuống cấp thấp hơn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Quyền hạn tham mưu (staff authority) khác quyền hạn trực tuyến ở chỗ:",
+     "options": [
+      "có quyền ra lệnh cho mọi nhân viên",
+      "chỉ có ở cấp quản trị cao nhất",
+      "không liên quan đến chuyên môn",
+      "có quyền tư vấn, hỗ trợ nhưng không ra lệnh trực tiếp cho bộ phận khác"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Tham mưu hỗ trợ, tư vấn; trực tuyến có quyền chỉ huy trên chuỗi mệnh lệnh."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một công ty chia các bộ phận theo từng dòng sản phẩm, mỗi bộ phận có đủ chức năng sản xuất và bán hàng riêng. Đây là cơ cấu:",
+     "options": [
+      "chức năng",
+      "theo sản phẩm (đơn vị kinh doanh)",
+      "trực tuyến thuần túy",
+      "tổ chức ảo"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Cơ cấu bộ phận theo sản phẩm tự chủ cao hơn trong từng dòng sản phẩm."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nhược điểm điển hình của cơ cấu chức năng là:",
+     "options": [
+      "phân tán chuyên môn quá mức",
+      "thiếu tính chuyên môn hóa",
+      "khó phối hợp giữa các bộ phận và nhìn nhận mục tiêu chung",
+      "quá nhiều cấp quản lý trực tiếp"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Các phòng ban chức năng có xu hướng hướng về mục tiêu riêng."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những yếu tố nào là ưu điểm của cơ cấu tổ chức theo chức năng? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Phản ứng nhanh nhất với thị trường nhiều sản phẩm",
+      "Đường quyền hạn rõ ràng trong từng chức năng",
+      "Tận dụng chuyên môn hóa",
+      "Phối hợp liên chức năng rất nhanh",
+      "Tiết kiệm nguồn lực nhờ quy mô"
+     ],
+     "correct": [
+      1,
+      2,
+      4
+     ],
+     "explanation": "Cơ cấu chức năng mạnh về chuyên môn nhưng yếu về phối hợp ngang."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Các yếu tố nào ảnh hưởng đến việc thiết kế cơ cấu tổ chức? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Quy mô tổ chức",
+      "Số lượng đối tác tài trợ sự kiện",
+      "Công nghệ sử dụng",
+      "Chiến lược của tổ chức",
+      "Màu sắc logo"
+     ],
+     "correct": [
+      0,
+      2,
+      3
+     ],
+     "explanation": "Chiến lược, quy mô, công nghệ và môi trường là các nhân tố tình huống ảnh hưởng đến cơ cấu."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Đặc điểm nào đúng với cơ cấu tổ chức máy móc (cơ giới - mechanistic)? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Quyết định phân tán xuống nhân viên cấp thấp",
+      "Nhiều quy tắc, thủ tục chính thức",
+      "Tính linh hoạt rất cao, ít quy định",
+      "Tập quyền ra quyết định",
+      "Phân công chuyên môn hóa cao"
+     ],
+     "correct": [
+      1,
+      3,
+      4
+     ],
+     "explanation": "Mô hình cơ giới thiên về quy tắc, tập quyền và chuyên môn hóa cao; mô hình hữu cơ thì ngược lại."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Tổ chức phi chính thức (informal organization) có thể tồn tại song song với cơ cấu chính thức.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Quan hệ cá nhân, nhóm bạn bè hình thành tổ chức phi chính thức ngoài sơ đồ chính thức."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Phân quyền chính là việc giao toàn bộ trách nhiệm cuối cùng của nhà quản trị cho cấp dưới.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Nhà quản trị có thể ủy quyền công việc nhưng vẫn chịu trách nhiệm cuối cùng."
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "topic": "Lãnh đạo và kiểm soát",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lãnh đạo (leading) là chức năng quản trị liên quan chủ yếu đến:",
+     "options": [
+      "xây dựng sơ đồ tổ chức",
+      "lập ngân sách hàng năm",
+      "tác động, dẫn dắt và động viên con người hướng tới mục tiêu",
+      "đo lường sai lệch kế hoạch"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Lãnh đạo là ảnh hưởng đến người khác để đạt mục tiêu chung."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong lý thuyết ba phong cách lãnh đạo, phong cách nhà lãnh đạo tự quyết định và ít hỏi ý kiến cấp dưới là:",
+     "options": [
+      "độc đoán",
+      "dân chủ",
+      "tự do (tự do thả nổi)",
+      "chuyển đổi"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Phong cách độc đoán tập trung quyền quyết định ở người lãnh đạo."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Phong cách lãnh đạo \"tự do thả nổi\" (laissez-faire) có đặc điểm:",
+     "options": [
+      "quyết định mọi việc thay nhân viên",
+      "kiểm tra từng bước công việc",
+      "luôn tổ chức bỏ phiếu mọi quyết định",
+      "người lãnh đạo ít can thiệp, để nhân viên tự quyết định"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Laissez-faire trao gần như toàn quyền cho cấp dưới."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mô hình lưới quản trị (Managerial Grid) của Blake và Mouton dựa trên hai chiều:",
+     "options": [
+      "quy mô công ty và doanh thu",
+      "quan tâm đến con người và quan tâm đến sản xuất",
+      "tuổi tác và kinh nghiệm",
+      "quyền lực và tiền lương"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Lưới quản trị: quan tâm đến con người (trục dọc) và đến sản xuất (trục ngang)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo mô hình tình huống của Fiedler, hiệu quả lãnh đạo phụ thuộc vào:",
+     "options": [
+      "chỉ vào phẩm chất bẩm sinh của nhà lãnh đạo",
+      "chỉ vào số lượng nhân viên",
+      "sự phù hợp giữa phong cách lãnh đạo và mức độ thuận lợi của tình huống",
+      "chỉ vào mức lương"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Fiedler cho rằng không có phong cách tốt nhất, chỉ có phong cách phù hợp."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Quyền lực nào dựa trên khả năng thưởng như tăng lương, thăng chức?",
+     "options": [
+      "Quyền lực khen thưởng",
+      "Quyền lực cưỡng chế",
+      "Quyền lực chuyên gia",
+      "Quyền lực tham chiếu"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Quyền lực khen thưởng xuất phát từ khả năng ban thưởng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Quyền lực của một chuyên gia kỹ thuật được đồng nghiệp tôn trọng nhờ kiến thức sâu thuộc loại:",
+     "options": [
+      "quyền lực chính thức (hợp pháp)",
+      "quyền lực cưỡng chế",
+      "quyền lực khen thưởng",
+      "quyền lực chuyên gia"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Quyền lực chuyên gia dựa trên tri thức và kỹ năng đặc biệt."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nhà lãnh đạo chuyển đổi (transformational leader) thường:",
+     "options": [
+      "chỉ dựa vào hệ thống thưởng phạt giao dịch",
+      "truyền cảm hứng, khuyến khích đổi mới và nâng tầm mục tiêu của nhân viên",
+      "tránh mọi thay đổi",
+      "chỉ chú trọng việc tuân thủ quy định"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Lãnh đạo chuyển đổi truyền cảm hứng, kích thích sáng tạo."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Kiểm soát (controlling) trong quản trị gồm các bước theo thứ tự đúng là:",
+     "options": [
+      "điều chỉnh, đo lường, thiết lập chuẩn mực, so sánh",
+      "so sánh, thiết lập chuẩn mực, điều chỉnh, đo lường",
+      "thiết lập chuẩn mực, đo lường thực hiện, so sánh, điều chỉnh",
+      "đo lường, điều chỉnh, so sánh, thiết lập chuẩn mực"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Quy trình kiểm soát: chuẩn mực, đo lường, so sánh, điều chỉnh."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Kiểm soát trước (feedforward control) được thực hiện:",
+     "options": [
+      "trước khi hoạt động diễn ra, nhằm ngăn ngừa vấn đề",
+      "trong lúc hoạt động đang diễn ra",
+      "sau khi hoạt động kết thúc",
+      "chỉ khi có khiếu nại của khách hàng"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Kiểm soát trước tập trung vào đầu vào, như kiểm tra chất lượng nguyên liệu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Kiểm tra chất lượng thành phẩm cuối dây chuyền trước khi xuất kho là hình thức kiểm soát:",
+     "options": [
+      "trước",
+      "đồng thời",
+      "dự báo",
+      "sau (phản hồi)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Kiểm soát sau đo đầu ra sau khi hoạt động hoàn tất."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Giám sát viên đứng tại dây chuyền, sửa sai sót ngay khi công nhân thao tác sai là kiểm soát:",
+     "options": [
+      "trước",
+      "đồng thời (trong khi)",
+      "sau",
+      "chiến lược dài hạn"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Kiểm soát đồng thời diễn ra trong lúc công việc đang thực hiện."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công cụ nào thường dùng để kiểm soát tiến độ dự án theo thời gian, thể hiện các công việc nối tiếp trên trục ngang?",
+     "options": [
+      "Ma trận SWOT",
+      "Sơ đồ tổ chức",
+      "Biểu đồ Gantt",
+      "Mô hình năm lực lượng"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Gantt biểu diễn công việc và thời gian dự án."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thẻ điểm cân bằng (Balanced Scorecard) đo lường hiệu quả theo bốn góc độ, gồm:",
+     "options": [
+      "tài chính, khách hàng, quy trình nội bộ, học hỏi và phát triển",
+      "tài chính, sản xuất, marketing, nhân sự",
+      "chi phí, doanh thu, lợi nhuận, thuế",
+      "con người, máy móc, nguyên liệu, tiền"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "BSC của Kaplan và Norton gồm bốn góc độ trên."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những nguồn quyền lực nào sau đây là quyền lực cá nhân (không phụ thuộc chức vụ)? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Quyền lực cưỡng chế",
+      "Quyền lực tham chiếu (uy tín, sức hấp dẫn cá nhân)",
+      "Quyền lực khen thưởng",
+      "Quyền lực chính thức (hợp pháp)",
+      "Quyền lực chuyên gia"
+     ],
+     "correct": [
+      1,
+      4
+     ],
+     "explanation": "Chuyên gia và tham chiếu xuất phát từ cá nhân; ba loại còn lại gắn với vị trí."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Một hệ thống kiểm soát hiệu quả thường có những đặc điểm nào? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Càng chi tiết càng tốt bất kể chi phí",
+      "Linh hoạt",
+      "Chỉ do cấp cao nhất thực hiện",
+      "Chi phí kiểm soát hợp lý so với lợi ích",
+      "Kịp thời"
+     ],
+     "correct": [
+      1,
+      3,
+      4
+     ],
+     "explanation": "Kiểm soát tốt cần kịp thời, linh hoạt, kinh tế và dễ hiểu."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Các hình thức kiểm soát nào đúng theo thời điểm thực hiện? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Kiểm soát sau",
+      "Kiểm soát trước",
+      "Kiểm soát vô hạn",
+      "Kiểm soát đồng thời",
+      "Kiểm soát vĩnh viễn"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Theo thời điểm: trước, đồng thời, sau."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Nhà quản trị và nhà lãnh đạo luôn là cùng một người trong mọi tổ chức.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Có thể là quản trị viên chính thức không phải lãnh đạo, hoặc lãnh đạo phi chính thức không giữ chức quản lý."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Kiểm soát chỉ nhằm phát hiện lỗi để trừng phạt cá nhân.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Kiểm soát nhằm bảo đảm hoạt động đúng kế hoạch và điều chỉnh sai lệch."
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "topic": "Môi trường kinh doanh",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Môi trường vĩ mô (môi trường tổng quát) của doanh nghiệp bao gồm:",
+     "options": [
+      "các yếu tố kinh tế, chính trị - pháp luật, văn hóa - xã hội, công nghệ, tự nhiên",
+      "chỉ gồm khách hàng và nhà cung cấp",
+      "chỉ gồm các phòng ban nội bộ",
+      "chỉ gồm đối thủ cạnh tranh trực tiếp"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Môi trường vĩ mô gồm các lực lượng rộng ảnh hưởng đến mọi doanh nghiệp trong ngành."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mô hình PESTEL dùng để phân tích:",
+     "options": [
+      "năng lực nội bộ của doanh nghiệp",
+      "mức độ cạnh tranh trong ngành theo năm lực lượng",
+      "danh mục sản phẩm theo thị phần",
+      "môi trường vĩ mô"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "PESTEL: Chính trị, Kinh tế, Xã hội, Công nghệ, Môi trường, Pháp lý."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mô hình năm lực lượng cạnh tranh (Five Forces) được đề xuất bởi:",
+     "options": [
+      "Henri Fayol",
+      "Michael Porter",
+      "Peter Drucker",
+      "Robert Katz"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Michael Porter đề xuất mô hình năm lực lượng để phân tích sức hấp dẫn ngành."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Năm lực lượng cạnh tranh của Porter KHÔNG bao gồm:",
+     "options": [
+      "đối thủ cạnh tranh hiện tại",
+      "sức mạnh thương lượng của khách hàng",
+      "sức ép từ cơ quan công đoàn nội bộ",
+      "đe dọa từ sản phẩm thay thế"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Năm lực: đối thủ hiện tại, đối thủ tiềm ẩn, sản phẩm thay thế, khách hàng, nhà cung cấp."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Việc một hãng xe điện mới tham gia thị trường nội địa thuộc lực lượng nào trong mô hình Porter?",
+     "options": [
+      "Đe dọa từ người mới gia nhập",
+      "Đe dọa từ sản phẩm thay thế",
+      "Sức mạnh nhà cung cấp",
+      "Sức mạnh khách hàng"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Doanh nghiệp mới gia nhập là đối thủ tiềm ẩn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nhà cung cấp có sức mạnh thương lượng cao khi:",
+     "options": [
+      "có rất nhiều nhà cung cấp thay thế cho nhau",
+      "sản phẩm cung cấp hoàn toàn tiêu chuẩn hóa",
+      "doanh nghiệp có thể tự sản xuất đầu vào dễ dàng",
+      "chỉ có ít nhà cung cấp và khó chuyển sang nguồn khác"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Ít nhà cung cấp, chi phí chuyển đổi cao làm tăng quyền lực của nhà cung cấp."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Sự thay đổi tỷ giá hối đoái và lãi suất là yếu tố thuộc môi trường:",
+     "options": [
+      "văn hóa - xã hội",
+      "kinh tế",
+      "công nghệ",
+      "tự nhiên"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Lãi suất, tỷ giá, lạm phát thuộc nhóm yếu tố kinh tế."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Việc ban hành quy định mới về bảo vệ dữ liệu cá nhân là thay đổi thuộc yếu tố:",
+     "options": [
+      "kinh tế",
+      "văn hóa - xã hội",
+      "chính trị - pháp luật",
+      "nhân khẩu học"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Luật và quy định thuộc yếu tố chính trị - pháp luật."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Xu hướng già hóa dân số thuộc nhóm yếu tố nào trong PESTEL?",
+     "options": [
+      "Xã hội",
+      "Chính trị",
+      "Pháp lý",
+      "Công nghệ"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Cơ cấu dân số và xu hướng tiêu dùng nằm trong yếu tố xã hội."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nhóm nào sau đây được xem là các bên hữu quan (stakeholders) bên ngoài của doanh nghiệp?",
+     "options": [
+      "Ban giám đốc và nhân viên",
+      "Chỉ cổ đông lớn",
+      "Các phòng ban nội bộ",
+      "Khách hàng, nhà cung cấp, cơ quan nhà nước"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Bên hữu quan bên ngoài gồm khách hàng, nhà cung cấp, nhà nước, cộng đồng, đối thủ..."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Yếu tố nào sau đây thuộc môi trường nội bộ của doanh nghiệp?",
+     "options": [
+      "lạm phát của nền kinh tế",
+      "văn hóa tổ chức và nguồn nhân lực",
+      "chính sách thuế của Chính phủ",
+      "xu hướng tiêu dùng xã hội"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Môi trường nội bộ gồm nguồn lực, văn hóa, cơ cấu và năng lực của chính tổ chức."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trách nhiệm xã hội của doanh nghiệp (CSR) hiểu đúng là:",
+     "options": [
+      "chỉ tuân thủ pháp luật thuế",
+      "chỉ tối đa hóa lợi nhuận cho chủ sở hữu",
+      "cam kết hành xử có đạo đức và đóng góp cho xã hội, vượt ra ngoài nghĩa vụ pháp lý tối thiểu",
+      "chỉ làm từ thiện khi có khủng hoảng"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "CSR gồm trách nhiệm kinh tế, pháp lý, đạo đức và từ thiện."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một doanh nghiệp F&B nhận thấy thu nhập người dân tăng, nhu cầu ăn ngon và tiện lợi tăng, nên mở thêm cửa hàng cao cấp. Đây là cách doanh nghiệp:",
+     "options": [
+      "tận dụng cơ hội từ môi trường kinh tế - xã hội",
+      "né tránh mọi thách thức bên ngoài",
+      "phớt lờ môi trường bên ngoài",
+      "chỉ cải thiện điểm yếu nội bộ"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Doanh nghiệp phản ứng với cơ hội từ thu nhập và xu hướng tiêu dùng tăng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Môi trường ngành (môi trường tác nghiệp) khác môi trường vĩ mô ở chỗ:",
+     "options": [
+      "không ảnh hưởng đến doanh nghiệp",
+      "chỉ gồm các yếu tố tự nhiên",
+      "doanh nghiệp hoàn toàn kiểm soát được",
+      "tác động trực tiếp hơn đến hoạt động và cạnh tranh của từng doanh nghiệp"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Môi trường ngành gồm đối thủ, khách hàng, nhà cung cấp gần gũi với doanh nghiệp."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những yếu tố nào thuộc môi trường vĩ mô? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Quy định pháp luật lao động",
+      "Tốc độ tăng trưởng GDP",
+      "Văn hóa đặc thù của một phòng ban",
+      "Tiến bộ công nghệ mới",
+      "Chiến lược cạnh tranh nội bộ của một công ty cụ thể"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "GDP, công nghệ, pháp luật là yếu tố vĩ mô; hai yếu tố còn lại mang tính nội bộ."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Khách hàng có sức mạnh thương lượng cao khi: (Chọn tất cả đáp án đúng)",
+     "options": [
+      "mua với số lượng lớn",
+      "sản phẩm là độc quyền duy nhất",
+      "dễ dàng chuyển sang sản phẩm của đối thủ",
+      "chi phí chuyển đổi rất cao",
+      "có nhiều lựa chọn thay thế"
+     ],
+     "correct": [
+      0,
+      2,
+      4
+     ],
+     "explanation": "Mua nhiều, ít chi phí chuyển đổi và nhiều lựa chọn làm tăng sức mạnh khách hàng."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Các hình thức nào thể hiện trách nhiệm xã hội của doanh nghiệp? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Che giấu thông tin sản phẩm lỗi",
+      "Đối xử công bằng với người lao động",
+      "Chỉ quan tâm lợi nhuận ngắn hạn",
+      "Cung cấp sản phẩm an toàn cho người tiêu dùng",
+      "Bảo vệ môi trường trong sản xuất"
+     ],
+     "correct": [
+      1,
+      3,
+      4
+     ],
+     "explanation": "CSR gồm bảo vệ môi trường, đối xử công bằng và sản phẩm an toàn."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Doanh nghiệp có thể kiểm soát hoàn toàn các yếu tố của môi trường vĩ mô.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Môi trường vĩ mô nằm ngoài tầm kiểm soát; doanh nghiệp chỉ thích ứng."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Phân tích môi trường kinh doanh giúp doanh nghiệp nhận diện cơ hội và thách thức.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Phân tích môi trường là cơ sở để xác định cơ hội, thách thức trong SWOT."
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "topic": "Động viên nhân viên",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Động viên (motivation) trong tổ chức được hiểu là:",
+     "options": [
+      "việc trả lương đúng hạn",
+      "việc giám sát nhân viên chặt chẽ",
+      "việc tuyển dụng nhân sự mới",
+      "quá trình thúc đẩy, định hướng và duy trì hành vi nhằm đạt mục tiêu"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Động viên là lực thúc đẩy cá nhân nỗ lực hướng tới mục tiêu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo tháp nhu cầu của Maslow, nhu cầu nào nằm ở bậc thấp nhất?",
+     "options": [
+      "Nhu cầu an toàn",
+      "Nhu cầu sinh lý",
+      "Nhu cầu xã hội",
+      "Nhu cầu được tôn trọng"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Thứ tự: sinh lý, an toàn, xã hội, tôn trọng, tự thể hiện."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo Maslow, nhu cầu cao nhất trong tháp là:",
+     "options": [
+      "nhu cầu an toàn",
+      "nhu cầu xã hội",
+      "nhu cầu tự thể hiện (tự hoàn thiện)",
+      "nhu cầu sinh lý"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Tự thể hiện là bậc cao nhất, được thỏa mãn sau các nhu cầu thấp hơn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Việc nhân viên mong muốn được đồng nghiệp tôn trọng, công nhận thành tích thuộc nhu cầu nào của Maslow?",
+     "options": [
+      "Nhu cầu được tôn trọng",
+      "Nhu cầu sinh lý",
+      "Nhu cầu an toàn",
+      "Nhu cầu tự thể hiện"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Được công nhận, địa vị là nhu cầu được tôn trọng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong thuyết hai yếu tố của Herzberg, yếu tố nào là yếu tố động viên (motivators)?",
+     "options": [
+      "Lương bổng và điều kiện làm việc",
+      "Chính sách công ty",
+      "Quan hệ với cấp trên (khi không tốt)",
+      "Sự thành đạt, sự công nhận, bản thân công việc"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Yếu tố động viên liên quan nội dung công việc; yếu tố duy trì liên quan môi trường làm việc."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo Herzberg, lương thấp và điều kiện làm việc kém chủ yếu gây ra:",
+     "options": [
+      "sự hài lòng sâu sắc",
+      "sự bất mãn (không hài lòng), còn cải thiện chúng chưa chắc tạo động lực",
+      "sự gắn bó lâu dài",
+      "sự sáng tạo cao"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Yếu tố duy trì chỉ ngăn bất mãn, không tạo động lực mạnh."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuyết kỳ vọng (Expectancy theory) của Victor Vroom cho rằng động lực phụ thuộc vào:",
+     "options": [
+      "chỉ vào mức lương cố định",
+      "chỉ vào thâm niên",
+      "kỳ vọng về nỗ lực dẫn đến kết quả, kết quả dẫn đến phần thưởng và giá trị phần thưởng",
+      "chỉ vào sự giám sát của cấp trên"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Vroom: Động lực = kỳ vọng x phương tiện x giá trị phần thưởng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuyết công bằng (Equity theory) của Adams cho rằng nhân viên so sánh:",
+     "options": [
+      "tỷ lệ đóng góp và phần thưởng của mình với của người khác",
+      "lương của mình với lương tối thiểu",
+      "tuổi của mình với tuổi của đồng nghiệp",
+      "giờ làm việc với giờ nghỉ"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Nhân viên so sánh tỷ lệ đầu vào/kết quả với người tham chiếu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuyết X của McGregor cho rằng con người:",
+     "options": [
+      "thích tự chủ và sáng tạo",
+      "chủ động nhận trách nhiệm",
+      "không cần phần thưởng",
+      "vốn lười biếng, cần bị kiểm soát và ép buộc"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Thuyết X mang quan điểm tiêu cực về bản chất người lao động."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuyết Y của McGregor giả định nhân viên:",
+     "options": [
+      "luôn trốn tránh trách nhiệm",
+      "có thể tự giác, chủ động và nhận trách nhiệm nếu điều kiện thuận lợi",
+      "chỉ làm việc vì sợ bị phạt",
+      "không có khả năng sáng tạo"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Thuyết Y có quan điểm tích cực về con người."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuyết ERG của Alderfer gộp nhu cầu thành ba nhóm:",
+     "options": [
+      "thành đạt, quyền lực, liên kết",
+      "sinh lý, an toàn, tự thể hiện",
+      "tồn tại, quan hệ, phát triển",
+      "duy trì, động viên, trung hòa"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "ERG = Existence, Relatedness, Growth."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuyết nhu cầu của McClelland gồm ba nhu cầu:",
+     "options": [
+      "thành tựu, quyền lực, liên kết",
+      "sinh lý, an toàn, xã hội",
+      "tồn tại, quan hệ, phát triển",
+      "kỳ vọng, phương tiện, giá trị"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "McClelland nêu nhu cầu thành tựu (nAch), quyền lực (nPow), liên kết (nAff)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một nhân viên được giao dự án thử thách, quyền tự quyết cách làm và được ghi nhận công khai khi hoàn thành. Việc này chủ yếu thuộc yếu tố nào theo Herzberg?",
+     "options": [
+      "yếu tố duy trì",
+      "yếu tố bất mãn",
+      "yếu tố trung hòa",
+      "yếu tố động viên"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Thử thách, tự chủ và ghi nhận là yếu tố động viên."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo thuyết tăng cường (Skinner), để tăng tần suất một hành vi mong muốn, nhà quản trị nên:",
+     "options": [
+      "phạt tất cả nhân viên như nhau",
+      "khen thưởng ngay sau hành vi đó (tăng cường dương)",
+      "bỏ qua hành vi đó",
+      "chỉ phạt hành vi xấu mà không khen"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Tăng cường dương là thưởng sau hành vi để hành vi được lặp lại."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những yếu tố nào là yếu tố duy trì theo Herzberg? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Điều kiện làm việc",
+      "Cơ hội thăng tiến và phát triển",
+      "Chính sách và quản lý của công ty",
+      "Lương bổng",
+      "Sự công nhận thành tích"
+     ],
+     "correct": [
+      0,
+      2,
+      3
+     ],
+     "explanation": "Lương, điều kiện, chính sách là duy trì; công nhận, thăng tiến là động viên."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Các nhu cầu nào thuộc nhóm nhu cầu bậc thấp trong tháp Maslow? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Nhu cầu được tôn trọng",
+      "Nhu cầu sinh lý",
+      "Nhu cầu tự thể hiện",
+      "Nhu cầu an toàn",
+      "Nhu cầu xã hội"
+     ],
+     "correct": [
+      1,
+      3
+     ],
+     "explanation": "Nhu cầu sinh lý và an toàn là hai bậc thấp nhất."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những biện pháp nào có thể giúp động viên nhân viên một cách hiệu quả? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Cắt giảm mọi quyền tự chủ",
+      "Ghi nhận và khen thưởng kịp thời",
+      "Chỉ dùng hình phạt",
+      "Tạo cơ hội đào tạo, thăng tiến",
+      "Thiết kế lại công việc để tăng tính thử thách"
+     ],
+     "correct": [
+      1,
+      3,
+      4
+     ],
+     "explanation": "Thử thách, khen thưởng và phát triển nghề nghiệp đều tạo động lực."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Theo Maslow, một nhu cầu đã được thỏa mãn vẫn là động lực mạnh nhất của hành vi.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Maslow cho rằng nhu cầu đã được thỏa mãn không còn là động lực chính."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Mục tiêu cụ thể và có thử thách, kèm phản hồi, thường thúc đẩy nỗ lực tốt hơn mục tiêu mơ hồ.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Thuyết đặt mục tiêu của Locke cho thấy mục tiêu cụ thể, thử thách giúp tăng kết quả."
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "topic": "Quản trị nhóm và truyền thông",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nhóm (group) khác tập hợp ngẫu nhiên ở chỗ các thành viên:",
+     "options": [
+      "chỉ ở cùng một địa điểm",
+      "tương tác với nhau và cùng hướng tới mục tiêu chung",
+      "không có mục tiêu chung",
+      "không phụ thuộc lẫn nhau"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Nhóm có tương tác, phụ thuộc lẫn nhau và mục tiêu chung."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo mô hình của Tuckman, thứ tự năm giai đoạn phát triển của nhóm là:",
+     "options": [
+      "hình thành, chuẩn hóa, xung đột, thực hiện, chia tay",
+      "xung đột, hình thành, thực hiện, chuẩn hóa, chia tay",
+      "hình thành, xung đột, chuẩn hóa, thực hiện, chia tay",
+      "chuẩn hóa, hình thành, thực hiện, xung đột, chia tay"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Forming, Storming, Norming, Performing, Adjourning."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Ở giai đoạn \"Storming\" của nhóm, hiện tượng điển hình là:",
+     "options": [
+      "xung đột về vai trò, quyền lực và cách làm việc",
+      "mọi thành viên hoàn toàn đồng thuận",
+      "nhóm đạt hiệu suất cao nhất",
+      "nhóm giải tán"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Giai đoạn xung đột xuất hiện bất đồng giữa các thành viên."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hiện tượng \"ăn theo\" (social loafing) là:",
+     "options": [
+      "xu hướng làm việc quá sức",
+      "sự đồng thuận tuyệt đối trong nhóm",
+      "việc trao đổi thông tin hai chiều",
+      "xu hướng một số thành viên nỗ lực ít hơn khi làm việc nhóm so với khi làm một mình"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Social loafing là giảm nỗ lực cá nhân khi trách nhiệm được chia sẻ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "\"Tư duy tập thể\" (groupthink) là hiện tượng:",
+     "options": [
+      "nhóm tranh luận gay gắt mọi vấn đề",
+      "nhóm đề cao sự đồng thuận đến mức bỏ qua việc đánh giá các phương án khác",
+      "các thành viên làm việc độc lập",
+      "nhóm tìm nhiều phương án phản biện"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Groupthink làm giảm chất lượng quyết định vì áp lực đồng thuận."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Truyền thông (giao tiếp) trong tổ chức là quá trình:",
+     "options": [
+      "chỉ gửi thông tin một chiều",
+      "chỉ in tài liệu nội bộ",
+      "truyền đạt và tiếp nhận thông tin, ý tưởng giữa các bên để cùng hiểu",
+      "chỉ họp giao ban hàng tuần"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Giao tiếp hiệu quả đòi hỏi người nhận hiểu đúng ý người gửi."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong quá trình truyền thông, việc chuyển ý tưởng của người gửi thành lời nói hoặc chữ viết gọi là:",
+     "options": [
+      "mã hóa",
+      "giải mã",
+      "phản hồi",
+      "nhiễu"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Mã hóa là chuyển ý tưởng thành ký hiệu để truyền đi; giải mã là phía người nhận."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Việc bỏ sót phản hồi thường dẫn đến:",
+     "options": [
+      "thông điệp luôn được hiểu đúng",
+      "tăng tốc độ truyền thông",
+      "loại bỏ nhiễu hoàn toàn",
+      "người gửi không biết thông điệp có được hiểu đúng hay không"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Phản hồi giúp kiểm tra sự hiểu đúng của thông điệp."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Rào cản nào sau đây thuộc rào cản truyền thông do \"nhiễu\" (noise)?",
+     "options": [
+      "thông điệp được truyền đạt rõ ràng",
+      "tiếng ồn xung quanh làm gián đoạn cuộc nói chuyện",
+      "kênh truyền thông phù hợp",
+      "người nhận chủ động lắng nghe"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Nhiễu là yếu tố làm sai lệch hoặc cản trở thông điệp."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Kênh truyền thông nào giàu thông tin (rich) nhất?",
+     "options": [
+      "thư thông báo chung",
+      "báo cáo số liệu in sẵn",
+      "trao đổi trực tiếp mặt đối mặt",
+      "bản tin nội bộ gửi đại trà"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Mặt đối mặt có nhiều tín hiệu phi ngôn từ và phản hồi tức thì."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lắng nghe tích cực (active listening) bao gồm hành vi nào?",
+     "options": [
+      "tập trung, đặt câu hỏi làm rõ và diễn đạt lại ý người nói",
+      "ngắt lời để đưa ra ý kiến của mình",
+      "vừa nghe vừa xử lý email",
+      "chỉ chờ đến lượt nói"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Lắng nghe tích cực là hiểu đúng ý người nói."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thông tin truyền từ nhân viên cấp dưới lên quản lý cấp trên thuộc luồng truyền thông:",
+     "options": [
+      "hướng xuống",
+      "ngang",
+      "phi chính thức",
+      "hướng lên"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Báo cáo, đề xuất là luồng thông tin hướng lên."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tin đồn trong công ty lan nhanh qua mạng lưới quan hệ cá nhân thuộc kênh truyền thông:",
+     "options": [
+      "chính thức hướng xuống",
+      "phi chính thức",
+      "chính thức hướng lên",
+      "chính thức theo chiều ngang"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Tin đồn lan qua kênh phi chính thức, không theo sơ đồ tổ chức."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những yếu tố nào là rào cản của truyền thông hiệu quả? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Quá tải thông tin",
+      "Định kiến cá nhân",
+      "Phản hồi kịp thời",
+      "Khác biệt về ngôn ngữ và văn hóa",
+      "Thông điệp rõ ràng, súc tích"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Định kiến, khác biệt văn hóa và quá tải thông tin cản trở giao tiếp."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những đặc điểm nào góp phần làm nhóm làm việc hiệu quả? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Mỗi người một mục tiêu riêng",
+      "Sự tin tưởng giữa các thành viên",
+      "Mục tiêu chung rõ ràng",
+      "Không có người điều phối",
+      "Vai trò thành viên được phân công rõ"
+     ],
+     "correct": [
+      1,
+      2,
+      4
+     ],
+     "explanation": "Mục tiêu chung, vai trò rõ ràng và niềm tin tạo nên nhóm hiệu quả."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những phát biểu nào đúng về nhóm so với làm việc cá nhân? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Nhóm có thể kết hợp nhiều kỹ năng khác nhau",
+      "Nhóm luôn ra quyết định nhanh hơn cá nhân",
+      "Nhóm không bao giờ có xung đột",
+      "Nhóm có nguy cơ xuất hiện hiện tượng ăn theo"
+     ],
+     "correct": [
+      0,
+      3
+     ],
+     "explanation": "Nhóm đa dạng kỹ năng nhưng cũng có rủi ro như ăn theo."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Thông điệp được gửi đi đúng đồng nghĩa với việc người nhận hiểu đúng.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Giải mã, nhiễu và định kiến có thể khiến người nhận hiểu khác ý người gửi."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Một nhóm đa dạng về kỹ năng có thể đưa ra nhiều giải pháp sáng tạo hơn.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Sự đa dạng cung cấp nhiều góc nhìn cho việc giải quyết vấn đề."
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "topic": "Văn hóa doanh nghiệp và quản trị sự thay đổi",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Văn hóa tổ chức (văn hóa doanh nghiệp) là:",
+     "options": [
+      "bộ quy trình kế toán của công ty",
+      "sơ đồ phân công nhiệm vụ",
+      "hệ thống giá trị, niềm tin và chuẩn mực chung được các thành viên chia sẻ",
+      "kế hoạch kinh doanh hàng năm"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Văn hóa tổ chức là giá trị, niềm tin, chuẩn mực định hướng hành vi."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo Edgar Schein, văn hóa tổ chức có ba cấp độ. Cấp độ nào nằm sâu nhất, khó nhận thấy nhất?",
+     "options": [
+      "các giả định ngầm định cơ bản",
+      "các giá trị được tuyên bố",
+      "các biểu tượng và nghi lễ bên ngoài",
+      "logo và trang phục"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Giả định cơ bản là tầng sâu nhất, thường vô thức."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đồng phục, logo, kiến trúc văn phòng thuộc cấp độ nào của văn hóa theo Schein?",
+     "options": [
+      "các giá trị tuyên bố",
+      "các giả định ngầm định",
+      "các chính sách tài chính",
+      "các yếu tố hữu hình (artifacts)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Artifacts là phần dễ quan sát nhất của văn hóa."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Giá trị cốt lõi của công ty thường được thể hiện qua:",
+     "options": [
+      "chỉ qua bảng lương",
+      "sứ mệnh, tuyên ngôn giá trị và hành vi thực tế của lãnh đạo",
+      "chỉ qua số lượng nhân viên",
+      "chỉ qua màu sắc văn phòng"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Giá trị cốt lõi thể hiện qua cam kết và hành vi nhất quán."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một công ty khuyến khích thử nghiệm, chấp nhận rủi ro và đổi mới liên tục. Văn hóa này thiên về:",
+     "options": [
+      "ổn định và tuân thủ quy trình",
+      "kiểm soát nghiêm ngặt từng bước",
+      "đổi mới và chấp nhận rủi ro",
+      "tránh mọi thay đổi"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Văn hóa đổi mới khuyến khích sáng tạo và chấp nhận rủi ro."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Văn hóa mạnh thường có đặc điểm:",
+     "options": [
+      "các giá trị cốt lõi được chấp nhận rộng rãi và chia sẻ sâu sắc",
+      "chỉ có ban lãnh đạo hiểu giá trị",
+      "giá trị thường xuyên mâu thuẫn nhau",
+      "không ảnh hưởng đến hành vi nhân viên"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Văn hóa mạnh có sự đồng thuận cao về giá trị và ảnh hưởng mạnh đến hành vi."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cách phổ biến để lãnh đạo duy trì và củng cố văn hóa tổ chức là:",
+     "options": [
+      "chỉ ban hành văn bản mà không thực hiện",
+      "không khen thưởng ai",
+      "thay đổi giá trị mỗi tuần",
+      "làm gương, khen thưởng hành vi phù hợp và tuyển chọn người phù hợp"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Hành vi mẫu mực, khen thưởng và tuyển chọn củng cố văn hóa."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Quản trị sự thay đổi (change management) là:",
+     "options": [
+      "việc ngăn mọi thay đổi trong tổ chức",
+      "quá trình lập kế hoạch, dẫn dắt và hỗ trợ con người thích ứng với thay đổi",
+      "việc thay đổi nhân sự mỗi tháng",
+      "việc chỉ thay đổi logo công ty"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Quản trị thay đổi là chuyển tổ chức từ trạng thái hiện tại sang trạng thái mong muốn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mô hình thay đổi ba bước của Kurt Lewin gồm:",
+     "options": [
+      "lập kế hoạch, thực hiện, kiểm tra",
+      "hình thành, xung đột, chuẩn hóa",
+      "làm tan băng, thay đổi, đóng băng lại",
+      "nhận thức, mong muốn, năng lực"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Lewin: Unfreeze, Change, Refreeze."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bước \"làm tan băng\" (unfreeze) trong mô hình Lewin nhằm:",
+     "options": [
+      "tạo nhận thức về sự cần thiết của thay đổi và giảm kháng cự",
+      "củng cố cách làm mới thành thói quen",
+      "thực hiện toàn bộ thay đổi ngay",
+      "chấm dứt dự án"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Unfreeze chuẩn bị cho thay đổi bằng việc chỉ ra nhu cầu và giảm lực cản."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lý do thường gặp khiến nhân viên kháng cự thay đổi là:",
+     "options": [
+      "được thông báo đầy đủ và sớm",
+      "được tham gia vào quá trình thay đổi",
+      "được đào tạo kỹ năng mới",
+      "sợ mất việc, sợ điều chưa biết và thói quen cũ"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Sợ rủi ro, bất định và thói quen là nguồn kháng cự phổ biến."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Biện pháp nào giúp giảm kháng cự thay đổi hiệu quả nhất?",
+     "options": [
+      "giữ bí mật kế hoạch đến phút chót",
+      "truyền thông rõ ràng và cho nhân viên tham gia vào quá trình thay đổi",
+      "ép buộc mọi người làm theo",
+      "không giải thích lý do"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Giao tiếp và tham gia giúp nhân viên hiểu và ủng hộ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Khi công ty áp dụng phần mềm quản lý mới mà nhân viên phản đối vì sợ không dùng được, giải pháp phù hợp là:",
+     "options": [
+      "sa thải những người phản đối",
+      "bỏ phần mềm ngay lập tức",
+      "tổ chức đào tạo, hướng dẫn và hỗ trợ trong giai đoạn đầu",
+      "giữ nguyên mà không hỗ trợ"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Đào tạo và hỗ trợ giải quyết nỗi lo thiếu năng lực."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những yếu tố nào thường thúc đẩy tổ chức phải thay đổi? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Tiến bộ công nghệ",
+      "Lịch nghỉ lễ cố định hàng năm",
+      "Thay đổi nhu cầu khách hàng",
+      "Màu sắc bàn làm việc",
+      "Áp lực cạnh tranh"
+     ],
+     "correct": [
+      0,
+      2,
+      4
+     ],
+     "explanation": "Công nghệ, khách hàng và cạnh tranh là các động lực thay đổi."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Các yếu tố nào góp phần hình thành văn hóa doanh nghiệp? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Lịch sử và truyền thống của tổ chức",
+      "Giá trị của người sáng lập",
+      "Màu của bao bì mỗi sản phẩm",
+      "Phong cách lãnh đạo",
+      "Mức giá cổ phiếu trong ngày"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Người sáng lập, lãnh đạo và lịch sử định hình văn hóa."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Các biện pháp nào giúp vượt qua kháng cự thay đổi? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Giáo dục và truyền thông",
+      "Che giấu thông tin",
+      "Tạo sự tham gia của nhân viên",
+      "Đe dọa kỷ luật mọi người",
+      "Hỗ trợ và cam kết của lãnh đạo"
+     ],
+     "correct": [
+      0,
+      2,
+      4
+     ],
+     "explanation": "Giáo dục, tham gia và hỗ trợ giúp giảm kháng cự."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Văn hóa tổ chức có thể ảnh hưởng đến hành vi của nhân viên ngay cả khi không có quy định bằng văn bản.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Văn hóa tạo ra chuẩn mực ngầm định điều chỉnh hành vi."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Sau khi thay đổi, tổ chức không cần củng cố vì cách làm mới sẽ tự duy trì.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Giai đoạn đóng băng lại cần củng cố để cách làm mới thành thói quen."
+    }
+   ]
+  }
+ ]
+}

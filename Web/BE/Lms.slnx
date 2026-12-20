@@ -3,4 +3,5 @@
   <Project Path="Lms.Application/Lms.Application.csproj" />
   <Project Path="Lms.Domain/Lms.Domain.csproj" />
   <Project Path="Lms.Infrastructure/Lms.Infrastructure.csproj" />
+  <Project Path="Lms.Tests/Lms.Tests.csproj" />
 </Solution>

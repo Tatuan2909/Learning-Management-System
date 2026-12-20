@@ -255,6 +255,7 @@ export interface QuizDetail {
   title: string;
   passingScore: number;
   timeLimitMinutes: number;
+  remainingSeconds?: number | null;
   questions: QuizQuestion[];
 }
 

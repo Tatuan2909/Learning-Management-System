@@ -14,4 +14,10 @@ public class FinalGrade
     public string? LetterGrade { get; set; } // "A+", "A", "B+", "B", "C+", "C", "D+", "D", "F"
     public bool IsPassed { get; set; } = false;
     public DateTime? FinalizedAt { get; set; }
+    public Guid? GradedBy { get; set; }
+    public User? GradedByUser { get; set; }
+    /// <summary>Bảng điểm đã khóa: giảng viên không sửa được, chỉ admin mở khóa hoặc phúc khảo cập nhật.</summary>
+    public bool IsLocked { get; set; }
+    public DateTime? LockedAt { get; set; }
+    public Guid? LockedBy { get; set; }
 }

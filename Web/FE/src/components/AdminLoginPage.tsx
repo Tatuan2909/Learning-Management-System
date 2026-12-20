@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ShieldCheck, Lock, Mail, Eye, EyeOff, AlertCircle, ArrowLeft, Wrench, ShieldAlert } from 'lucide-react';
+import { ShieldCheck, Lock, Mail, Eye, EyeOff, AlertCircle, ArrowLeft, Wrench } from 'lucide-react';
 import { AuthUser } from '../types';
 import api from '../api/axios';
 
@@ -70,82 +70,68 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onBackToUserLo
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden font-sans">
-      {/* Background Security Glow Orbs */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none"></div>
-
+    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden font-sans">
       <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10 px-4">
-        {/* Back Button */}
-        <button
-          onClick={onBackToUserLogin}
-          className="mb-6 inline-flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-white transition-colors px-3 py-1.5 rounded-lg hover:bg-slate-900 border border-transparent hover:border-slate-800"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Quay lại Cổng Giảng viên & Sinh viên</span>
-        </button>
-
         <div className="flex justify-center">
-          <div className="p-3.5 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-2xl shadow-xl shadow-blue-500/20 ring-1 ring-white/20">
-            <ShieldCheck className="w-10 h-10 text-white" />
+          <div className="p-2.5 bg-blue-600 rounded-xl">
+            <ShieldCheck className="w-7 h-7 text-white" strokeWidth={1.5} />
           </div>
         </div>
-        <h2 className="mt-4 text-center text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-          Cổng Quản trị Hệ thống LMS
+        <h2 className="mt-4 text-center text-2xl font-semibold text-slate-900">
+          Hệ thống LMS
         </h2>
-        <p className="mt-1 text-center text-xs sm:text-sm text-slate-400 font-medium">
-          Dành riêng cho Quản trị viên (Admin Portal)
+        <p className="mt-1 text-center text-xs sm:text-sm text-slate-500 font-medium">
+          Cổng đăng nhập Quản trị viên
         </p>
-
-        {/* Maintenance Notice for Admin */}
-        {isMaintenance && (
-          <div className="mt-4 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-start gap-3">
-            <Wrench className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
-            <div>
-              <strong className="block font-bold text-amber-200">Chế độ Bảo trì: ĐANG BẬT</strong>
-              <p className="text-[11px] text-amber-300/90 mt-0.5 leading-relaxed">
-                Người dùng thông thường bị chặn đăng nhập. Quản trị viên đăng nhập tại đây để thao tác và quản lý hệ thống.
-              </p>
-            </div>
-          </div>
-        )}
       </div>
 
-      <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-md relative z-10 px-4">
-        <div className="bg-slate-900/90 backdrop-blur-xl border border-slate-800 py-8 px-6 shadow-2xl shadow-black/80 rounded-3xl sm:px-10">
+      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10 px-4">
+        <div className="bg-white border border-slate-200/80 py-8 px-6 shadow-sm rounded-2xl sm:px-10">
+          {isMaintenance && (
+            <div className="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3 text-amber-800 text-xs">
+              <Wrench className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" strokeWidth={1.5} />
+              <div>
+                <strong className="block font-medium text-amber-900">Hệ thống đang bảo trì</strong>
+                <p className="mt-0.5 leading-relaxed">
+                  Giảng viên và sinh viên tạm thời không đăng nhập được. Quản trị viên vẫn đăng nhập tại đây để quản lý hệ thống.
+                </p>
+              </div>
+            </div>
+          )}
+
           {error && (
-            <div className="mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-start gap-3 text-rose-300 text-xs font-semibold">
-              <ShieldAlert className="w-5 h-5 text-rose-400 flex-shrink-0 mt-0.5" />
+            <div className="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 flex items-start gap-3 text-rose-700 text-xs font-semibold">
+              <AlertCircle className="w-5 h-5 text-rose-600 flex-shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
           <form className="space-y-5" onSubmit={handleSubmit}>
             <div>
-              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
-                Tài khoản Quản trị viên
+              <label className="block text-xs font-medium text-slate-700 mb-2">
+                Tên đăng nhập
               </label>
               <div className="relative rounded-xl shadow-2xs">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                   <Mail className="h-5 w-5" />
                 </div>
                 <input
                   type="text"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin"
-                  className="block w-full pl-11 pr-4 py-3 bg-slate-950/70 border border-slate-800 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                  placeholder="Tài khoản quản trị"
+                  className="block w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-colors"
                   autoFocus
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
-                Mật khẩu Quản trị viên
+              <label className="block text-xs font-medium text-slate-700 mb-2">
+                Mật khẩu
               </label>
               <div className="relative rounded-xl shadow-2xs">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                   <Lock className="h-5 w-5" />
                 </div>
                 <input
@@ -153,44 +139,43 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onBackToUserLo
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="block w-full pl-11 pr-11 py-3 bg-slate-950/70 border border-slate-800 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                  className="block w-full pl-11 pr-11 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 hover:text-slate-300 transition-colors"
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 transition-colors"
                 >
                   {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
             </div>
 
-            <div className="pt-2">
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full py-3.5 px-4 rounded-xl shadow-lg shadow-blue-600/30 text-sm font-extrabold text-white bg-blue-600 hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 focus:ring-blue-500 transition-all disabled:opacity-50 flex justify-center items-center gap-2"
-              >
-                {loading ? (
-                  <>
-                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    <span>Đang xác thực bảo mật...</span>
-                  </>
-                ) : (
-                  <>
-                    <ShieldCheck className="w-4 h-4" />
-                    <span>Đăng nhập Cổng Quản trị</span>
-                  </>
-                )}
-              </button>
-            </div>
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full py-3.5 px-4 border border-transparent rounded-xl shadow-sm text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors disabled:opacity-50 flex justify-center items-center gap-2"
+            >
+              {loading ? (
+                <>
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                  <span>Đang xác thực...</span>
+                </>
+              ) : (
+                <span>Đăng nhập vào hệ thống</span>
+              )}
+            </button>
           </form>
 
-          {/* Security Information Footer */}
-          <div className="mt-6 pt-5 border-t border-slate-800/80 text-center">
-            <p className="text-[11px] text-slate-500 leading-relaxed">
-              Cổng quản trị được bảo vệ bởi phiên làm việc mã hóa JWT và nhật ký an ninh hệ thống.
-            </p>
+          <div className="mt-6 pt-5 border-t border-slate-100 text-center">
+            <button
+              type="button"
+              onClick={onBackToUserLogin}
+              className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-blue-600 font-medium transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Đăng nhập Giảng viên & Sinh viên</span>
+            </button>
           </div>
         </div>
       </div>

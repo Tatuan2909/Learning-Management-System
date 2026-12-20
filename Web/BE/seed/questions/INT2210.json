@@ -1,0 +1,2169 @@
+{
+ "code": "INT2210",
+ "weeks": [
+  {
+   "week": 1,
+   "topic": "Độ phức tạp thuật toán",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Độ phức tạp thời gian trong trường hợp xấu nhất của tìm kiếm tuần tự trên mảng n phần tử là:",
+     "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n log n)"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Phải duyệt qua toàn bộ n phần tử khi khóa ở cuối hoặc không tồn tại."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tìm kiếm nhị phân trên mảng đã sắp xếp gồm n phần tử có độ phức tạp thời gian trong trường hợp xấu nhất là:",
+     "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(log n)",
+      "O(1)"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Mỗi bước loại bỏ một nửa miền tìm kiếm nên cần khoảng log2 n bước."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đoạn mã sau có độ phức tạp thời gian là:\nfor i = 1 to n:\n    for j = 1 to n:\n        s = s + 1",
+     "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(2^n)",
+      "O(n^2)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Vòng lặp lồng nhau mỗi vòng n lần nên thân lặp chạy n·n lần."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đoạn mã sau có độ phức tạp thời gian là:\ni = 1\nwhile i < n:\n    i = i * 2",
+     "options": [
+      "O(log n)",
+      "O(n)",
+      "O(sqrt(n))",
+      "O(n log n)"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "i nhân đôi mỗi bước nên chỉ cần khoảng log2 n lần lặp để đạt n."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Ký hiệu Big-O (O) dùng để mô tả:",
+     "options": [
+      "Cận dưới tiệm cận của tốc độ tăng của hàm",
+      "Cận trên tiệm cận của tốc độ tăng của hàm",
+      "Tốc độ tăng chính xác (cận chặt cả hai phía) của hàm",
+      "Thời gian chạy thực tế tính bằng giây"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Big-O cho biết hàm không tăng nhanh hơn một hằng số nhân của g(n) khi n đủ lớn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thứ tự đúng của các hàm theo tốc độ tăng dần khi n lớn là:",
+     "options": [
+      "n, log n, n log n, n^2, 2^n",
+      "log n, n, n^2, n log n, 2^n",
+      "log n, n, n log n, n^2, 2^n",
+      "log n, n log n, n, n^2, 2^n"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Ta có log n < n < n log n < n^2 < 2^n khi n đủ lớn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hàm f(n) = 3n^2 + 5n + 7 thuộc lớp chặt (Theta) nào sau đây?",
+     "options": [
+      "Θ(n)",
+      "Θ(n^3)",
+      "Θ(2^n)",
+      "Θ(n^2)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Số hạng bậc cao nhất n^2 quyết định tốc độ tăng, hằng số 3 bị bỏ qua."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hệ thức đệ quy T(n) = 2T(n/2) + n (như trong sắp xếp trộn) cho T(n) bằng:",
+     "options": [
+      "O(n log n)",
+      "O(n)",
+      "O(n^2)",
+      "O(log n)"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Có log2 n mức đệ quy, mỗi mức tốn tổng cộng n phép toán."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Độ phức tạp không gian (space complexity) của một thuật toán là:",
+     "options": [
+      "Số dòng lệnh trong mã nguồn của thuật toán",
+      "Lượng bộ nhớ mà thuật toán cần theo kích thước đầu vào",
+      "Tổng thời gian thuật toán chiếm CPU",
+      "Dung lượng ổ đĩa để lưu chương trình đã biên dịch"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Độ phức tạp không gian đo bộ nhớ sử dụng như một hàm của kích thước đầu vào."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một thuật toán có thời gian chạy tỉ lệ với n^2 mất 1 giây khi n = 1000. Khi n = 3000, thời gian chạy xấp xỉ:",
+     "options": [
+      "3 giây",
+      "6 giây",
+      "9 giây",
+      "27 giây"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "n tăng gấp 3 thì n^2 tăng gấp 9 lần nên thời gian xấp xỉ 9 giây."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hàm Fibonacci đệ quy trực tiếp fib(n) = fib(n-1) + fib(n-2) (không ghi nhớ kết quả) có độ phức tạp thời gian cận trên là:",
+     "options": [
+      "O(n)",
+      "O(n^2)",
+      "O(log n)",
+      "O(2^n)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Mỗi lời gọi sinh hai lời gọi con nên số lời gọi tăng theo hàm mũ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một vòng lặp duy nhất tính tổng n phần tử của mảng bằng một biến tích lũy có độ phức tạp không gian bổ sung là:",
+     "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n^2)"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Chỉ cần một vài biến phụ, không phụ thuộc n."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong trường hợp tốt nhất, tìm kiếm tuần tự một khóa trong mảng n phần tử có độ phức tạp:",
+     "options": [
+      "O(n)",
+      "O(1)",
+      "O(log n)",
+      "O(n log n)"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Nếu khóa nằm ở phần tử đầu tiên thì chỉ cần một phép so sánh."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Biểu thức n + n log n + 5 có thể rút gọn theo ký hiệu Big-O thành:",
+     "options": [
+      "O(n)",
+      "O(n^2)",
+      "O(n log n)",
+      "O(log n)"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Số hạng n log n tăng nhanh nhất, các số hạng thấp hơn và hằng số bị bỏ."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những phát biểu nào sau đây về ký hiệu Big-O là đúng?",
+     "options": [
+      "f(n) = O(g(n)) nghĩa là tồn tại các hằng số c, n0 sao cho f(n) ≤ c·g(n) với mọi n ≥ n0",
+      "O(5n) và O(n) biểu diễn cùng một lớp độ phức tạp",
+      "Thuật toán O(n) luôn chạy nhanh hơn thuật toán O(n^2) với mọi kích thước đầu vào",
+      "Nếu f(n) = O(n) thì cũng có f(n) = O(n^2)"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Big-O là cận trên và bỏ hằng số; một cận trên chặt hơn vẫn là cận trên yếu hơn đúng, còn O(n) chỉ nhanh hơn khi n đủ lớn."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những thuật toán nào sau đây có độ phức tạp thời gian trường hợp xấu nhất là O(log n)?",
+     "options": [
+      "Tìm kiếm nhị phân trên mảng đã sắp xếp",
+      "Duyệt toàn bộ mảng để tìm giá trị lớn nhất",
+      "Tìm kiếm trên cây nhị phân tìm kiếm cân bằng",
+      "Tìm kiếm tuần tự trong danh sách"
+     ],
+     "correct": [
+      0,
+      2
+     ],
+     "explanation": "Hai cách đầu loại bỏ một nửa không gian tìm kiếm ở mỗi bước, còn hai cách kia cần O(n)."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những hàm nào sau đây tăng nhanh hơn mọi hàm đa thức (siêu đa thức)?",
+     "options": [
+      "2^n",
+      "n!",
+      "n^3",
+      "n log n",
+      "3^n"
+     ],
+     "correct": [
+      0,
+      1,
+      4
+     ],
+     "explanation": "Hàm mũ và giai thừa vượt mọi đa thức, còn n^3 và n log n là đa thức hoặc bị chặn bởi đa thức."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Độ phức tạp thời gian trung bình của một thuật toán luôn bằng độ phức tạp trong trường hợp xấu nhất.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Hai độ phức tạp này thường khác nhau, ví dụ quick sort trung bình O(n log n) nhưng xấu nhất O(n^2)."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "O(100n) và O(n) biểu diễn cùng một lớp độ phức tạp.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Hằng số nhân bị bỏ qua trong ký hiệu Big-O."
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "topic": "Danh sách liên kết, ngăn xếp, hàng đợi",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Ngăn xếp (stack) hoạt động theo nguyên tắc nào?",
+     "options": [
+      "FIFO (vào trước ra trước)",
+      "Ra theo thứ tự ưu tiên của khóa",
+      "LIFO (vào sau ra trước)",
+      "Ra theo thứ tự ngẫu nhiên"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Phần tử được thêm vào sau cùng sẽ được lấy ra đầu tiên."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thao tác thêm một phần tử vào cuối hàng đợi (queue) thường được gọi là:",
+     "options": [
+      "dequeue",
+      "pop",
+      "peek",
+      "enqueue"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "enqueue đưa phần tử vào cuối hàng đợi, còn dequeue lấy phần tử ở đầu ra."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thêm một nút vào đầu danh sách liên kết đơn đã có con trỏ head có độ phức tạp thời gian là:",
+     "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n^2)"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Chỉ cần tạo nút mới, trỏ next tới head cũ và cập nhật head."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Xóa nút cuối cùng của danh sách liên kết đơn có n nút, chỉ có con trỏ head (không có con trỏ tail), tốn thời gian:",
+     "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n log n)"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Phải duyệt từ head để tìm nút ngay trước nút cuối."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Truy cập phần tử ở vị trí thứ k trong danh sách liên kết đơn có n nút, trường hợp xấu nhất, có độ phức tạp:",
+     "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n^2)"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Danh sách liên kết không hỗ trợ truy cập ngẫu nhiên, phải đi qua từng nút từ đầu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Ưu điểm chính của danh sách liên kết so với mảng là:",
+     "options": [
+      "Truy cập phần tử theo chỉ số trong thời gian O(1)",
+      "Tốn ít bộ nhớ hơn vì không phải lưu con trỏ",
+      "Các phần tử nằm liên tiếp trong bộ nhớ nên tận dụng bộ nhớ đệm tốt hơn",
+      "Chèn hoặc xóa tại vị trí đã có con trỏ mà không phải dịch chuyển các phần tử khác"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Chỉ cần đổi vài con trỏ nên chèn hoặc xóa tại vị trí đã biết là O(1)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thực hiện lần lượt trên ngăn xếp rỗng: push(1), push(2), push(3), pop(), push(4), pop(). Phần tử ở đỉnh ngăn xếp sau cùng là:",
+     "options": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Sau các thao tác, 3 và 4 đã bị lấy ra, ngăn xếp còn 1, 2 với 2 ở đỉnh."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thực hiện lần lượt trên hàng đợi rỗng: enqueue(A), enqueue(B), enqueue(C), dequeue(), enqueue(D), dequeue(). Phần tử ở đầu hàng đợi sau cùng là:",
+     "options": [
+      "A",
+      "C",
+      "B",
+      "D"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "A và B đã bị lấy ra theo FIFO, hàng đợi còn C, D với C ở đầu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Giá trị của biểu thức hậu tố (postfix) 5 3 + 2 * là:",
+     "options": [
+      "11",
+      "25",
+      "16",
+      "30"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "(5 + 3) * 2 = 16."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Để kiểm tra một chuỗi chứa các dấu ngoặc ()[]{} có cân bằng hay không, cấu trúc dữ liệu thích hợp nhất là:",
+     "options": [
+      "Hàng đợi",
+      "Cây nhị phân tìm kiếm",
+      "Bảng băm",
+      "Ngăn xếp"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Dấu ngoặc mở được đẩy vào ngăn xếp và phải khớp với dấu đóng gần nhất theo LIFO."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hàng đợi vòng (circular queue) cài đặt bằng mảng kích thước N. Sau khi thêm một phần tử, chỉ số rear mới được tính là:",
+     "options": [
+      "(rear + 1) mod N",
+      "rear + 1",
+      "(rear - 1) mod N",
+      "(2 * rear) mod N"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Phép lấy dư cho phép quay vòng về đầu mảng khi rear chạm cuối."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cho con trỏ p tới một nút bất kỳ (không phải đầu hay cuối) của danh sách liên kết đôi, xóa nút p có độ phức tạp thời gian:",
+     "options": [
+      "O(n)",
+      "O(1)",
+      "O(log n)",
+      "O(n^2)"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Nhờ con trỏ prev và next, chỉ cần nối lại hai nút lân cận mà không cần duyệt."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đảo ngược một danh sách liên kết đơn có n nút bằng cách lặp (đổi hướng từng con trỏ next) cần bộ nhớ phụ:",
+     "options": [
+      "O(n)",
+      "O(log n)",
+      "O(1)",
+      "O(n^2)"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Chỉ cần ba con trỏ phụ: previous, current và next."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Ứng dụng điển hình của hàng đợi là:",
+     "options": [
+      "Chức năng hoàn tác (undo) trong trình soạn thảo",
+      "Quản lý các lời gọi hàm đệ quy",
+      "Tính giá trị biểu thức hậu tố",
+      "Xếp hàng các công việc in ấn theo thứ tự đến trước được phục vụ trước"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Hàng đợi phục vụ theo FIFO, còn ba phương án kia dùng ngăn xếp."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Với ngăn xếp cài đặt bằng danh sách liên kết đơn (đỉnh ngăn xếp là head), những thao tác nào có độ phức tạp O(1)?",
+     "options": [
+      "push",
+      "pop",
+      "peek (xem phần tử đỉnh)",
+      "Tìm phần tử có giá trị x",
+      "In toàn bộ các phần tử"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Ba thao tác đầu chỉ tác động tới nút head, còn tìm kiếm và in cần duyệt O(n)."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những phát biểu nào sau đây về mảng và danh sách liên kết là đúng?",
+     "options": [
+      "Mảng cho phép truy cập phần tử theo chỉ số trong O(1)",
+      "Danh sách liên kết cần thêm bộ nhớ để lưu con trỏ ở mỗi nút",
+      "Chèn vào giữa mảng không cần dịch chuyển phần tử nào",
+      "Danh sách liên kết đơn cho phép duyệt ngược dễ dàng như danh sách liên kết đôi"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "Mảng truy cập ngẫu nhiên nhanh; danh sách liên kết tốn con trỏ, còn chèn giữa mảng phải dịch phần tử và danh sách đơn không có con trỏ prev."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những bài toán nào sau đây thường được giải bằng ngăn xếp?",
+     "options": [
+      "Đảo ngược một chuỗi ký tự",
+      "Duyệt đồ thị theo chiều rộng",
+      "Tính giá trị biểu thức hậu tố",
+      "Mô phỏng hàng chờ phục vụ khách hàng",
+      "Duyệt theo chiều sâu không dùng đệ quy"
+     ],
+     "correct": [
+      0,
+      2,
+      4
+     ],
+     "explanation": "Ba bài toán này cần LIFO, còn duyệt chiều rộng và hàng chờ dùng hàng đợi."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Trong danh sách liên kết vòng đơn, con trỏ next của nút cuối trỏ về nút đầu.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Đó chính là đặc điểm tạo nên tính chất vòng của danh sách."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Thao tác dequeue trên hàng đợi lấy ra phần tử được thêm vào sau cùng.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "dequeue lấy phần tử ở đầu hàng, tức phần tử được thêm vào sớm nhất."
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "topic": "Cây nhị phân tìm kiếm",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tính chất của cây nhị phân tìm kiếm (với các khóa phân biệt) là:",
+     "options": [
+      "Khóa của mỗi nút luôn lớn hơn khóa của hai nút con",
+      "Mọi khóa ở cây con trái lớn hơn mọi khóa ở cây con phải",
+      "Cây luôn có hình dạng cân bằng hoàn hảo",
+      "Với mỗi nút, mọi khóa ở cây con trái nhỏ hơn khóa của nút và mọi khóa ở cây con phải lớn hơn khóa của nút"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Đây là định nghĩa của BST, cho phép loại một nửa cây ở mỗi bước so sánh khi cây cân bằng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Duyệt trung thứ tự (inorder) một cây nhị phân tìm kiếm cho dãy khóa:",
+     "options": [
+      "Sắp xếp tăng dần",
+      "Sắp xếp giảm dần",
+      "Theo thứ tự chèn vào cây",
+      "Theo từng mức từ gốc xuống lá"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Duyệt trái, nút, phải trên BST thăm các khóa theo thứ tự tăng dần."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "BST được xây bằng cách chèn lần lượt các khóa 50, 30, 70, 20, 40, 60, 80 vào cây rỗng. Chiều cao của cây (tính bằng số cạnh trên đường đi dài nhất từ gốc tới lá) là:",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Gốc 50, tiếp theo là 30 và 70, cuối cùng là bốn lá nên đường dài nhất có 2 cạnh."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Chèn lần lượt các khóa 10, 20, 30, 40, 50 vào BST rỗng. Khi tìm khóa 50, số nút phải so sánh (kể cả nút chứa 50) là:",
+     "options": [
+      "2",
+      "3",
+      "5",
+      "4"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Cây suy biến thành một chuỗi nghiêng phải nên phải đi qua cả 5 nút."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Khi xóa một nút có hai con trong BST, cách làm thông thường là:",
+     "options": [
+      "Xóa nút cùng toàn bộ cây con của nó",
+      "Thay nút bằng con trái rồi bỏ cây con phải",
+      "Thay nút bằng nút gốc của cây",
+      "Thay khóa của nút bằng khóa của nút kế thừa trung thứ tự (nhỏ nhất ở cây con phải) rồi xóa nút kế thừa đó"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Nút kế thừa giữ nguyên tính chất BST và có nhiều nhất một con nên dễ xóa."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Để tìm khóa nhỏ nhất trong một BST không rỗng, ta:",
+     "options": [
+      "Đi sang con trái liên tục cho đến khi gặp nút không có con trái",
+      "Đi sang con phải liên tục cho đến nút lá",
+      "Lấy khóa ở nút gốc",
+      "Duyệt tiền thứ tự và lấy nút cuối cùng"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Mọi khóa ở cây con trái đều nhỏ hơn nên nút cực trái chứa khóa nhỏ nhất."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "BST được xây bằng cách chèn lần lượt các khóa 50, 30, 70, 20, 40, 60, 80 vào cây rỗng. Kết quả duyệt tiền thứ tự (preorder: nút, trái, phải) của cây là:",
+     "options": [
+      "20 30 40 50 60 70 80",
+      "50 30 20 40 70 60 80",
+      "20 40 30 60 80 70 50",
+      "50 30 70 20 40 60 80"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Thăm gốc trước rồi lần lượt cây con trái và cây con phải theo cùng quy tắc."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một cây nhị phân có gốc 4; con trái của 4 là 2 (có hai con 1 và 3); con phải của 4 là 6 (có hai con 5 và 7). Kết quả duyệt hậu thứ tự (postorder) là:",
+     "options": [
+      "4 2 1 3 6 5 7",
+      "1 2 3 4 5 6 7",
+      "1 3 2 5 7 6 4",
+      "4 2 6 1 3 5 7"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Hậu thứ tự thăm cây con trái, cây con phải rồi mới đến nút."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Chiều cao nhỏ nhất có thể có của một cây nhị phân tìm kiếm n nút xấp xỉ bằng:",
+     "options": [
+      "n/2",
+      "sqrt(n)",
+      "n",
+      "log2 n"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Cây gần đầy có số nút nhân đôi theo từng mức nên chiều cao khoảng log2 n."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một cây nhị phân có chiều cao 3 (gốc ở mức 0) có tối đa bao nhiêu nút?",
+     "options": [
+      "15",
+      "7",
+      "8",
+      "16"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Tối đa 1 + 2 + 4 + 8 = 15 nút (tức 2^4 - 1)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "BST được xây bằng cách chèn lần lượt các khóa 50, 30, 70, 20, 40, 60, 80 vào cây rỗng. Khi tìm khóa 60, dãy các nút được so sánh là:",
+     "options": [
+      "50, 30, 60",
+      "50, 70, 60",
+      "50, 70, 80, 60",
+      "50, 30, 40, 60"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "60 > 50 nên sang phải tới 70; 60 < 70 nên sang trái tới 60."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "BST được xây bằng cách chèn lần lượt các khóa 50, 30, 70, 20, 40, 60, 80 vào cây rỗng. Nút kế thừa trung thứ tự (inorder successor) của nút 50 là:",
+     "options": [
+      "70",
+      "40",
+      "60",
+      "80"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Đó là khóa nhỏ nhất ở cây con phải của 50, tức nút cực trái của cây gốc 70."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cây AVL khác BST thông thường ở điểm nào?",
+     "options": [
+      "Mỗi nút có đúng hai con",
+      "Khóa ở cây con trái luôn lớn hơn khóa ở nút cha",
+      "Không cho phép xóa nút",
+      "Tự cân bằng sao cho với mỗi nút, chiều cao hai cây con chênh lệch không quá 1"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Việc cân bằng bằng phép quay giữ chiều cao O(log n)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cho đoạn mã:\nNode* find(Node* t, int x) {\n    while (t != NULL && t->key != x)\n        t = (x < t->key) ? t->left : t->right;\n    return t;\n}\nHàm này trả về:",
+     "options": [
+      "Con trỏ tới nút chứa khóa x, hoặc NULL nếu x không có trong cây",
+      "Con trỏ tới nút cha của nút chứa x",
+      "Luôn trả về nút gốc của cây",
+      "Nút chứa khóa nhỏ nhất trong cây"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Vòng lặp đi xuống theo so sánh khóa và dừng khi gặp x hoặc gặp NULL."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những phát biểu nào sau đây về việc xóa nút trong BST là đúng?",
+     "options": [
+      "Xóa nút lá chỉ cần gỡ nút đó khỏi cây",
+      "Xóa nút có một con có thể thay nút đó bằng con duy nhất của nó",
+      "Xóa nút có hai con luôn có thể thực hiện bằng cách thay nó trực tiếp bằng con trái",
+      "Sau khi xóa, chiều cao của cây không bao giờ thay đổi"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "Hai trường hợp đầu đúng; nút hai con cần nút kế thừa/tiền nhiệm và chiều cao có thể giảm."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Với BST được xây từ các khóa có thứ tự chèn ngẫu nhiên, những thao tác nào có độ phức tạp trung bình O(log n)?",
+     "options": [
+      "Tìm kiếm một khóa",
+      "Chèn một khóa",
+      "Xóa một khóa",
+      "Duyệt toàn bộ cây",
+      "In các khóa theo thứ tự tăng dần"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Ba thao tác đầu đi theo một đường từ gốc xuống nên tốn thời gian tỉ lệ chiều cao; hai thao tác sau cần thăm cả n nút."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những phát biểu nào sau đây về BST là đúng?",
+     "options": [
+      "Khóa nhỏ nhất nằm ở nút cực trái",
+      "Khóa lớn nhất nằm ở nút cực phải",
+      "Nút chứa khóa lớn nhất luôn là nút lá",
+      "Nút gốc luôn chứa khóa trung vị của tập khóa"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "Nút cực phải không có con phải nhưng có thể có con trái, và gốc phụ thuộc thứ tự chèn."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Duyệt trung thứ tự một cây nhị phân tìm kiếm có các khóa phân biệt luôn cho dãy khóa tăng dần.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Theo tính chất BST, trái nhỏ hơn nút và nút nhỏ hơn phải."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Mọi cây nhị phân tìm kiếm có n nút đều có chiều cao O(log n).",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Nếu chèn khóa đã sắp xếp, cây suy biến thành chuỗi có chiều cao n - 1."
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "topic": "Đồ thị và tìm đường đi",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Duyệt đồ thị theo chiều rộng (BFS) sử dụng cấu trúc dữ liệu nào để lưu các đỉnh chờ thăm?",
+     "options": [
+      "Hàng đợi (queue)",
+      "Ngăn xếp (stack)",
+      "Cây nhị phân tìm kiếm",
+      "Bảng băm"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "BFS thăm các đỉnh theo từng lớp khoảng cách nên cần FIFO."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Duyệt đồ thị theo chiều sâu (DFS) thường được cài đặt bằng:",
+     "options": [
+      "Hàng đợi",
+      "Ngăn xếp tường minh hoặc đệ quy",
+      "Hàng đợi ưu tiên",
+      "Mảng đã sắp xếp"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "DFS đi sâu rồi quay lui, tương ứng với LIFO của ngăn xếp (hoặc ngăn xếp lời gọi hàm)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Độ phức tạp thời gian của BFS trên đồ thị có V đỉnh, E cạnh biểu diễn bằng danh sách kề là:",
+     "options": [
+      "O(V)",
+      "O(V^2)",
+      "O(V + E)",
+      "O(E^2)"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Mỗi đỉnh vào hàng đợi một lần và mỗi cạnh được xét một hoặc hai lần."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bộ nhớ cần thiết để biểu diễn đồ thị có V đỉnh bằng ma trận kề là:",
+     "options": [
+      "O(V)",
+      "O(V + E)",
+      "O(E)",
+      "O(V^2)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Ma trận kề có V hàng và V cột bất kể số cạnh."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Với đồ thị thưa (số cạnh E rất nhỏ so với V^2), biểu diễn tiết kiệm bộ nhớ hơn là:",
+     "options": [
+      "Danh sách kề",
+      "Ma trận kề",
+      "Ma trận trọng số đầy đủ",
+      "Bảng V x V các chuỗi bit"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Danh sách kề chỉ lưu các cạnh thực sự có nên tốn O(V + E)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đồ thị vô hướng có 7 cạnh. Tổng bậc của tất cả các đỉnh bằng:",
+     "options": [
+      "7",
+      "14",
+      "21",
+      "49"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Mỗi cạnh đóng góp 2 vào tổng bậc nên tổng bậc là 2E = 14."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuật toán nào sau đây đảm bảo tìm được đường đi có ít cạnh nhất từ đỉnh nguồn trong đồ thị vô hướng không trọng số?",
+     "options": [
+      "DFS",
+      "Sắp xếp topo",
+      "BFS",
+      "Thuật toán Prim"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "BFS thăm đỉnh theo thứ tự tăng dần số cạnh từ nguồn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuật toán Dijkstra không còn đảm bảo đúng khi đồ thị có:",
+     "options": [
+      "Chu trình",
+      "Cạnh song song",
+      "Đỉnh có bậc bằng 0",
+      "Cạnh với trọng số âm"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Dijkstra giả định khi một đỉnh đã được chốt thì không thể có đường ngắn hơn, điều này sai với trọng số âm."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Dijkstra cài đặt bằng hàng đợi ưu tiên dạng heap nhị phân trên đồ thị danh sách kề có độ phức tạp:",
+     "options": [
+      "O((V + E) log V)",
+      "O(V + E)",
+      "O(V · E)",
+      "O(V^3)"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Mỗi cạnh có thể gây một thao tác heap O(log V) và mỗi đỉnh được lấy ra một lần."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đồ thị có hướng, có trọng số với các cạnh: A→B (4), A→C (1), C→B (2), B→D (1), C→D (5). Độ dài đường đi ngắn nhất từ A đến D là:",
+     "options": [
+      "5",
+      "4",
+      "6",
+      "7"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Đường A→C→B→D có độ dài 1 + 2 + 1 = 4, ngắn hơn A→B→D (5) và A→C→D (6)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Sắp xếp topo (topological sort) chỉ áp dụng được cho:",
+     "options": [
+      "Mọi đồ thị vô hướng liên thông",
+      "Đồ thị đầy đủ",
+      "Đồ thị có hướng không có chu trình (DAG)",
+      "Đồ thị có hướng bất kỳ"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Nếu có chu trình thì không thể xếp các đỉnh sao cho mọi cạnh đi từ trước ra sau."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đồ thị vô hướng có các cạnh 1-2, 1-3, 2-4, 3-4. Duyệt DFS bắt đầu từ đỉnh 1, ưu tiên thăm đỉnh kề có số nhỏ hơn trước, thứ tự thăm các đỉnh là:",
+     "options": [
+      "1, 2, 3, 4",
+      "1, 3, 2, 4",
+      "1, 3, 4, 2",
+      "1, 2, 4, 3"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Từ 1 sang 2, từ 2 sang 4, từ 4 sang 3 (3 chưa thăm) rồi quay lui."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuật toán nào sau đây dùng để tìm cây khung nhỏ nhất của đồ thị vô hướng có trọng số?",
+     "options": [
+      "Kruskal",
+      "Dijkstra",
+      "Floyd-Warshall",
+      "Duyệt BFS"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Kruskal chọn dần các cạnh nhẹ nhất không tạo chu trình để dựng cây khung nhỏ nhất."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đồ thị vô hướng liên thông có n đỉnh cần có ít nhất bao nhiêu cạnh?",
+     "options": [
+      "n",
+      "n - 1",
+      "n/2",
+      "n(n - 1)/2"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Cây khung có n - 1 cạnh là cấu trúc liên thông tối thiểu."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Với đồ thị có trọng số không âm, những cách nào sau đây tìm được đường đi ngắn nhất giữa mọi cặp đỉnh?",
+     "options": [
+      "Thuật toán Floyd-Warshall",
+      "Chạy Dijkstra lần lượt từ mỗi đỉnh nguồn",
+      "Chạy một lần BFS từ một đỉnh",
+      "Thuật toán Kruskal"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "Hai cách đầu cho khoảng cách tối ưu giữa mọi cặp; BFS một lần chỉ cho nguồn đơn không trọng số, Kruskal tìm cây khung."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những phát biểu nào sau đây về biểu diễn ma trận kề là đúng?",
+     "options": [
+      "Kiểm tra có cạnh giữa hai đỉnh cho trước tốn O(1)",
+      "Bộ nhớ cần dùng là O(V^2)",
+      "Liệt kê các đỉnh kề của một đỉnh u tốn O(deg(u)) bất kể V",
+      "Ma trận kề của đồ thị vô hướng là ma trận đối xứng"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Liệt kê đỉnh kề phải quét cả hàng của ma trận nên tốn O(V), không phải O(deg(u))."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những ứng dụng nào sau đây của DFS là đúng?",
+     "options": [
+      "Phát hiện chu trình trong đồ thị",
+      "Sắp xếp topo trên DAG",
+      "Tìm đường đi có ít cạnh nhất trong đồ thị không trọng số",
+      "Tìm các thành phần liên thông",
+      "Tìm cây khung nhỏ nhất của đồ thị có trọng số"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "DFS dùng được cho ba ứng dụng đầu; đường đi ít cạnh nhất cần BFS và cây khung nhỏ nhất cần Kruskal hoặc Prim."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Thuật toán Dijkstra luôn cho kết quả đúng với đồ thị có cạnh trọng số âm miễn là không có chu trình âm.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Dijkstra có thể chốt sai khoảng cách khi có cạnh âm; trường hợp này cần Bellman-Ford."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Cây (tree) là đồ thị vô hướng liên thông và không chứa chu trình.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Đây là một định nghĩa chuẩn của cây trong lý thuyết đồ thị."
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "topic": "Các giải thuật sắp xếp",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Độ phức tạp thời gian trong trường hợp xấu nhất của sắp xếp nổi bọt (bubble sort) là:",
+     "options": [
+      "O(n)",
+      "O(n^2)",
+      "O(n log n)",
+      "O(log n)"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Cần tới khoảng n lượt, mỗi lượt so sánh O(n) cặp."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Sắp xếp trộn (merge sort) có độ phức tạp thời gian trong mọi trường hợp là:",
+     "options": [
+      "O(n)",
+      "O(n^2)",
+      "O(n log n)",
+      "O(log n)"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Luôn chia đôi mảng (log n mức) và trộn tốn O(n) mỗi mức."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trường hợp xấu nhất của sắp xếp nhanh (quick sort) xảy ra khi:",
+     "options": [
+      "Mảng có tất cả phần tử khác nhau",
+      "Mảng có độ dài là lũy thừa của 2",
+      "Pivot luôn là phần tử ở giữa đoạn",
+      "Pivot luôn là phần tử nhỏ nhất hoặc lớn nhất của đoạn đang xét, khiến phân hoạch rất lệch"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Phân hoạch lệch cho n mức đệ quy, tổng thời gian O(n^2)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Sắp xếp chèn (insertion sort) trên mảng đã được sắp xếp sẵn có độ phức tạp:",
+     "options": [
+      "O(n)",
+      "O(n^2)",
+      "O(n log n)",
+      "O(1)"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Mỗi phần tử chỉ so sánh một lần với phần tử đứng trước nên không có dịch chuyển."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một thuật toán sắp xếp ổn định (stable) có đặc điểm:",
+     "options": [
+      "Luôn chạy trong thời gian O(n log n)",
+      "Giữ nguyên thứ tự tương đối ban đầu của các phần tử có khóa bằng nhau",
+      "Không cần bộ nhớ phụ",
+      "Không thay đổi mảng đầu vào"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Đó chính là định nghĩa của tính ổn định."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuật toán nào sau đây (cài đặt chuẩn) là ổn định?",
+     "options": [
+      "Sắp xếp nhanh (quick sort)",
+      "Sắp xếp vun đống (heap sort)",
+      "Sắp xếp trộn (merge sort)",
+      "Sắp xếp chọn (selection sort)"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Khi trộn, ưu tiên phần tử của nửa trái nếu khóa bằng nhau thì thứ tự được giữ nguyên."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Chạy một lượt đầu tiên của sắp xếp chọn (selection sort) tăng dần trên mảng [64, 25, 12, 22, 11] cho kết quả:",
+     "options": [
+      "[11, 12, 22, 25, 64]",
+      "[25, 64, 12, 22, 11]",
+      "[12, 25, 64, 22, 11]",
+      "[11, 25, 12, 22, 64]"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Tìm phần tử nhỏ nhất 11 rồi hoán vị với phần tử đầu 64."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Sắp xếp chèn tăng dần trên mảng [5, 2, 4, 6, 1, 3]. Sau khi đã chèn xong 3 phần tử đầu tiên vào phần đã sắp xếp, mảng là:",
+     "options": [
+      "[2, 4, 5, 6, 1, 3]",
+      "[2, 5, 4, 6, 1, 3]",
+      "[1, 2, 4, 5, 6, 3]",
+      "[2, 4, 5, 1, 3, 6]"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Chèn 2 trước 5, rồi chèn 4 vào giữa 2 và 5; hai phần tử cuối chưa xét."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Sau đúng một lượt của sắp xếp nổi bọt (so sánh và hoán vị các cặp kề nhau từ trái sang phải) tăng dần trên mảng [5, 1, 4, 2], mảng là:",
+     "options": [
+      "[1, 2, 4, 5]",
+      "[1, 4, 2, 5]",
+      "[1, 5, 4, 2]",
+      "[2, 1, 4, 5]"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Phần tử lớn nhất 5 được đẩy dần về cuối: [1,5,4,2], [1,4,5,2], [1,4,2,5]."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Sắp xếp đếm (counting sort) n số nguyên có giá trị trong khoảng từ 0 đến k có độ phức tạp thời gian:",
+     "options": [
+      "O(n log n)",
+      "O(n^2)",
+      "O(n + k)",
+      "O(k log n)"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Cần một lượt đếm n phần tử và một lượt duyệt mảng đếm kích thước k + 1."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cận dưới thời gian trường hợp xấu nhất của mọi thuật toán sắp xếp dựa trên phép so sánh là:",
+     "options": [
+      "Ω(n)",
+      "Ω(n^2)",
+      "Ω(log n)",
+      "Ω(n log n)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Cây quyết định có n! lá nên chiều cao ít nhất log2(n!) cỡ n log n."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Sắp xếp trộn cài đặt thông thường trên mảng n phần tử cần bộ nhớ phụ:",
+     "options": [
+      "O(n)",
+      "O(1)",
+      "O(log n)",
+      "O(n^2)"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Cần mảng tạm để trộn hai nửa đã sắp xếp."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một thuật toán sắp xếp có số bước ước lượng bằng n·log2 n. Với n = 1024, số bước xấp xỉ:",
+     "options": [
+      "1024",
+      "10240",
+      "5120",
+      "1048576"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "log2 1024 = 10 nên n·log2 n = 1024 · 10 = 10240."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Chọn pivot ngẫu nhiên trong sắp xếp nhanh nhằm mục đích:",
+     "options": [
+      "Làm thuật toán trở nên ổn định",
+      "Giảm bộ nhớ phụ xuống O(1)",
+      "Giảm khả năng gặp trường hợp xấu nhất O(n^2) với một dữ liệu đầu vào cụ thể",
+      "Đảm bảo thời gian luôn là O(n)"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Với pivot ngẫu nhiên, thời gian kỳ vọng là O(n log n) với mọi đầu vào."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những thuật toán nào sau đây có độ phức tạp thời gian trường hợp xấu nhất là O(n log n)?",
+     "options": [
+      "Sắp xếp trộn (merge sort)",
+      "Sắp xếp vun đống (heap sort)",
+      "Sắp xếp nhanh (quick sort)",
+      "Sắp xếp chèn (insertion sort)"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "Quick sort xấu nhất O(n^2) và insertion sort xấu nhất O(n^2)."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những thuật toán nào sau đây sắp xếp tại chỗ (không cần mảng phụ kích thước O(n))?",
+     "options": [
+      "Sắp xếp vun đống",
+      "Sắp xếp nhanh",
+      "Sắp xếp chèn",
+      "Sắp xếp trộn trên mảng",
+      "Sắp xếp đếm"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Ba thuật toán đầu hoán đổi ngay trong mảng; sắp xếp trộn trên mảng và sắp xếp đếm cần mảng phụ."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những phát biểu nào sau đây là đúng?",
+     "options": [
+      "Sắp xếp chèn hiệu quả với mảng gần như đã sắp xếp",
+      "Sắp xếp chọn thực hiện O(n) phép hoán vị",
+      "Sắp xếp nổi bọt luôn chạy O(n) với mọi mảng",
+      "Sắp xếp trộn có trường hợp tốt nhất O(n)"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "Chèn gần như tuyến tính khi gần có thứ tự; chọn chỉ hoán vị tối đa n - 1 lần; hai phát biểu còn lại sai."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Mọi thuật toán sắp xếp dựa trên so sánh đều cần ít nhất Ω(n log n) phép so sánh trong trường hợp xấu nhất.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Đây là kết quả của cận dưới cây quyết định."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Sắp xếp đếm (counting sort) là thuật toán sắp xếp dựa trên phép so sánh giữa các phần tử.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Nó dùng giá trị khóa làm chỉ số của mảng đếm, không so sánh các phần tử với nhau."
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "topic": "Bảng băm",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong bảng băm được thiết kế tốt, độ phức tạp thời gian trung bình của thao tác tìm kiếm, chèn và xóa là:",
+     "options": [
+      "O(log n)",
+      "O(n)",
+      "O(1)",
+      "O(n log n)"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Hàm băm cho phép tính trực tiếp vị trí của khóa nên trung bình chỉ tốn thời gian hằng số."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Xung đột (collision) trong bảng băm là hiện tượng:",
+     "options": [
+      "Một khóa được băm ra hai chỉ số khác nhau",
+      "Bảng băm đã đầy hoàn toàn",
+      "Hàm băm trả về giá trị âm",
+      "Hai khóa khác nhau được hàm băm ánh xạ về cùng một chỉ số"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Vì số khóa có thể lớn hơn số ô nên khác khóa vẫn có thể trùng chỉ số."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong phương pháp nối chuỗi (separate chaining), mỗi ô của bảng băm chứa:",
+     "options": [
+      "Một danh sách liên kết các khóa có cùng giá trị băm",
+      "Đúng một khóa duy nhất",
+      "Chỉ số của ô trống kế tiếp",
+      "Một bản sao toàn bộ bảng băm"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Các khóa xung đột được nối vào danh sách của ô tương ứng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong dò tuyến tính (linear probing), khi ô h(k) bị chiếm, vị trí thử ở lần thứ i là:",
+     "options": [
+      "(h(k) + i^2) mod m",
+      "(h(k) + i) mod m",
+      "(h(k) · i) mod m",
+      "(h(k) - 2i) mod m"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Dò tuyến tính thử lần lượt các ô liền kề, có quay vòng bằng phép mod m."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bảng băm có m = 100 ô chứa n = 50 khóa. Hệ số tải (load factor) bằng:",
+     "options": [
+      "2",
+      "0,05",
+      "0,5",
+      "5"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Hệ số tải α = n / m = 50 / 100 = 0,5."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Với hàm băm h(k) = k mod 7, khóa 15 được băm vào ô có chỉ số:",
+     "options": [
+      "0",
+      "2",
+      "3",
+      "1"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "15 = 2·7 + 1 nên 15 mod 7 = 1."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bảng băm m = 7 dùng h(k) = k mod 7 và dò tuyến tính. Chèn lần lượt các khóa 10, 17, 24. Khóa 24 nằm ở ô chỉ số:",
+     "options": [
+      "5",
+      "3",
+      "4",
+      "6"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Cả ba khóa đều băm về ô 3; 10 vào ô 3, 17 vào ô 4, 24 vào ô 5."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bảng băm nối chuỗi m = 5 dùng h(k) = k mod 5. Chèn các khóa 5, 15, 25, 7, 12. Danh sách ở ô 0 chứa bao nhiêu khóa?",
+     "options": [
+      "1",
+      "3",
+      "2",
+      "4"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Các khóa 5, 15, 25 đều chia hết cho 5 nên cùng vào ô 0."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hiện tượng gom cụm sơ cấp (primary clustering) là nhược điểm chủ yếu của:",
+     "options": [
+      "Nối chuỗi (separate chaining)",
+      "Băm kép (double hashing)",
+      "Dò tuyến tính (linear probing)",
+      "Cây nhị phân tìm kiếm"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Các ô bị chiếm liên tiếp tạo thành cụm ngày càng dài, làm tăng thời gian dò."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Khi xóa một khóa trong bảng băm địa chỉ mở, không nên đơn giản đặt ô đó thành rỗng vì:",
+     "options": [
+      "Sẽ làm hệ số tải tăng lên",
+      "Hàm băm sẽ bị thay đổi",
+      "Bộ nhớ của ô đó không thể giải phóng",
+      "Có thể làm đứt chuỗi dò, khiến các khóa phía sau trở nên không tìm được"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Do vậy thường đánh dấu ô là đã xóa (tombstone) để việc tìm kiếm tiếp tục dò qua."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tính chất nào sau đây bắt buộc đối với một hàm băm?",
+     "options": [
+      "Cùng một khóa luôn cho cùng một giá trị băm",
+      "Hai khóa khác nhau luôn cho giá trị băm khác nhau",
+      "Giá trị băm tăng theo giá trị khóa",
+      "Từ giá trị băm có thể suy ngược duy nhất ra khóa"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Nếu không xác định thì không thể tìm lại khóa đã chèn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Với phương pháp chia h(k) = k mod m, nên chọn kích thước bảng m như thế nào để phân phối khóa tốt?",
+     "options": [
+      "Một lũy thừa của 2",
+      "Một số nguyên tố không gần lũy thừa của 2",
+      "Một số chẵn bất kỳ",
+      "Một số có nhiều ước số"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Số nguyên tố giảm thiểu việc các khóa có cùng quy luật bị dồn vào ít ô."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nếu cả n khóa bị băm vào cùng một ô và bảng dùng nối chuỗi, thời gian tìm kiếm trong trường hợp xấu nhất là:",
+     "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n^2)"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Khi đó bảng suy biến thành một danh sách liên kết dài n phần tử."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Khi hệ số tải vượt ngưỡng cho phép, bảng băm thường được xử lý bằng cách:",
+     "options": [
+      "Xóa bớt các khóa cũ nhất",
+      "Chuyển hàm băm thành hàm hằng",
+      "Sắp xếp các khóa theo thứ tự tăng dần",
+      "Tạo bảng lớn hơn và băm lại (rehash) toàn bộ các khóa"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Tăng kích thước bảng làm hệ số tải giảm, giữ hiệu năng gần O(1)."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những kỹ thuật nào sau đây thuộc nhóm địa chỉ mở (open addressing)?",
+     "options": [
+      "Dò tuyến tính (linear probing)",
+      "Dò bậc hai (quadratic probing)",
+      "Nối chuỗi (separate chaining)",
+      "Băm kép (double hashing)",
+      "Dùng cây nhị phân tìm kiếm tại mỗi ô"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Địa chỉ mở lưu mọi khóa ngay trong bảng và dò ô trống theo một quy tắc; nối chuỗi và cây tại ô dùng cấu trúc ngoài bảng."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những phát biểu nào sau đây về hệ số tải (load factor) α là đúng?",
+     "options": [
+      "α càng lớn thì khả năng xảy ra xung đột càng cao",
+      "Với nối chuỗi, α có thể lớn hơn 1",
+      "Với địa chỉ mở, α có thể lớn hơn 1",
+      "Bảng băm hỗ trợ duyệt các khóa theo thứ tự tăng dần một cách hiệu quả"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "Địa chỉ mở chứa tối đa m khóa nên α ≤ 1; bảng băm không duy trì thứ tự khóa."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những bài toán nào sau đây bảng băm phù hợp để giải?",
+     "options": [
+      "Kiểm tra một phần tử có tồn tại trong tập hợp hay không",
+      "Đếm tần suất xuất hiện của từng từ trong văn bản",
+      "Tìm tất cả khóa nằm trong khoảng [a, b]",
+      "Tìm phần tử nhỏ nhất",
+      "Phát hiện phần tử trùng lặp trong mảng"
+     ],
+     "correct": [
+      0,
+      1,
+      4
+     ],
+     "explanation": "Ba bài toán này cần tra cứu theo khóa trung bình O(1); truy vấn khoảng và tìm min cần cấu trúc có thứ tự."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Trong bảng băm, thời gian tìm kiếm trong trường hợp xấu nhất vẫn luôn là O(1).",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Khi nhiều khóa xung đột, thời gian có thể tăng lên O(n)."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Với phương pháp nối chuỗi, bảng băm vẫn hoạt động được khi số khóa lớn hơn số ô của bảng.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Mỗi ô chứa một danh sách có độ dài tùy ý nên hệ số tải có thể lớn hơn 1."
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "topic": "Heap và hàng đợi ưu tiên",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một max-heap nhị phân là cây nhị phân thỏa mãn điều kiện nào?",
+     "options": [
+      "Là cây nhị phân tìm kiếm có khóa nút cha lớn hơn nút con trái",
+      "Mọi nút lá đều ở cùng một mức",
+      "Khóa của mỗi nút nhỏ hơn hoặc bằng khóa của các nút con",
+      "Là cây nhị phân gần đầy và khóa của mỗi nút lớn hơn hoặc bằng khóa của các nút con"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Hình dạng gần đầy cho phép lưu bằng mảng, còn tính chất heap đặt phần tử lớn nhất ở gốc."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Heap lưu trong mảng bắt đầu chỉ số từ 0. Con trái của nút ở chỉ số i nằm ở chỉ số:",
+     "options": [
+      "2i + 1",
+      "2i",
+      "2i + 2",
+      "i + 1"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Con trái ở 2i + 1 và con phải ở 2i + 2."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thao tác chèn một phần tử vào binary heap có n phần tử có độ phức tạp thời gian trong trường hợp xấu nhất:",
+     "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Phần tử mới có thể phải đổi chỗ lên tới gốc, qua O(log n) mức."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Xem phần tử lớn nhất (không lấy ra) của max-heap có độ phức tạp:",
+     "options": [
+      "O(log n)",
+      "O(n)",
+      "O(1)",
+      "O(n log n)"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Phần tử lớn nhất luôn nằm ở gốc, tức phần tử đầu tiên của mảng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Xây dựng binary heap từ mảng n phần tử bằng thuật toán build-heap (sift-down từ giữa mảng về đầu) có độ phức tạp:",
+     "options": [
+      "O(log n)",
+      "O(n log n)",
+      "O(n^2)",
+      "O(n)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Tổng chi phí sift-down theo các mức hội tụ thành O(n)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Sắp xếp vun đống (heap sort) có độ phức tạp thời gian trong mọi trường hợp là:",
+     "options": [
+      "O(n log n)",
+      "O(n)",
+      "O(n^2)",
+      "O(log n)"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Build-heap tốn O(n) rồi n lần extract mỗi lần O(log n)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cho max-heap lưu trong mảng [50, 30, 40, 10, 20]. Sau khi chèn giá trị 45, mảng là:",
+     "options": [
+      "[50, 30, 40, 10, 20, 45]",
+      "[50, 30, 45, 10, 20, 40]",
+      "[45, 50, 40, 10, 20, 30]",
+      "[50, 45, 40, 10, 20, 30]"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "45 được thêm ở cuối, lớn hơn cha 40 nên đổi chỗ; sau đó nhỏ hơn 50 nên dừng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cho max-heap lưu trong mảng [50, 30, 40, 10, 20]. Sau khi lấy ra phần tử lớn nhất (extract-max), mảng là:",
+     "options": [
+      "[30, 20, 40, 10]",
+      "[40, 30, 10, 20]",
+      "[40, 30, 20, 10]",
+      "[30, 10, 40, 20]"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Đưa 20 lên gốc rồi sift-down: đổi chỗ với con lớn hơn là 40, giữ nguyên nhánh trái."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hàng đợi ưu tiên cài đặt bằng mảng không sắp xếp thì thao tác lấy phần tử ưu tiên cao nhất (extract-max) có độ phức tạp:",
+     "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n log n)",
+      "O(n)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Phải duyệt toàn bộ mảng để tìm phần tử lớn nhất."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một binary heap có 15 nút. Chiều cao của heap (số cạnh trên đường từ gốc tới lá sâu nhất) là:",
+     "options": [
+      "3",
+      "4",
+      "7",
+      "15"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Heap 15 nút là cây đầy với các mức 1, 2, 4, 8 nút nên có chiều cao 3."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Để luôn giữ được k phần tử lớn nhất trong một luồng dữ liệu đến liên tục, cấu trúc phù hợp là:",
+     "options": [
+      "Max-heap chứa mọi phần tử đã đến",
+      "Min-heap có kích thước tối đa k",
+      "Ngăn xếp có kích thước k",
+      "Hàng đợi thường có kích thước k"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Gốc min-heap là phần tử nhỏ nhất trong k phần tử, dễ bị thay khi gặp phần tử lớn hơn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong thuật toán Dijkstra, hàng đợi ưu tiên được dùng để:",
+     "options": [
+      "Lưu danh sách mọi cạnh theo thứ tự nhập",
+      "Kiểm tra đồ thị có chu trình hay không",
+      "Chọn nhanh đỉnh chưa xử lý có khoảng cách tạm thời nhỏ nhất",
+      "Đếm số thành phần liên thông"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Mỗi bước cần lấy đỉnh có khoảng cách nhỏ nhất, đúng thao tác extract-min."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một heap nhị phân có 10 nút thì số nút lá của nó là:",
+     "options": [
+      "3",
+      "4",
+      "6",
+      "5"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Các nút ở chỉ số 5 đến 9 (đánh số từ 0) là lá, tổng cộng 5 nút."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những thao tác nào sau đây trên binary heap có độ phức tạp trường hợp xấu nhất O(log n)?",
+     "options": [
+      "Chèn một phần tử",
+      "Lấy ra phần tử có độ ưu tiên cao nhất",
+      "Xem phần tử có độ ưu tiên cao nhất",
+      "Tìm một khóa bất kỳ theo giá trị"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "Chèn và extract đi dọc một đường của cây; xem gốc là O(1) còn tìm khóa bất kỳ là O(n)."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những mảng nào sau đây (chỉ số bắt đầu từ 0) biểu diễn một max-heap hợp lệ?",
+     "options": [
+      "[9, 5, 8, 1, 3]",
+      "[9, 5, 8, 6, 3]",
+      "[10, 7, 9, 2, 4, 8]",
+      "[4, 9, 3]",
+      "[8, 8, 8, 8]"
+     ],
+     "correct": [
+      0,
+      2,
+      4
+     ],
+     "explanation": "Ba mảng này mỗi nút đều không nhỏ hơn con; mảng thứ hai có 5 < 6 và mảng thứ tư có 4 < 9."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những phát biểu nào sau đây về hàng đợi ưu tiên là đúng?",
+     "options": [
+      "Cho phép lấy ra phần tử có độ ưu tiên cao nhất một cách hiệu quả",
+      "Có thể được cài đặt bằng binary heap",
+      "Luôn lấy phần tử ra theo thứ tự FIFO",
+      "Binary heap tiêu chuẩn đảm bảo thứ tự FIFO cho các phần tử cùng độ ưu tiên"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "Hàng đợi ưu tiên không tuân theo FIFO, và heap nhị phân không ổn định với phần tử cùng độ ưu tiên."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Binary heap là cây nhị phân tìm kiếm vì khóa của nút con trái luôn nhỏ hơn nút cha và khóa của nút con phải luôn lớn hơn nút cha.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Heap chỉ ràng buộc quan hệ cha con theo một chiều, không có thứ tự giữa con trái và con phải."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Sắp xếp vun đống (heap sort) sắp xếp tại chỗ với độ phức tạp thời gian O(n log n).",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Heap được xây ngay trên mảng đầu vào nên chỉ cần O(1) bộ nhớ phụ."
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "topic": "Quy hoạch động và tham lam",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một bài toán có thể giải bằng quy hoạch động khi nó có hai tính chất nào?",
+     "options": [
+      "Các bài toán con gối nhau (overlapping subproblems) và cấu trúc con tối ưu (optimal substructure)",
+      "Dữ liệu đã được sắp xếp và các bài toán con độc lập với nhau",
+      "Chỉ có nghiệm duy nhất và dữ liệu đầu vào là số nguyên",
+      "Đồ thị liên thông và không có chu trình"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Nghiệm tối ưu xây từ nghiệm tối ưu của bài toán con, và các bài toán con lặp lại nên có thể lưu lại."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Ghi nhớ kết quả (memoization) giúp tính số Fibonacci thứ n bằng đệ quy giảm độ phức tạp thời gian từ O(2^n) xuống:",
+     "options": [
+      "O(log n)",
+      "O(n)",
+      "O(n log n)",
+      "O(n^2)"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Mỗi giá trị F(k) chỉ được tính một lần, tổng n giá trị."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Với F(0) = 0, F(1) = 1, F(n) = F(n-1) + F(n-2), giá trị F(10) bằng:",
+     "options": [
+      "34",
+      "89",
+      "55",
+      "144"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Dãy: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một cầu thang có 5 bậc, mỗi lần bước được 1 hoặc 2 bậc. Số cách lên hết cầu thang là:",
+     "options": [
+      "5",
+      "10",
+      "13",
+      "8"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "f(1) = 1, f(2) = 2, f(3) = 3, f(4) = 5, f(5) = 8 theo f(n) = f(n-1) + f(n-2)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Độ dài dãy con chung dài nhất (LCS) của hai chuỗi X = ABCBDAB và Y = BDCABA là:",
+     "options": [
+      "4",
+      "3",
+      "5",
+      "6"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Chẳng hạn BCBA là một dãy con chung dài 4 và không có dãy con chung dài hơn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bài toán cái túi 0/1 với n vật và sức chứa W giải bằng quy hoạch động bảng có thời gian:",
+     "options": [
+      "O(n log n)",
+      "O(n · W)",
+      "O(2^n)",
+      "O(W log n)"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Bảng có n hàng và W + 1 cột, mỗi ô tính trong thời gian hằng số."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong bài toán chọn hoạt động (activity selection) để chọn nhiều hoạt động không giao nhau nhất, chiến lược tham lam đúng là:",
+     "options": [
+      "Luôn chọn hoạt động bắt đầu sớm nhất",
+      "Luôn chọn hoạt động ngắn nhất",
+      "Luôn chọn hoạt động kết thúc sớm nhất trong số các hoạt động còn tương thích",
+      "Luôn chọn hoạt động bắt đầu muộn nhất"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Kết thúc sớm nhất để lại nhiều thời gian nhất cho các hoạt động còn lại."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Với hệ mệnh giá {1, 3, 4}, số đồng xu ít nhất để đổi 6 đơn vị là:",
+     "options": [
+      "1",
+      "3",
+      "4",
+      "2"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "6 = 3 + 3 dùng 2 đồng, trong khi chiến lược tham lam 4 + 1 + 1 dùng 3 đồng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Điểm khác biệt chính giữa thuật toán tham lam và quy hoạch động là:",
+     "options": [
+      "Tham lam chọn lựa chọn tốt nhất cục bộ ở mỗi bước và không quay lại, còn quy hoạch động xét và kết hợp lời giải của các bài toán con",
+      "Tham lam luôn cho nghiệm tối ưu còn quy hoạch động thì không",
+      "Quy hoạch động không dùng đến bài toán con",
+      "Tham lam luôn chậm hơn quy hoạch động"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Tham lam cần tính chất lựa chọn tham lam để đúng, còn quy hoạch động dựa vào cấu trúc con tối ưu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bài toán cái túi phân số (fractional knapsack) có các vật (giá trị, khối lượng) là (60, 10), (100, 20), (120, 30) và sức chứa 50. Tổng giá trị lớn nhất là:",
+     "options": [
+      "220",
+      "240",
+      "260",
+      "280"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Lấy hết hai vật đầu (160, khối lượng 30) và 20/30 vật thứ ba (80): 60 + 100 + 80 = 240."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Thuật toán Huffman xây cây mã hóa bằng cách lặp lại thao tác:",
+     "options": [
+      "Gộp hai cây có tần suất lớn nhất",
+      "Chia cây có tần suất lớn nhất thành hai nửa",
+      "Gộp hai cây có tần suất nhỏ nhất thành một cây mới",
+      "Sắp xếp các ký tự theo bảng chữ cái rồi gộp từng cặp"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Chiến lược tham lam này cho mã tiền tố tối ưu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Kỹ thuật ghi nhớ kết quả (memoization) là:",
+     "options": [
+      "Chuyển đệ quy thành vòng lặp bằng cách loại bỏ mọi bài toán con",
+      "Sắp xếp các bài toán con theo kích thước tăng dần mà không lưu kết quả",
+      "Chọn nghiệm tốt nhất cục bộ rồi không bao giờ thay đổi",
+      "Lưu kết quả các bài toán con đã giải trong lúc đệ quy để không tính lại"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Bảng ghi nhớ giúp mỗi bài toán con chỉ được giải một lần."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Khoảng cách chỉnh sửa (edit distance, gồm chèn, xóa, thay thế ký tự) giữa hai chuỗi kitten và sitting là:",
+     "options": [
+      "3",
+      "2",
+      "4",
+      "5"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Thay k thành s, thay e thành i, chèn g: tổng cộng 3 thao tác."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những bài toán nào sau đây thường được giải bằng quy hoạch động?",
+     "options": [
+      "Bài toán cái túi 0/1",
+      "Dãy con chung dài nhất (LCS)",
+      "Dãy con tăng dài nhất (LIS)",
+      "Tìm kiếm nhị phân trên mảng đã sắp xếp",
+      "Sắp xếp mảng bằng sắp xếp trộn"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Ba bài toán đầu có cấu trúc con tối ưu và bài toán con gối nhau; hai bài toán còn lại dùng chia để trị."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những bài toán nào sau đây thuật toán tham lam cho nghiệm tối ưu?",
+     "options": [
+      "Chọn hoạt động (activity selection)",
+      "Cái túi phân số (fractional knapsack)",
+      "Cái túi 0/1 tổng quát",
+      "Mã hóa Huffman",
+      "Đổi tiền với hệ mệnh giá bất kỳ"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Ba bài toán này thỏa tính chất lựa chọn tham lam; cái túi 0/1 và đổi tiền tổng quát thì không."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những phát biểu nào sau đây về quy hoạch động là đúng?",
+     "options": [
+      "Bài toán cần có cấu trúc con tối ưu",
+      "Memoization là cách tiếp cận từ trên xuống (top-down)",
+      "Quy hoạch động luôn cho nghiệm tối ưu với mọi bài toán",
+      "Cách tiếp cận từ dưới lên (bottom-up) bắt buộc phải dùng đệ quy"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "Memoization đệ quy từ bài toán lớn xuống; bottom-up thường dùng vòng lặp, và quy hoạch động chỉ đúng khi có cấu trúc con tối ưu."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Thuật toán tham lam đổi tiền (luôn chọn đồng mệnh giá lớn nhất có thể) luôn cho số đồng ít nhất với mọi hệ mệnh giá.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Với hệ {1, 3, 4} đổi 6 thì tham lam dùng 3 đồng trong khi tối ưu là 2 đồng."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Bài toán cái túi 0/1 có thể giải bằng quy hoạch động với thời gian O(n · W), trong đó n là số vật và W là sức chứa.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Bảng quy hoạch động có n hàng và W + 1 cột, mỗi ô tính trong thời gian hằng số."
+    }
+   ]
+  }
+ ]
+}

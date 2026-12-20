@@ -81,14 +81,14 @@ export const UpcomingDeadlinesWidget: React.FC<Props> = ({ studentId, onSelectDe
     switch (urgency) {
       case 'RED':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200">
             <span className="w-2 h-2 rounded-full bg-rose-500"></span>
             {t('under24h')}
           </span>
         );
       case 'YELLOW':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
             <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
             {t('oneToThreeDays')}
           </span>
@@ -96,7 +96,7 @@ export const UpcomingDeadlinesWidget: React.FC<Props> = ({ studentId, onSelectDe
       case 'GREEN':
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
             {t('overThreeDays')}
           </span>
@@ -113,11 +113,11 @@ export const UpcomingDeadlinesWidget: React.FC<Props> = ({ studentId, onSelectDe
             <Clock className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-extrabold text-base leading-tight text-slate-900">{t('upcomingDeadlinesTitle')}</h3>
+            <h3 className="font-semibold text-base leading-tight text-slate-900">{t('upcomingDeadlinesTitle')}</h3>
             <p className="text-xs text-slate-500 mt-0.5">{t('upcomingDeadlinesSub')}</p>
           </div>
         </div>
-        <span className="bg-slate-200/80 text-slate-700 text-xs px-3 py-1 rounded-full font-bold">
+        <span className="bg-slate-200/80 text-slate-700 text-xs px-3 py-1 rounded-full font-medium">
           {deadlines.length} {t('submissionsCount')}
         </span>
       </div>
@@ -132,7 +132,7 @@ export const UpcomingDeadlinesWidget: React.FC<Props> = ({ studentId, onSelectDe
         ) : deadlines.length === 0 ? (
           <div className="text-center py-8 text-slate-500">
             <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto mb-2" />
-            <p className="font-bold text-slate-700 text-sm">{t('noDeadlinesMsg')}</p>
+            <p className="font-medium text-slate-700 text-sm">{t('noDeadlinesMsg')}</p>
           </div>
         ) : (
           <div className="space-y-3.5">
@@ -140,7 +140,7 @@ export const UpcomingDeadlinesWidget: React.FC<Props> = ({ studentId, onSelectDe
               <div
                 key={item.id}
                 onClick={() => onSelectDeadline && onSelectDeadline(item)}
-                className={`group cursor-pointer p-4 rounded-xl border transition-all duration-150 hover:shadow-xs ${
+                className={`group cursor-pointer p-4 rounded-xl border transition-colors duration-150 hover:shadow-xs ${
                   item.urgency === 'RED'
                     ? 'border-rose-200/80 bg-rose-50/30 hover:bg-rose-50/60'
                     : item.urgency === 'YELLOW'
@@ -155,11 +155,11 @@ export const UpcomingDeadlinesWidget: React.FC<Props> = ({ studentId, onSelectDe
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 mb-1 truncate">
-                        <span className="text-[11px] font-extrabold text-blue-700 uppercase tracking-wider">{item.courseCode}</span>
+                        <span className="figure text-xs text-slate-500">{item.courseCode}</span>
                         <span className="text-slate-300">•</span>
                         <span className="text-xs text-slate-500 truncate">{item.courseTitle}</span>
                       </div>
-                      <h4 className="font-bold text-sm text-slate-800 group-hover:text-blue-600 transition-colors leading-snug">
+                      <h4 className="font-medium text-sm text-slate-800 group-hover:text-blue-600 transition-colors leading-snug">
                         {item.title}
                       </h4>
                     </div>
@@ -174,12 +174,12 @@ export const UpcomingDeadlinesWidget: React.FC<Props> = ({ studentId, onSelectDe
                   <div className="flex items-center gap-2">
                     <Clock className="w-4 h-4 text-slate-400" />
                     <span>{t('remainingTime')} </span>
-                    <strong className={`font-bold ${item.urgency === 'RED' ? 'text-rose-600' : 'text-slate-800'}`}>
+                    <strong className={`font-medium ${item.urgency === 'RED' ? 'text-rose-600' : 'text-slate-800'}`}>
                       {formatRemainingTime(item.remainingSeconds)}
                     </strong>
                   </div>
 
-                  <div className="flex items-center gap-1 font-bold text-blue-600 group-hover:translate-x-1 transition-transform">
+                  <div className="flex items-center gap-1 font-medium text-blue-600 group-hover:translate-x-1 transition-transform">
                     <span>{t('submitNow')}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </div>

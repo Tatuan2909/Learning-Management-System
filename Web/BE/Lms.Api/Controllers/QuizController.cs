@@ -74,6 +74,13 @@ public class QuizController : ControllerBase
 
         var result = await _quizService.GetQuizDetailAsync(id);
         if (result == null) return NotFound(new { message = "Không tìm thấy bài trắc nghiệm." });
+
+        // Sinh viên nhận đề => server ghi nhận thời điểm bắt đầu làm bài (chống gian lận giờ làm bài)
+        if (User.IsStudent())
+        {
+            result.RemainingSeconds = await _quizService.StartOrResumeAttemptAsync(result.QuizId, currentUserId.Value);
+        }
+
         return Ok(result);
     }
 

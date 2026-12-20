@@ -1,0 +1,36 @@
+# .NET / C# build outputs
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+
+# Node / Web / Mobile dependencies & build outputs
+node_modules/
+dist/
+.expo/
+.expo-shared/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS & Editor generated files
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+*~
+
+# File người dùng tải lên lúc chạy (bài nộp, tài liệu) - không đưa vào git.
+# Chỉ giữ lại các tài liệu mẫu mà dữ liệu seed tham chiếu.
+Web/BE/Lms.Api/wwwroot/uploads/**
+!Web/BE/Lms.Api/wwwroot/uploads/documents/
+!Web/BE/Lms.Api/wwwroot/uploads/documents/de-cuong.pdf
+!Web/BE/Lms.Api/wwwroot/uploads/documents/de-tai-btl.docx
+!Web/BE/Lms.Api/wwwroot/uploads/documents/week1.pdf
+
+# Bí mật / cấu hình máy cục bộ
+appsettings.*.local.json
+.env

@@ -157,13 +157,13 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ userId, onNa
             fetchNotifications();
           }
         }}
-        className="relative p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+        className="relative p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500/30"
         title="Thông báo"
         aria-label="Thông báo"
       >
         <Bell className="w-5 h-5" />
         {unreadCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-rose-600 text-[10px] font-extrabold text-white shadow-xs animate-pulse">
+          <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-rose-600 text-xs font-semibold text-white shadow-xs">
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
         )}
@@ -171,7 +171,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ userId, onNa
 
       {/* Floating Realtime Toast Notification */}
       {latestToast && (
-        <div className="fixed top-20 right-6 z-50 max-w-sm bg-white border border-blue-200 rounded-2xl shadow-2xl p-4 text-slate-900 animate-in fade-in slide-in-from-top-4 duration-200">
+        <div className="fixed top-20 right-6 z-50 max-w-sm bg-white border border-blue-200 rounded-2xl shadow-sm p-4 text-slate-900 animate-in fade-in slide-in-from-top-4 duration-200">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-2.5">
               <div className={`p-2 rounded-xl border ${getTypeBg(latestToast.type)}`}>
@@ -179,12 +179,12 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ userId, onNa
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 bg-blue-100 text-blue-700 rounded-md">
+                  <span className="text-xs font-semibold px-2 py-0.5 bg-blue-100 text-blue-700 rounded-md">
                     Thời gian thực
                   </span>
                   <span className="text-xs text-slate-400">Vừa xong</span>
                 </div>
-                <h4 className="font-bold text-sm text-slate-900 mt-1">{latestToast.title}</h4>
+                <h4 className="font-medium text-sm text-slate-900 mt-1">{latestToast.title}</h4>
                 <p className="text-xs text-slate-600 mt-0.5 line-clamp-2">{latestToast.message}</p>
               </div>
             </div>
@@ -200,13 +200,13 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ userId, onNa
 
       {/* Dropdown Menu */}
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-slate-200 rounded-2xl shadow-2xl z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+        <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-slate-200 rounded-2xl shadow-sm z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50/50">
             <div className="flex items-center gap-2">
-              <h3 className="font-extrabold text-sm text-slate-900">Thông báo</h3>
+              <h3 className="font-semibold text-sm text-slate-900">Thông báo</h3>
               {unreadCount > 0 && (
-                <span className="bg-blue-100 text-blue-700 text-xs px-2 py-0.5 rounded-full font-bold">
+                <span className="bg-blue-100 text-blue-700 text-xs px-2 py-0.5 rounded-full font-medium">
                   {unreadCount} mới
                 </span>
               )}
@@ -252,7 +252,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ userId, onNa
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-1">
                       <h4
-                        className={`text-xs font-bold truncate ${
+                        className={`text-xs font-medium truncate ${
                           !item.isRead ? 'text-slate-900' : 'text-slate-700'
                         }`}
                       >
@@ -263,7 +263,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ userId, onNa
                       )}
                     </div>
                     <p className="text-xs text-slate-600 line-clamp-2 mt-0.5">{item.message}</p>
-                    <div className="flex items-center gap-1 text-[10px] text-slate-400 mt-1.5">
+                    <div className="flex items-center gap-1 text-xs text-slate-400 mt-1.5">
                       <Clock className="w-3 h-3" />
                       <span>{item.createdAt}</span>
                     </div>
@@ -277,7 +277,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ userId, onNa
           <div className="p-2 border-t border-slate-100 bg-slate-50 text-center">
             <button
               onClick={() => fetchNotifications()}
-              className="text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition-colors w-full py-1"
+              className="text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors w-full py-1"
             >
               Làm mới danh sách
             </button>

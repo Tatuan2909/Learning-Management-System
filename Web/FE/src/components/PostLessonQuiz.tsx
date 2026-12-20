@@ -77,7 +77,8 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
         const qList = res.data.questions || [];
         setQuestions(qList);
         if (res.data.timeLimitMinutes && res.data.timeLimitMinutes > 0) {
-          setTimeLeft(res.data.timeLimitMinutes * 60);
+          // Ưu tiên thời gian còn lại do server tính (giữ đúng giờ khi tải lại trang)
+          setTimeLeft(res.data.remainingSeconds ?? res.data.timeLimitMinutes * 60);
         } else {
           setTimeLeft(15 * 60);
         }
@@ -229,9 +230,9 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
   // 1. Loading State
   if (loading || loadingReview) {
     return (
-      <div className="flex flex-col items-center justify-center p-16 text-slate-500 bg-white rounded-3xl border border-slate-200 shadow-2xs">
+      <div className="flex flex-col items-center justify-center p-16 text-slate-500 bg-white rounded-2xl border border-slate-200 shadow-2xs">
         <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
-        <p className="mt-4 text-sm font-bold text-slate-700">
+        <p className="mt-4 text-sm font-medium text-slate-700">
           {loadingReview ? 'Đang tải chi tiết lời giải & kết quả làm bài từ CSDL...' : 'Đang tải bài trắc nghiệm từ cơ sở dữ liệu...'}
         </p>
       </div>
@@ -241,30 +242,30 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
   // 2. Error / Empty State
   if (error || !quizDetail || questions.length === 0) {
     return (
-      <div className="bg-white p-8 rounded-3xl border border-slate-200 text-center space-y-4 shadow-2xs">
+      <div className="bg-white p-8 rounded-2xl border border-slate-200 text-center space-y-4 shadow-2xs">
         <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center">
           <AlertCircle className="w-7 h-7" />
         </div>
         <div>
-          <h3 className="font-extrabold text-slate-900 text-lg">
+          <h3 className="font-semibold text-slate-900 text-lg">
             {error ? 'Không thể tải đề thi' : 'Chưa có câu hỏi cho bài trắc nghiệm này'}
           </h3>
           <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
-            {error || 'Giảng viên đang hoàn thiện ngân hàng câu hỏi. Vui lòng quay lại sau!'}
+            {error || 'Giảng viên đang hoàn thiện ngân hàng câu hỏi. Vui lòng quay lại sau'}
           </p>
         </div>
         <div className="flex justify-center gap-3 pt-2">
           {onBack && (
             <button
               onClick={onBack}
-              className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-all"
+              className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded-lg transition-colors"
             >
               Quay lại đề cương
             </button>
           )}
           <button
             onClick={fetchQuiz}
-            className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-2"
+            className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-lg transition-colors flex items-center gap-2"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Thử lại</span>
@@ -282,10 +283,10 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
       <div className="space-y-6 w-full text-slate-800 font-sans">
         {/* Review Top Score Banner */}
         <div
-          className={`p-6 sm:p-8 rounded-3xl border shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-6 ${
+          className={`p-6 sm:p-8 rounded-2xl border shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-6 ${
             reviewData.isPassed
-              ? 'bg-gradient-to-r from-emerald-50 via-teal-50 to-slate-50 border-emerald-200 text-emerald-950'
-              : 'bg-gradient-to-r from-rose-50 via-amber-50 to-slate-50 border-rose-200 text-rose-950'
+              ? 'bg-white border-emerald-200 text-emerald-950'
+              : 'bg-white border-rose-200 text-rose-950'
           }`}
         >
           <div className="flex items-center gap-5">
@@ -299,20 +300,20 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
 
             <div>
               <span
-                className={`text-xs font-black uppercase px-3 py-1 rounded-full inline-block mb-1.5 ${
+                className={`text-xs font-semibold px-3 py-1 rounded-full inline-block mb-1.5 ${
                   reviewData.isPassed ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
                 }`}
               >
                 {reviewData.isPassed ? 'KẾT QUẢ: ĐẠT YÊU CẦU' : 'KẾT QUẢ: CHƯA ĐẠT'} (Lượt thi #{reviewData.attemptNumber})
               </span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              <h3 className="text-2xl sm:text-3xl font-semibold text-slate-900">
                 {reviewData.scoreAchieved.toFixed(1)} / {reviewData.maxScore} điểm
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-xl leading-relaxed">
                 Điểm yêu cầu để qua bài: <strong>{reviewData.passingScore} điểm</strong>.
                 {reviewData.isPassed
-                  ? ' Chúc mừng bạn đã hoàn thành và vượt qua bài trắc nghiệm!'
-                  : ' Bạn chưa đạt số điểm tối thiểu. Hãy xem lại lời giải chi tiết bên dưới và làm lại nhé!'}
+                  ? ' Bạn đã vượt qua bài trắc nghiệm'
+                  : ' Bạn chưa đạt số điểm tối thiểu. Hãy xem lại lời giải chi tiết bên dưới và làm lại nhé'}
               </p>
             </div>
           </div>
@@ -320,7 +321,7 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
           <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
             <button
               onClick={handleRetake}
-              className="w-full sm:w-auto px-5 py-2.5 bg-white hover:bg-slate-100 text-slate-800 font-bold text-xs rounded-xl flex items-center justify-center gap-2 border border-slate-300 shadow-2xs transition-all"
+              className="w-full sm:w-auto px-5 py-2.5 bg-white hover:bg-slate-100 text-slate-800 font-medium text-xs rounded-lg flex items-center justify-center gap-2 border border-slate-300 shadow-2xs transition-colors"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Làm lại bài thi</span>
@@ -329,7 +330,7 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
             {onNextLesson && reviewData.isPassed && (
               <button
                 onClick={onNextLesson}
-                className="w-full sm:w-auto px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 shadow-xs transition-all"
+                className="w-full sm:w-auto px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs rounded-lg flex items-center justify-center gap-2 shadow-xs transition-colors"
               >
                 <span>Chuyển sang bài tiếp theo</span>
                 <ArrowRight className="w-4 h-4" />
@@ -339,7 +340,7 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
             {onBack && (
               <button
                 onClick={onBack}
-                className="w-full sm:w-auto px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all"
+                className="w-full sm:w-auto px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs rounded-lg flex items-center justify-center gap-1.5 transition-colors"
               >
                 <BookOpen className="w-4 h-4" />
                 <span>Quay lại bài học</span>
@@ -349,10 +350,10 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
         </div>
 
         {/* Detailed Question by Question Review */}
-        <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-2xs space-y-6">
+        <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-2xs space-y-6">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div>
-              <h4 className="font-extrabold text-slate-900 text-base flex items-center gap-2">
+              <h4 className="font-semibold text-slate-900 text-base flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-blue-600" />
                 Xem lại chi tiết bài làm, đáp án & lời giải
               </h4>
@@ -360,7 +361,7 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
                 Các phương án màu xanh là đáp án chính xác. Các phương án màu đỏ là lựa chọn sai của bạn.
               </p>
             </div>
-            <span className="text-xs font-bold bg-blue-50 text-blue-700 px-3 py-1 rounded-full border border-blue-200">
+            <span className="text-xs font-medium bg-blue-50 text-blue-700 px-3 py-1 rounded-full border border-blue-200">
               Tổng số {reviewData.questions.length} câu
             </span>
           </div>
@@ -372,7 +373,7 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
               return (
                 <div
                   key={q.questionId}
-                  className={`p-5 sm:p-6 rounded-2xl border space-y-4 transition-all ${
+                  className={`p-5 sm:p-6 rounded-2xl border space-y-4 transition-colors ${
                     q.isCorrect
                       ? 'bg-slate-50/60 border-emerald-200 ring-1 ring-emerald-200/50'
                       : 'bg-rose-50/30 border-rose-200 ring-1 ring-rose-200/50'
@@ -382,19 +383,19 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-2.5">
                       <span
-                        className={`w-7 h-7 rounded-lg text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5 ${
+                        className={`w-7 h-7 rounded-lg text-xs font-semibold flex items-center justify-center flex-shrink-0 mt-0.5 ${
                           q.isCorrect ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'
                         }`}
                       >
                         {idx + 1}
                       </span>
                       <div>
-                        <h5 className="font-bold text-slate-900 text-sm sm:text-base leading-snug">
+                        <h5 className="font-medium text-slate-900 text-sm sm:text-base leading-snug">
                           {q.questionText}
                         </h5>
                         <div className="flex items-center gap-2 mt-1">
                           <span
-                            className={`text-[11px] font-extrabold px-2 py-0.5 rounded-md flex items-center gap-1 ${
+                            className={`text-xs font-semibold px-2 py-0.5 rounded-md flex items-center gap-1 ${
                               q.isCorrect
                                 ? 'bg-emerald-100 text-emerald-800'
                                 : 'bg-rose-100 text-rose-800'
@@ -416,7 +417,7 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
                       </div>
                     </div>
 
-                    <span className="text-xs font-bold px-2.5 py-1 rounded-full whitespace-nowrap bg-white border border-slate-200 text-slate-700 flex-shrink-0">
+                    <span className="text-xs font-medium px-2.5 py-1 rounded-full whitespace-nowrap bg-white border border-slate-200 text-slate-700 flex-shrink-0">
                       {q.points} điểm
                     </span>
                   </div>
@@ -434,20 +435,20 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
 
                       if (isCorrect) {
                         // Đáp án đúng
-                        cardStyle = 'bg-emerald-50/90 border-emerald-400 font-bold text-emerald-950 ring-1 ring-emerald-400';
+                        cardStyle = 'bg-emerald-50/90 border-emerald-400 font-medium text-emerald-950 ring-1 ring-emerald-400';
                         letterStyle = 'bg-emerald-600 text-white';
                         badge = (
-                          <span className="inline-flex items-center gap-1 text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded text-[10px] font-extrabold">
+                          <span className="inline-flex items-center gap-1 text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded text-xs font-semibold">
                             <CheckCircle2 className="w-3 h-3 text-emerald-700" />
                             {isChosen ? 'Bạn chọn đúng' : 'Đáp án đúng'}
                           </span>
                         );
                       } else if (isChosen && !isCorrect) {
                         // Sinh viên chọn sai
-                        cardStyle = 'bg-rose-50/90 border-rose-400 font-bold text-rose-950 ring-1 ring-rose-400';
+                        cardStyle = 'bg-rose-50/90 border-rose-400 font-medium text-rose-950 ring-1 ring-rose-400';
                         letterStyle = 'bg-rose-600 text-white';
                         badge = (
-                          <span className="inline-flex items-center gap-1 text-rose-700 bg-rose-100 px-2 py-0.5 rounded text-[10px] font-extrabold">
+                          <span className="inline-flex items-center gap-1 text-rose-700 bg-rose-100 px-2 py-0.5 rounded text-xs font-semibold">
                             <XCircle className="w-3 h-3 text-rose-700" />
                             Bạn đã chọn sai
                           </span>
@@ -457,10 +458,10 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
                       return (
                         <div
                           key={opt.optionId}
-                          className={`p-3.5 rounded-xl border flex items-center gap-2.5 transition-all ${cardStyle}`}
+                          className={`p-3.5 rounded-xl border flex items-center gap-2.5 transition-colors ${cardStyle}`}
                         >
                           <span
-                            className={`w-6 h-6 rounded-md flex items-center justify-center text-[11px] font-black flex-shrink-0 ${letterStyle}`}
+                            className={`w-6 h-6 rounded-md flex items-center justify-center text-xs font-semibold flex-shrink-0 ${letterStyle}`}
                           >
                             {letter}
                           </span>
@@ -474,7 +475,7 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
                   {/* Question Explanation Box */}
                   {q.explanation && (
                     <div className="p-4 rounded-xl bg-blue-50/70 border border-blue-200 text-xs text-blue-950 leading-relaxed space-y-1">
-                      <div className="font-extrabold flex items-center gap-1 text-blue-900">
+                      <div className="font-semibold flex items-center gap-1 text-blue-900">
                         <span>💡 Lời giải & Giải thích chi tiết:</span>
                       </div>
                       <p className="text-slate-700">{q.explanation}</p>
@@ -508,18 +509,18 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
             </span>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-slate-900">
+                <span className="text-xs font-medium text-slate-900">
                   Lần làm bài gần nhất: {latestAttempt.scoreAchieved.toFixed(1)}/{latestAttempt.maxScore} điểm
                 </span>
                 <span
-                  className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+                  className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
                     latestAttempt.isPassed ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
                   }`}
                 >
                   {latestAttempt.isPassed ? 'ĐÃ ĐẠT' : 'CHƯA ĐẠT'}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 mt-0.5">
                 Bạn có thể xem lại chi tiết bài làm hoặc làm lại bài thi bên dưới.
               </p>
             </div>
@@ -528,7 +529,7 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <button
               onClick={() => handleLoadReview(latestAttempt.attemptId)}
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-xs"
+              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs rounded-lg flex items-center justify-center gap-1.5 transition-colors shadow-xs"
             >
               <Eye className="w-3.5 h-3.5" />
               <span>Xem lại chi tiết bài thi</span>
@@ -541,11 +542,11 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full items-start">
         {/* LEFT AREA (8 COLS): 1 QUESTION */}
         <div className="lg:col-span-8 space-y-6">
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-2xs space-y-6">
+          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-2xs space-y-6">
             {/* Question Header */}
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div className="flex items-center gap-2">
-                <span className="bg-blue-600 text-white text-xs font-black px-3 py-1 rounded-xl shadow-xs">
+                <span className="bg-blue-600 text-white text-xs font-semibold px-3 py-1 rounded-lg shadow-xs">
                   Câu {safeIndex + 1}
                 </span>
                 <span className="text-xs font-semibold text-slate-500">
@@ -554,7 +555,7 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+                <span className="text-xs font-medium text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
                   {currentQuestion.points} điểm
                 </span>
                 <span className="text-xs font-medium text-slate-500 hidden sm:inline">
@@ -565,7 +566,7 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
 
             {/* Question Text */}
             <div>
-              <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 leading-relaxed">
+              <h3 className="text-lg sm:text-xl font-semibold text-slate-900 leading-relaxed">
                 {currentQuestion.questionText}
               </h3>
             </div>
@@ -580,16 +581,16 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
                   <label
                     key={opt.optionId}
                     onClick={() => handleSelectOption(currentQuestion.questionId, opt.optionId, isMultiple)}
-                    className={`flex items-center gap-4 p-4 rounded-2xl border-2 transition-all cursor-pointer select-none ${
+                    className={`flex items-center gap-4 p-4 rounded-2xl border-2 transition-colors cursor-pointer select-none ${
                       isSelected
                         ? 'border-blue-600 bg-blue-50/70 text-slate-900 shadow-xs'
                         : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50/80 bg-white text-slate-700'
                     }`}
                   >
                     <div
-                      className={`w-8 h-8 rounded-xl font-black text-xs flex items-center justify-center flex-shrink-0 transition-all ${
+                      className={`w-8 h-8 rounded-xl font-semibold text-xs flex items-center justify-center flex-shrink-0 transition-colors ${
                         isSelected
-                          ? 'bg-blue-600 text-white shadow-xs'
+                          ? 'bg-slate-100 text-slate-900 font-medium shadow-[inset_0_0_0_1px_rgba(15,23,42,0.08)]'
                           : 'bg-slate-100 text-slate-600 border border-slate-200'
                       }`}
                     >
@@ -618,7 +619,7 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
                 type="button"
                 onClick={() => setCurrentIndex((prev) => Math.max(0, prev - 1))}
                 disabled={safeIndex === 0}
-                className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 font-bold text-xs rounded-xl flex items-center gap-1.5 transition-all border border-slate-200"
+                className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 font-medium text-xs rounded-lg flex items-center gap-1.5 transition-colors border border-slate-200"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Câu trước</span>
@@ -632,7 +633,7 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
                 <button
                   type="button"
                   onClick={() => setCurrentIndex((prev) => Math.min(questions.length - 1, prev + 1))}
-                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-xs transition-all"
+                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs rounded-lg flex items-center gap-1.5 shadow-xs transition-colors"
                 >
                   <span>Câu tiếp theo</span>
                   <ArrowRight className="w-4 h-4" />
@@ -641,7 +642,7 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
                 <button
                   type="button"
                   onClick={handleFinishEarly}
-                  className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-xs transition-all"
+                  className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs rounded-lg flex items-center gap-1.5 shadow-xs transition-colors"
                 >
                   <Send className="w-4 h-4" />
                   <span>Làm xong & Nộp bài</span>
@@ -653,7 +654,7 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
 
         {/* RIGHT SIDEBAR (4 COLS): TIMER & PALETTE */}
         <div className="lg:col-span-4 space-y-6">
-          <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-2xs space-y-5 sticky top-20">
+          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-5 sticky top-20">
             {/* 1. Timer Card */}
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
@@ -665,12 +666,12 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
                   <Clock className={`w-5 h-5 ${timeLeft < 180 ? 'animate-pulse' : ''}`} />
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-400 uppercase font-extrabold tracking-wider block">
+                  <span className="text-xs text-slate-400 font-semibold block">
                     Thời gian còn lại
                   </span>
                   <span
-                    className={`text-lg font-black font-mono leading-tight ${
-                      timeLeft < 180 ? 'text-rose-600 animate-pulse' : 'text-slate-900'
+                    className={`text-lg font-semibold figure leading-tight ${
+                      timeLeft < 180 ? 'text-rose-600' : 'text-slate-900'
                     }`}
                   >
                     {formatTimer(timeLeft)}
@@ -678,7 +679,7 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
                 </div>
               </div>
 
-              <span className="text-[11px] font-bold text-slate-500 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+              <span className="text-xs font-medium text-slate-500 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
                 {quizDetail.timeLimitMinutes || 15} phút
               </span>
             </div>
@@ -686,15 +687,15 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
             {/* 2. Question Navigation Tabs Header */}
             <div className="border-b border-slate-100 pb-2 flex items-center justify-between">
               <div>
-                <h4 className="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+                <h4 className="font-semibold text-slate-900 text-sm sm:text-base flex items-center gap-2">
                   <HelpCircle className="w-4 h-4 text-blue-600" />
                   Bảng câu hỏi
                 </h4>
-                <p className="text-[11px] text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-400 mt-0.5">
                   Chọn câu để chuyển trực tiếp
                 </p>
               </div>
-              <span className="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">
+              <span className="text-xs font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md">
                 {answeredCount}/{questions.length} đã làm
               </span>
             </div>
@@ -709,9 +710,9 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
                   <button
                     key={q.questionId}
                     onClick={() => setCurrentIndex(idx)}
-                    className={`h-11 rounded-xl text-xs font-black transition-all flex flex-col items-center justify-center gap-0.5 relative cursor-pointer ${
+                    className={`h-11 rounded-xl text-xs font-semibold transition-colors flex flex-col items-center justify-center gap-0.5 relative cursor-pointer ${
                       isCurrent
-                        ? 'bg-blue-600 text-white shadow-md ring-2 ring-blue-500 ring-offset-2 scale-105'
+                        ? 'bg-blue-600 text-white shadow-sm ring-2 ring-blue-500 ring-offset-2 scale-105'
                         : isAnswered
                         ? 'bg-emerald-50 text-emerald-800 border-2 border-emerald-300 hover:bg-emerald-100'
                         : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200'
@@ -731,12 +732,12 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
               <button
                 type="button"
                 onClick={handleFinishEarly}
-                className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
+                className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 <span>Nộp bài thi</span>
               </button>
-              <p className="text-[11px] text-slate-400 text-center mt-2">
+              <p className="text-xs text-slate-400 text-center mt-2">
                 Hệ thống sẽ tự động tính điểm và hoàn thành bài học khi bạn đạt yêu cầu.
               </p>
             </div>
@@ -746,18 +747,18 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
 
       {/* Confirmation Modal */}
       {showConfirmModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border border-slate-200 space-y-5 animate-in fade-in zoom-in duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 ">
+          <div className="bg-white rounded-2xl p-6 sm:p-8 max-w-md w-full shadow-sm border border-slate-200 space-y-5 animate-in fade-in zoom-in duration-150">
             <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 border border-blue-200 flex items-center justify-center mx-auto">
               <Send className="w-6 h-6" />
             </div>
 
             <div className="text-center space-y-2">
-              <h4 className="text-lg font-extrabold text-slate-900">
+              <h4 className="text-lg font-semibold text-slate-900">
                 Xác nhận nộp bài trắc nghiệm?
               </h4>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Bạn đã trả lời <strong className="text-blue-600 font-bold">{answeredCount}</strong> / {questions.length} câu hỏi.
+                Bạn đã trả lời <strong className="text-blue-600 font-medium">{answeredCount}</strong> / {questions.length} câu hỏi.
                 {answeredCount < questions.length && (
                   <span className="text-amber-600 block mt-1 font-semibold">
                     ⚠️ Vẫn còn {questions.length - answeredCount} câu chưa làm!
@@ -770,7 +771,7 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
               <button
                 type="button"
                 onClick={() => setShowConfirmModal(false)}
-                className="flex-1 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold transition-all"
+                className="flex-1 py-2.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-medium transition-colors"
               >
                 Tiếp tục làm bài
               </button>
@@ -778,7 +779,7 @@ export const PostLessonQuiz: React.FC<Props> = ({ quizId, quizPassword, onNextLe
                 type="button"
                 onClick={executeSubmission}
                 disabled={submitting}
-                className="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-2"
+                className="flex-1 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium transition-colors shadow-xs flex items-center justify-center gap-2"
               >
                 {submitting ? (
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>

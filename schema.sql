@@ -207,7 +207,8 @@ CREATE TABLE dbo.enrollments (
     progress_percentage NUMERIC(5,2) NOT NULL DEFAULT 0.00,
     is_completed BIT NOT NULL DEFAULT 0,
     completed_at DATETIME2 NULL,
-    status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE' CHECK (status IN ('ACTIVE', 'COMPLETED', 'DROPPED')),
+    status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
+    CONSTRAINT chk_enrollment_status CHECK (status IN ('ACTIVE', 'COMPLETED', 'DROPPED', 'SUSPENDED')),
     CONSTRAINT fk_enrollment_course FOREIGN KEY (course_id) REFERENCES dbo.courses(id) ON DELETE CASCADE,
     CONSTRAINT fk_enrollment_student FOREIGN KEY (student_id) REFERENCES dbo.users(id) ON DELETE NO ACTION,
     CONSTRAINT uq_enrollment UNIQUE (course_id, student_id)

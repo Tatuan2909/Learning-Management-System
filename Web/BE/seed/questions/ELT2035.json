@@ -1,0 +1,2160 @@
+{
+ "code": "ELT2035",
+ "weeks": [
+  {
+   "week": 1,
+   "topic": "Phân loại tín hiệu",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tín hiệu x(t) xác định với mọi t thực và biên độ nhận giá trị liên tục được gọi là:",
+     "options": [
+      "tín hiệu số (digital)",
+      "tín hiệu rời rạc theo thời gian",
+      "tín hiệu đã lượng tử hóa",
+      "tín hiệu tương tự (analog)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Tín hiệu tương tự liên tục cả về thời gian lẫn biên độ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tín hiệu số (digital) là tín hiệu:",
+     "options": [
+      "rời rạc theo thời gian và có biên độ lượng tử hóa",
+      "liên tục theo thời gian và biên độ",
+      "rời rạc theo thời gian nhưng biên độ liên tục",
+      "liên tục theo thời gian nhưng biên độ lượng tử hóa"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Tín hiệu số vừa được lấy mẫu vừa được lượng tử hóa biên độ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Chu kỳ cơ bản của tín hiệu rời rạc x[n] = cos(πn/4) là:",
+     "options": [
+      "4",
+      "16",
+      "8",
+      "2π"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "N = 2π/(π/4) = 8 là số nguyên nhỏ nhất thỏa mãn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tín hiệu rời rạc nào sau đây KHÔNG tuần hoàn?",
+     "options": [
+      "x[n] = cos(πn/3)",
+      "x[n] = cos(n/2)",
+      "x[n] = cos(2πn/5)",
+      "x[n] = cos(3πn/7)"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "ω0/(2π) = 1/(4π) không là số hữu tỉ nên không tồn tại chu kỳ nguyên."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tín hiệu năng lượng (energy signal) là tín hiệu có:",
+     "options": [
+      "năng lượng vô hạn và công suất hữu hạn khác 0",
+      "năng lượng bằng 0",
+      "công suất vô hạn",
+      "năng lượng hữu hạn và công suất trung bình bằng 0"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Tín hiệu năng lượng có 0 < E < ∞, do đó công suất trung bình P = 0."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Năng lượng của tín hiệu x(t) = e^(-2t)u(t) bằng:",
+     "options": [
+      "1/4",
+      "1/2",
+      "1",
+      "∞"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "E = ∫0^∞ e^(-4t) dt = 1/4."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Phần chẵn của tín hiệu x(t) được xác định bởi:",
+     "options": [
+      "[x(t) - x(-t)]/2",
+      "x(t)·x(-t)",
+      "[x(t) + x(-t)]/2",
+      "[x(t) + x(t+1)]/2"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Phần chẵn xe(t) = [x(t) + x(-t)]/2, phần lẻ xo(t) = [x(t) - x(-t)]/2."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tích của hai tín hiệu lẻ là một tín hiệu:",
+     "options": [
+      "lẻ",
+      "chẵn",
+      "vừa chẵn vừa lẻ",
+      "không xác định được tính chẵn lẻ"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "(-a)(-b) = ab nên f(-t)g(-t) = f(t)g(t)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công suất trung bình của tín hiệu x(t) = A cos(ω0 t) là:",
+     "options": [
+      "A²",
+      "A/2",
+      "A²/4",
+      "A²/2"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "P = (1/T)∫ A² cos²(ω0 t) dt = A²/2."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tín hiệu bước nhảy đơn vị u(t) thuộc loại nào?",
+     "options": [
+      "tín hiệu công suất với P = 1/2",
+      "tín hiệu năng lượng với E = 1",
+      "tín hiệu năng lượng với E = 1/2",
+      "không phải tín hiệu năng lượng cũng không phải tín hiệu công suất"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Năng lượng của u(t) vô hạn, công suất trung bình lim (1/2T)∫0^T dt = 1/2."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Giá trị của tích phân ∫ e^(-t) δ(t - 2) dt từ -∞ đến +∞ là:",
+     "options": [
+      "e^(2)",
+      "1",
+      "e^(-2)",
+      "0"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Tính chất lọc của xung δ: ∫ x(t)δ(t - t0)dt = x(t0)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tín hiệu nhân quả (causal) là tín hiệu thỏa mãn:",
+     "options": [
+      "x(t) = 0 với mọi t > 0",
+      "x(t) = 0 với mọi t < 0",
+      "x(t) = x(-t)",
+      "x(t) = x(t + T)"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Tín hiệu nhân quả chỉ khác 0 từ t ≥ 0."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tín hiệu y(t) = x(2t) so với x(t) là tín hiệu:",
+     "options": [
+      "bị giãn theo trục thời gian với hệ số 2",
+      "bị dịch sang phải 2 đơn vị",
+      "bị đảo trục thời gian",
+      "bị nén theo trục thời gian với hệ số 2"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Với |a| > 1, x(at) là x(t) nén lại a lần."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tín hiệu x(t) = cos(2πt) + cos(3πt) tuần hoàn với chu kỳ:",
+     "options": [
+      "2",
+      "1",
+      "2/3",
+      "6"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "T1 = 1, T2 = 2/3; bội chung nhỏ nhất là T = 2 (= 2·T1 = 3·T2)."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những tín hiệu nào sau đây là tuần hoàn? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "x(t) = cos(3t)",
+      "x[n] = cos(πn/5)",
+      "x[n] = cos(n)",
+      "x(t) = e^(-t)u(t)"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "cos(3t) có T = 2π/3; cos(πn/5) có N = 10; cos(n) có ω0/2π vô tỉ; e^(-t)u(t) không lặp lại."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những tín hiệu nào sau đây là tín hiệu năng lượng? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "x(t) = e^(-t)u(t)",
+      "x(t) = xung chữ nhật biên độ 1, độ rộng 2",
+      "x(t) = cos(t)",
+      "x(t) = u(t)"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "Hai tín hiệu đầu có năng lượng hữu hạn; cos(t) và u(t) có năng lượng vô hạn."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những tín hiệu nào sau đây là tín hiệu chẵn? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "x(t) = cos(t)",
+      "x(t) = t²",
+      "x(t) = sin(t)",
+      "x(t) = t³",
+      "x(t) = t·cos(t)"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "cos(t) và t² thỏa x(-t) = x(t); sin(t), t³, t·cos(t) là các hàm lẻ."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Mọi tín hiệu tuần hoàn khác 0 đều là tín hiệu năng lượng.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Tín hiệu tuần hoàn có năng lượng vô hạn nên là tín hiệu công suất."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Tín hiệu rời rạc x[n] chỉ được xác định tại các giá trị nguyên của n.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Biến độc lập n của tín hiệu rời rạc nhận giá trị nguyên."
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "topic": "Hệ tuyến tính bất biến và tích chập",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đầu ra y(t) của hệ LTI có đầu vào x(t) và đáp ứng xung h(t) được tính bằng:",
+     "options": [
+      "y(t) = x(t) * h(t) (tích chập)",
+      "y(t) = x(t)·h(t) (nhân thông thường)",
+      "y(t) = x(t) + h(t)",
+      "y(t) = dx/dt · h(t)"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Đầu ra của hệ LTI là tích chập của đầu vào với đáp ứng xung."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đáp ứng xung h[n] của hệ rời rạc là:",
+     "options": [
+      "đầu ra của hệ khi đầu vào là u[n]",
+      "đầu vào làm cho đầu ra bằng δ[n]",
+      "đầu ra của hệ khi đầu vào là δ[n]",
+      "đầu ra của hệ khi đầu vào là hằng số 1"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Theo định nghĩa, h[n] là đáp ứng với xung đơn vị δ[n]."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cho x[n] = {1, 2} (n = 0, 1) và h[n] = {1, 1, 1} (n = 0, 1, 2). Tích chập y[n] là:",
+     "options": [
+      "{1, 2, 2, 1}",
+      "{1, 3, 3, 2}",
+      "{1, 3, 2, 2}",
+      "{1, 3, 3}"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "y[0] = 1; y[1] = 1 + 2 = 3; y[2] = 1 + 2 = 3; y[3] = 2."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Kết quả của x[n] * δ[n - 3] là:",
+     "options": [
+      "x[n + 3]",
+      "3x[n]",
+      "x[3]",
+      "x[n - 3]"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Tích chập với xung dịch chỉ dịch tín hiệu đi 3 mẫu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hệ LTI liên tục là nhân quả khi và chỉ khi:",
+     "options": [
+      "h(t) = 0 với mọi t < 0",
+      "h(t) = 0 với mọi t > 0",
+      "h(t) là hàm chẵn",
+      "∫|h(t)|dt hữu hạn"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Đầu ra không phụ thuộc đầu vào tương lai khi h(t) triệt tiêu với t < 0."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Điều kiện cần và đủ để hệ LTI rời rạc ổn định BIBO là:",
+     "options": [
+      "Σh[n] = 0",
+      "h[n] = 0 với n < 0",
+      "Σ|h[n]| < ∞",
+      "h[n] bị chặn"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Ổn định BIBO tương đương h[n] khả tổng tuyệt đối."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Với h[n] = (1/2)^n u[n], giá trị Σ|h[n]| bằng:",
+     "options": [
+      "1",
+      "2",
+      "4",
+      "∞"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Chuỗi hình học: 1/(1 - 1/2) = 2, hữu hạn nên hệ ổn định."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tính chất giao hoán của tích chập được viết là:",
+     "options": [
+      "x * (h1 + h2) = x*h1 + x*h2",
+      "(x * h1) * h2 = x * (h1 * h2)",
+      "x * h = x · h",
+      "x * h = h * x"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Giao hoán cho phép đổi vai trò đầu vào và đáp ứng xung."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hai hệ LTI có đáp ứng xung h1, h2 mắc nối tiếp có đáp ứng xung tương đương:",
+     "options": [
+      "h1 * h2",
+      "h1 + h2",
+      "h1 · h2",
+      "h1 - h2"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Mắc nối tiếp ứng với tích chập các đáp ứng xung."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hai hệ LTI có đáp ứng xung h1, h2 mắc song song có đáp ứng xung tương đương:",
+     "options": [
+      "h1 * h2",
+      "h1 · h2",
+      "h1 + h2",
+      "h1 / h2"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Mắc song song ứng với tổng các đáp ứng xung (tính phân phối)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hệ nào sau đây là hệ tuyến tính?",
+     "options": [
+      "y(t) = x²(t)",
+      "y(t) = 3x(t - 1)",
+      "y(t) = x(t) + 1",
+      "y(t) = |x(t)|"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Chỉ hệ 3x(t - 1) thỏa mãn chồng chất và tỉ lệ; các hệ còn lại vi phạm."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hệ y[n] = n·x[n] có tính chất nào sau đây?",
+     "options": [
+      "bất biến theo thời gian nhưng không tuyến tính",
+      "tuyến tính và bất biến theo thời gian",
+      "không tuyến tính và không bất biến theo thời gian",
+      "tuyến tính nhưng không bất biến theo thời gian"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Hệ số n làm hệ thay đổi theo thời gian: đầu vào dịch cho y = n·x[n - n0] khác y[n - n0]."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tích chập u(t) * u(t) bằng:",
+     "options": [
+      "t·u(t)",
+      "u(t)",
+      "δ(t)",
+      "t²·u(t)/2"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "∫0^t 1 dτ = t với t ≥ 0."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nếu x[n] có độ dài 5 mẫu và h[n] có độ dài 4 mẫu thì y[n] = x[n]*h[n] có độ dài:",
+     "options": [
+      "9 mẫu",
+      "5 mẫu",
+      "8 mẫu",
+      "20 mẫu"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Độ dài tích chập = N1 + N2 - 1 = 8."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những tính chất nào sau đây của tích chập là đúng? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "tính giao hoán",
+      "tính kết hợp",
+      "tính phân phối đối với phép cộng",
+      "tích chập bằng tích hai tín hiệu tại cùng thời điểm"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Tích chập có tính giao hoán, kết hợp, phân phối; không phải là phép nhân từng điểm."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những hệ nào sau đây là hệ không nhớ (memoryless)? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "y(t) = 2x(t)",
+      "y(t) = x(t - 1)",
+      "y(t) = x²(t)",
+      "y(t) = ∫ x(τ)dτ từ -∞ đến t"
+     ],
+     "correct": [
+      0,
+      2
+     ],
+     "explanation": "Đầu ra chỉ phụ thuộc đầu vào tại cùng thời điểm ở hai hệ 2x(t) và x²(t)."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những đáp ứng xung nào sau đây ứng với hệ ổn định BIBO? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "h[n] = (0,9)^n u[n]",
+      "h[n] = u[n]",
+      "h[n] = (-0,5)^n u[n]",
+      "h[n] = 2^n u[n]"
+     ],
+     "correct": [
+      0,
+      2
+     ],
+     "explanation": "Chỉ hai trường hợp có Σ|h[n]| hữu hạn (cơ số có |a| < 1)."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Đáp ứng bước nhảy của hệ LTI rời rạc là tổng tích lũy của đáp ứng xung.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "s[n] = h[n] * u[n] = Σ h[k] với k ≤ n."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Mọi hệ LTI đều là hệ nhân quả.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Hệ LTI chỉ nhân quả khi h(t) = 0 với t < 0; ví dụ h(t) = δ(t + 1) là không nhân quả."
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "topic": "Chuỗi và biến đổi Fourier",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hệ số chuỗi Fourier phức của tín hiệu tuần hoàn chu kỳ T là:",
+     "options": [
+      "ck = ∫ x(t)e^(jkω0t)dt trên toàn trục",
+      "ck = (1/T)∫ x(t)cos(kω0t)dt",
+      "ck = (1/T)∫ x(t)e^(-jkω0t)dt trên một chu kỳ",
+      "ck = T∫ x(t)e^(-jkω0t)dt"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "ck là trung bình của x(t)e^(-jkω0t) trong một chu kỳ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Với x(t) = cos(ω0t), hệ số chuỗi Fourier phức c1 bằng:",
+     "options": [
+      "1",
+      "1/2",
+      "1/4",
+      "1/(2j)"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "cos(ω0t) = (e^(jω0t) + e^(-jω0t))/2, nên c1 = c-1 = 1/2."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nếu x(t) tuần hoàn, thực và chẵn thì các hệ số ck là:",
+     "options": [
+      "thuần ảo và chẵn theo k",
+      "thực và lẻ theo k",
+      "thuần ảo và lẻ theo k",
+      "thực và chẵn theo k"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Tính chẵn của x(t) làm ck thực; tín hiệu thực làm c-k = ck*, nên ck chẵn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hiện tượng Gibbs xuất hiện khi:",
+     "options": [
+      "xấp xỉ tín hiệu có điểm gián đoạn bằng tổng hữu hạn các thành phần Fourier",
+      "tín hiệu có tần số quá thấp",
+      "lấy mẫu dưới tần số Nyquist",
+      "tín hiệu không tuần hoàn"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Gần điểm gián đoạn, tổng riêng luôn vọt lố khoảng 9% dù số hạng tăng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo định lý Parseval cho chuỗi Fourier, công suất trung bình của x(t) bằng:",
+     "options": [
+      "Σ ck",
+      "(Σ|ck|)²",
+      "Σ|ck|²",
+      "|c0|²"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "P = (1/T)∫|x(t)|²dt = Σ|ck|²."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Biến đổi Fourier của xung đơn vị δ(t) là:",
+     "options": [
+      "δ(ω)",
+      "1",
+      "2πδ(ω)",
+      "1/(jω)"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "∫ δ(t)e^(-jωt)dt = 1."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Biến đổi Fourier của tín hiệu hằng x(t) = 1 là:",
+     "options": [
+      "δ(ω)",
+      "1",
+      "1/(jω)",
+      "2πδ(ω)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Tính đối ngẫu với cặp δ(t) ↔ 1."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Biến đổi Fourier của x(t) = e^(-at)u(t), a > 0 là:",
+     "options": [
+      "1/(a + jω)",
+      "1/(a - jω)",
+      "a/(a² + ω²)",
+      "2a/(a² + ω²)"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "∫0^∞ e^(-(a + jω)t)dt = 1/(a + jω)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nếu x(t) ↔ X(ω) thì x(t - t0) có biến đổi Fourier:",
+     "options": [
+      "X(ω - t0)",
+      "X(ω)e^(jωt0)",
+      "X(ω)e^(-jωt0)",
+      "t0·X(ω)"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Dịch thời gian chỉ nhân phổ với thừa số pha tuyến tính e^(-jωt0)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tích chập trong miền thời gian x(t) * h(t) tương ứng trong miền tần số với:",
+     "options": [
+      "X(ω) * H(ω)",
+      "X(ω)H(ω)",
+      "X(ω) + H(ω)",
+      "X(ω)/H(ω)"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Tích chập thời gian tương ứng phép nhân phổ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nếu x(t) ↔ X(ω) thì x(at) với a ≠ 0 ứng với:",
+     "options": [
+      "a·X(aω)",
+      "X(ω/a)",
+      "(1/a)X(aω)",
+      "(1/|a|)X(ω/a)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Co giãn thời gian gây giãn/nén phổ ngược lại và đổi biên độ 1/|a|."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Xung chữ nhật biên độ 1 và độ rộng T (từ -T/2 đến T/2) có X(0) bằng:",
+     "options": [
+      "T",
+      "1",
+      "1/T",
+      "T²"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "X(0) = ∫x(t)dt = diện tích xung = T."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo định lý Parseval cho biến đổi Fourier, năng lượng của x(t) bằng:",
+     "options": [
+      "∫|X(ω)|dω",
+      "2π∫|X(ω)|²dω",
+      "(1/2π)∫|X(ω)|²dω",
+      "(1/2π)∫X(ω)dω"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "∫|x(t)|²dt = (1/2π)∫|X(ω)|²dω."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công suất trung bình của x(t) = 2 + 4cos(2πt) bằng:",
+     "options": [
+      "6",
+      "12",
+      "10",
+      "20"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "P = 2² + 4²/2 = 4 + 8 = 12."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Với tín hiệu thực x(t), biến đổi Fourier X(ω) có những tính chất nào? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "|X(ω)| là hàm chẵn",
+      "arg X(ω) là hàm lẻ",
+      "X(-ω) = X*(ω)",
+      "X(ω) luôn là số thực"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Tính đối xứng liên hợp: X(-ω) = X*(ω); X(ω) nói chung là số phức."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những cặp biến đổi Fourier nào sau đây là đúng? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "δ(t) ↔ 1",
+      "1 ↔ 2πδ(ω)",
+      "u(t) ↔ 1/(jω)",
+      "e^(jω0t) ↔ 2πδ(ω - ω0)"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Biến đổi của u(t) là πδ(ω) + 1/(jω), không chỉ 1/(jω)."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những điều kiện nào thuộc điều kiện Dirichlet cho chuỗi Fourier? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "x(t) khả tích tuyệt đối trong một chu kỳ",
+      "x(t) có số cực trị hữu hạn trong một chu kỳ",
+      "x(t) có số điểm gián đoạn hữu hạn trong một chu kỳ",
+      "x(t) phải liên tục tại mọi điểm"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Dirichlet không yêu cầu liên tục mọi nơi, chỉ cần hữu hạn gián đoạn."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Chuỗi Fourier chỉ dùng để biểu diễn tín hiệu tuần hoàn.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Tín hiệu không tuần hoàn được biểu diễn qua biến đổi Fourier."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Biến đổi Fourier của tín hiệu thực và lẻ là thuần thực.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Tín hiệu thực và lẻ có biến đổi Fourier thuần ảo."
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "topic": "Biến đổi Laplace và Z",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Biến đổi Laplace của x(t) = e^(-at)u(t) là:",
+     "options": [
+      "1/(s - a), miền hội tụ Re{s} > a",
+      "1/(s + a), miền hội tụ Re{s} > -a",
+      "1/(s + a), miền hội tụ Re{s} < -a",
+      "a/(s + a), miền hội tụ Re{s} > 0"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "∫0^∞ e^(-(s + a)t)dt = 1/(s + a) khi Re{s} > -a."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Biến đổi Laplace của bước nhảy đơn vị u(t) là:",
+     "options": [
+      "1",
+      "1/s²",
+      "s",
+      "1/s"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "∫0^∞ e^(-st)dt = 1/s với Re{s} > 0."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Biến đổi Laplace của xung δ(t) là:",
+     "options": [
+      "1",
+      "1/s",
+      "s",
+      "0"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "∫ δ(t)e^(-st)dt = 1, miền hội tụ là toàn mặt phẳng s."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hệ nhân quả có H(s) = 1/((s + 1)(s + 2)). Các cực của hệ và tính ổn định là:",
+     "options": [
+      "s = 1, s = 2; hệ ổn định",
+      "s = -1, s = -2; hệ không ổn định",
+      "s = -1, s = -2; hệ ổn định",
+      "s = 1, s = 2; hệ không ổn định"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Mọi cực nằm ở nửa trái mặt phẳng s nên hệ nhân quả ổn định."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cho X(s) = 5/(s + 2). Theo định lý giá trị đầu, x(0+) bằng:",
+     "options": [
+      "0",
+      "5",
+      "2,5",
+      "∞"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "x(0+) = lim s→∞ s·X(s) = lim 5s/(s + 2) = 5."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Biến đổi Laplace một phía của đạo hàm dx/dt là:",
+     "options": [
+      "sX(s) + x(0-)",
+      "X(s)/s",
+      "sX(s)",
+      "sX(s) - x(0-)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Tính chất đạo hàm miền thời gian với điều kiện đầu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Biến đổi Z của x[n] = a^n u[n] là:",
+     "options": [
+      "1/(1 - a z^(-1)), miền hội tụ |z| > |a|",
+      "1/(1 - a z^(-1)), miền hội tụ |z| < |a|",
+      "1/(1 - a z), miền hội tụ |z| > |a|",
+      "z/(z + a), miền hội tụ |z| > |a|"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Σ(a z^(-1))^n hội tụ khi |a z^(-1)| < 1."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Biến đổi Z của δ[n] là:",
+     "options": [
+      "z",
+      "1/(1 - z^(-1))",
+      "1",
+      "z^(-1)"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Σ δ[n]z^(-n) = 1."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Biến đổi Z của u[n] là:",
+     "options": [
+      "1/(1 - z^(-1)), miền hội tụ |z| < 1",
+      "1/(1 - z^(-1)), miền hội tụ |z| > 1",
+      "1/(1 + z^(-1)), miền hội tụ |z| > 1",
+      "z, miền hội tụ |z| > 1"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Trường hợp a = 1 của chuỗi a^n u[n]."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hệ rời rạc nhân quả ổn định khi và chỉ khi mọi cực của H(z):",
+     "options": [
+      "nằm bên ngoài đường tròn đơn vị",
+      "nằm trên trục thực dương",
+      "nằm ở nửa mặt phẳng trái",
+      "nằm bên trong đường tròn đơn vị"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Nhân quả nên ROC là miền ngoài đường tròn chứa cực xa nhất; ổn định cần ROC chứa |z| = 1."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nếu x[n] ↔ X(z) thì x[n - 1] có biến đổi Z là:",
+     "options": [
+      "z^(-1)X(z)",
+      "zX(z)",
+      "X(z) - 1",
+      "X(z^(-1))"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Dịch trễ 1 mẫu ứng với nhân z^(-1)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Biến đổi Laplace ngược của 2/(s² + 4) (nhân quả) là:",
+     "options": [
+      "cos(2t)u(t)",
+      "2e^(-2t)u(t)",
+      "sin(2t)u(t)",
+      "sin(4t)u(t)"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "L{sin(ωt)u(t)} = ω/(s² + ω²) với ω = 2."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Biến đổi Laplace ngược của X(s) = 1/(s(s + 1)) (nhân quả) là:",
+     "options": [
+      "(1 + e^(-t))u(t)",
+      "(1 - e^(-t))u(t)",
+      "e^(-t)u(t)",
+      "(e^(-t) - 1)u(t)"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "1/(s(s + 1)) = 1/s - 1/(s + 1)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hệ nhân quả có H(z) = 1/(1 - 1,2z^(-1)) là:",
+     "options": [
+      "ổn định vì cực nằm ở bên phải",
+      "ổn định vì hệ có một cực duy nhất",
+      "không ổn định vì cực nằm trên trục ảo",
+      "không ổn định vì cực z = 1,2 nằm ngoài đường tròn đơn vị"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "|1,2| > 1 nên h[n] = 1,2^n u[n] tăng không giới hạn."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những hàm truyền nào ứng với hệ nhân quả ổn định? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "H(s) = 1/(s + 2)",
+      "H(s) = 1/(s² + 2s + 5)",
+      "H(s) = 1/(s - 1)",
+      "H(s) = 1/s"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "Cực lần lượt là -2 và -1 ± 2j nằm hẳn ở nửa trái; cực s = 1 và s = 0 không thỏa."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những phát biểu nào về miền hội tụ (ROC) của biến đổi Laplace là đúng? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "ROC không chứa cực nào",
+      "ROC của tín hiệu bên phải là nửa mặt phẳng bên phải một đường thẳng đứng",
+      "Hệ nhân quả ổn định có ROC chứa trục jω",
+      "ROC luôn chứa ít nhất một cực"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "ROC bị giới hạn bởi cực và không bao giờ chứa cực."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những cặp biến đổi Z nào sau đây là đúng? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "δ[n - 2] ↔ z^(-2)",
+      "u[n] ↔ 1/(1 - z^(-1)), |z| > 1",
+      "a^n u[n] ↔ 1/(1 - az)",
+      "x[n] * h[n] ↔ X(z)H(z)"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Công thức đúng của a^n u[n] là 1/(1 - a z^(-1))."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Biến đổi Laplace một phía thuận tiện để giải phương trình vi phân có điều kiện đầu khác 0.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Tính chất đạo hàm chứa trực tiếp các điều kiện đầu x(0-)."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Hệ rời rạc nhân quả ổn định khi các cực của H(z) nằm ngoài đường tròn đơn vị.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Cần mọi cực nằm bên trong đường tròn đơn vị."
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "topic": "Lấy mẫu và khôi phục tín hiệu",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Định lý lấy mẫu Nyquist-Shannon cho tín hiệu giới hạn băng tần fmax yêu cầu:",
+     "options": [
+      "fs > fmax/2",
+      "fs = fmax",
+      "fs < 2·fmax",
+      "fs > 2·fmax"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Tần số lấy mẫu phải lớn hơn hai lần thành phần tần số cao nhất."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tín hiệu giới hạn băng tần 5 kHz cần tần số lấy mẫu tối thiểu (tốc độ Nyquist) là:",
+     "options": [
+      "10 kHz",
+      "5 kHz",
+      "2,5 kHz",
+      "20 kHz"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "fN = 2·fmax = 10 kHz."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hiện tượng chồng phổ (aliasing) xảy ra khi:",
+     "options": [
+      "tần số lấy mẫu lớn hơn hai lần tần số cao nhất",
+      "số bit lượng tử hóa quá nhỏ",
+      "tần số lấy mẫu nhỏ hơn hai lần tần số cao nhất của tín hiệu",
+      "tín hiệu có biên độ quá lớn"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Các bản sao phổ lặp lại chồng lên nhau khi fs < 2fmax."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tín hiệu cos(2π·1000t) được lấy mẫu với fs = 1500 Hz. Tần số biểu kiến (alias) quan sát được là:",
+     "options": [
+      "1000 Hz",
+      "500 Hz",
+      "1500 Hz",
+      "250 Hz"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "|1000 - 1500| = 500 Hz nằm trong khoảng [0, fs/2]."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bộ lọc chống chồng phổ (anti-aliasing filter) là bộ lọc:",
+     "options": [
+      "thông cao đặt trước bộ lấy mẫu",
+      "thông thấp đặt sau bộ khôi phục",
+      "chắn dải đặt tại tần số lấy mẫu",
+      "thông thấp đặt trước bộ lấy mẫu"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Nó giới hạn băng tần tín hiệu dưới fs/2 trước khi lấy mẫu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Khôi phục lý tưởng tín hiệu từ các mẫu được thực hiện bằng:",
+     "options": [
+      "nội suy sinc (bộ lọc thông thấp lý tưởng)",
+      "nội suy bậc thang bằng sinc bình phương",
+      "bộ lọc thông cao lý tưởng",
+      "bộ lọc chắn dải tại fs"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Bộ lọc thông thấp lý tưởng có đáp ứng xung dạng sinc."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Phổ của tín hiệu sau lấy mẫu lý tưởng với tần số fs là:",
+     "options": [
+      "phổ gốc bị nén về băng [-fs, fs]",
+      "phổ gốc nhân với fs",
+      "phổ gốc lặp lại tuần hoàn với chu kỳ fs",
+      "chỉ có thành phần tại các bội của fs"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Nhân với chuỗi xung Dirac tương ứng tích chập phổ với chuỗi xung tại kfs."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lấy mẫu lý tưởng trong miền thời gian được mô hình hóa bằng:",
+     "options": [
+      "tích chập tín hiệu với chuỗi xung Dirac",
+      "nhân tín hiệu với chuỗi xung Dirac chu kỳ Ts",
+      "nhân tín hiệu với hàm bước nhảy",
+      "chia tín hiệu cho chuỗi xung Dirac"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "xs(t) = x(t)·Σδ(t - nTs)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tín hiệu x(t) = cos(2π·100t) + cos(2π·300t) có tốc độ Nyquist là:",
+     "options": [
+      "200 Hz",
+      "300 Hz",
+      "800 Hz",
+      "600 Hz"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "fmax = 300 Hz nên tốc độ Nyquist = 600 Hz."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Số mức lượng tử của bộ ADC 8 bit là:",
+     "options": [
+      "256",
+      "8",
+      "128",
+      "512"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "2^8 = 256."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Với tín hiệu sin đầy thang, SNR lượng tử hóa lý tưởng của ADC 10 bit xấp xỉ:",
+     "options": [
+      "48 dB",
+      "74 dB",
+      "62 dB",
+      "80 dB"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "SNR ≈ 6,02N + 1,76 = 62 dB."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tín hiệu giới hạn băng 4 kHz lấy mẫu ở 8 kHz. Số mẫu thu được trong 2 ms là:",
+     "options": [
+      "8",
+      "16",
+      "4",
+      "32"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "N = fs·t = 8000·0,002 = 16."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tín hiệu hình sin 1 kHz lấy mẫu ở 8 kHz có tần số số (rad/mẫu) bằng:",
+     "options": [
+      "π/8",
+      "π/2",
+      "2π/1000",
+      "π/4"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "ω = 2πf/fs = 2π/8 = π/4."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mạch giữ bậc không (zero-order hold) tạo tín hiệu liên tục từ các mẫu bằng cách:",
+     "options": [
+      "giữ không đổi giá trị mẫu trong một chu kỳ lấy mẫu",
+      "nội suy tuyến tính giữa hai mẫu liền kề",
+      "đặt các mẫu bằng 0 giữa các thời điểm lấy mẫu",
+      "dùng đa thức bậc hai qua ba mẫu"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "ZOH cho dạng sóng bậc thang."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những biện pháp nào giúp tránh hiện tượng chồng phổ? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Tăng tần số lấy mẫu",
+      "Dùng bộ lọc chống chồng phổ trước khi lấy mẫu",
+      "Giảm tần số lấy mẫu",
+      "Tăng số bit lượng tử hóa"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "Chồng phổ liên quan tới fs và băng tần, không liên quan tới số bit."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những điều kiện nào cần để khôi phục hoàn hảo tín hiệu từ các mẫu? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Tín hiệu giới hạn băng tần",
+      "Tần số lấy mẫu lớn hơn hai lần tần số cao nhất",
+      "Dùng nội suy sinc (lọc thông thấp lý tưởng)",
+      "Tín hiệu phải tuần hoàn"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Tính tuần hoàn không phải là điều kiện của định lý lấy mẫu."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những công đoạn nào thuộc quá trình chuyển đổi tương tự-số (A/D)? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Lấy mẫu",
+      "Lượng tử hóa",
+      "Mã hóa",
+      "Biến đổi Laplace"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "A/D gồm lấy mẫu, lượng tử hóa và mã hóa nhị phân."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Tăng số bit lượng tử hóa làm giảm nhiễu lượng tử hóa.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Mỗi bit thêm làm giảm bước lượng tử một nửa, SNR tăng khoảng 6 dB."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Tốc độ Nyquist bằng một nửa tần số cao nhất của tín hiệu.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Tốc độ Nyquist bằng hai lần tần số cao nhất."
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "topic": "Phân tích hệ thống trong miền tần số",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đáp ứng tần số H(jω) của hệ LTI là:",
+     "options": [
+      "biến đổi Fourier của đáp ứng xung h(t)",
+      "đạo hàm của h(t)",
+      "biến đổi Fourier của đáp ứng bước nhảy",
+      "tích phân của |h(t)|"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "H(jω) = Y(jω)/X(jω) = F{h(t)}."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đầu vào x(t) = cos(ω0t) qua hệ LTI ổn định, đầu ra ở trạng thái xác lập là:",
+     "options": [
+      "cos(ω0t)·H(0)",
+      "|H(jω0)|cos(ω0t)",
+      "|H(jω0)|cos(ω0t + ∠H(jω0))",
+      "cos(ω0t + ∠H(jω0))"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Hàm mũ phức là hàm riêng của hệ LTI."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hệ có H(jω) = 1/(1 + jω). Biên độ |H(j1)| bằng:",
+     "options": [
+      "1",
+      "1/√2",
+      "1/2",
+      "√2"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "|H(j1)| = 1/|1 + j| = 1/√2."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tần số cắt -3 dB của bộ lọc là tần số tại đó biên độ giảm còn:",
+     "options": [
+      "1/2 giá trị cực đại",
+      "1/4 giá trị cực đại",
+      "0 giá trị cực đại",
+      "1/√2 giá trị cực đại"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "20log10(1/√2) ≈ -3 dB."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mạch RC thông thấp có R·C = 1 ms. Tần số cắt fc xấp xỉ:",
+     "options": [
+      "159 Hz",
+      "1000 Hz",
+      "6,28 kHz",
+      "62,8 Hz"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "fc = 1/(2πRC) = 1/(2π·0,001) ≈ 159 Hz."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Độ trễ nhóm (group delay) của hệ được định nghĩa là:",
+     "options": [
+      "τg(ω) = φ(ω)/ω",
+      "τg(ω) = d|H(ω)|/dω",
+      "τg(ω) = -dφ(ω)/dω",
+      "τg(ω) = dφ(ω)/dω"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Độ trễ nhóm là âm đạo hàm của pha theo tần số."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hệ có pha tuyến tính theo tần số thì:",
+     "options": [
+      "độ trễ nhóm thay đổi theo tần số",
+      "độ trễ nhóm không đổi, tín hiệu không bị méo pha",
+      "biên độ luôn bằng 1",
+      "hệ phải là thông cao"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Pha φ = -ωt0 cho τg = t0 không đổi."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Điều kiện truyền không méo của hệ LTI là đáp ứng tần số có dạng:",
+     "options": [
+      "H(jω) = K·e^(-jω²t0)",
+      "H(jω) = K/(1 + jω)",
+      "H(jω) = K·ω",
+      "H(jω) = K·e^(-jωt0)"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Biên độ hằng và pha tuyến tính chỉ nhân tín hiệu với K và làm trễ t0."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Quan hệ giữa phổ đầu ra, phổ đầu vào và đáp ứng tần số là:",
+     "options": [
+      "Y(jω) = H(jω)X(jω)",
+      "Y(jω) = H(jω) * X(jω)",
+      "Y(jω) = H(jω) + X(jω)",
+      "Y(jω) = X(jω)/H(jω)"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Tích chập thời gian tương ứng phép nhân trong miền tần số."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trên đồ thị Bode, mỗi cực đơn thực làm đường biên độ tiệm cận giảm với độ dốc:",
+     "options": [
+      "-6 dB/decade",
+      "-40 dB/decade",
+      "-20 dB/decade",
+      "+20 dB/decade"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Từ tần số góc của cực, |H| giảm một hệ số 10 mỗi decade."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hệ có H(s) = 10/(s + 10), đầu vào hằng x(t) = 2. Đầu ra xác lập là:",
+     "options": [
+      "20",
+      "2",
+      "0,2",
+      "0"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "H(0) = 1 nên thành phần một chiều được giữ nguyên."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bộ lọc thông cao lý tưởng:",
+     "options": [
+      "cho thành phần tần số thấp đi qua và chặn thành phần tần số cao",
+      "chỉ cho một dải tần hẹp đi qua",
+      "chặn một dải tần hẹp và cho phần còn lại đi qua",
+      "cho thành phần tần số cao đi qua và chặn thành phần tần số thấp"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Đó là định nghĩa của bộ lọc thông cao."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mật độ phổ năng lượng của đầu ra được tính bằng:",
+     "options": [
+      "|H(jω)|²·|X(jω)|²",
+      "|H(jω)|·|X(jω)|",
+      "|H(jω)|² + |X(jω)|²",
+      "H(jω)·X(jω)"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Bình phương hai vế của Y = HX."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hệ H(jω) = jω/(1 + jω) có tính chất lọc:",
+     "options": [
+      "thông thấp",
+      "thông dải",
+      "thông cao",
+      "chắn dải"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "|H| → 0 khi ω → 0 và → 1 khi ω → ∞."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Với hệ LTI thực, đáp ứng tần số H(jω) có những tính chất nào? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "|H(jω)| là hàm chẵn",
+      "∠H(jω) là hàm lẻ",
+      "H(-jω) = H*(jω)",
+      "H(jω) luôn là số thực"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Do h(t) thực nên H có đối xứng liên hợp."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Hệ truyền tín hiệu không méo cần thỏa những điều kiện nào? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Biên độ |H| không đổi trong băng tần tín hiệu",
+      "Pha tuyến tính theo tần số",
+      "Độ trễ nhóm hằng số",
+      "Pha bằng 0 tại mọi tần số"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Pha không nhất thiết bằng 0; chỉ cần tuyến tính."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Hệ có H(jω) = 1/(1 + jω/ω0) có những đặc điểm nào? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "là bộ lọc thông thấp",
+      "|H(0)| = 1",
+      "|H(jω0)| = 1/√2",
+      "là bộ lọc thông cao"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Đây là lọc thông thấp bậc nhất với tần số cắt ω0."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Với hệ LTI ổn định, đầu vào hình sin cho đầu ra xác lập là hình sin có cùng tần số.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Hệ LTI không tạo ra tần số mới, chỉ thay đổi biên độ và pha."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Đáp ứng pha của hệ LTI có thể thay đổi tần số của tín hiệu hình sin ở đầu vào.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Hệ LTI chỉ thay đổi biên độ và pha, không đổi tần số."
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "topic": "Bộ lọc số FIR và IIR",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bộ lọc FIR có đặc điểm:",
+     "options": [
+      "đáp ứng xung có độ dài vô hạn, đầu ra có phản hồi",
+      "chỉ dùng được cho tín hiệu tuần hoàn",
+      "đáp ứng xung h[n] có độ dài hữu hạn, y[n] = Σ bk·x[n - k]",
+      "luôn có hàm truyền với cực ngoài đường tròn đơn vị"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "FIR chỉ dùng các mẫu đầu vào (không phản hồi), nên đáp ứng xung hữu hạn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bộ lọc IIR được đặc trưng bởi:",
+     "options": [
+      "đáp ứng xung có độ dài hữu hạn",
+      "phương trình sai phân có phản hồi y[n - k]",
+      "chỉ chứa các số hạng x[n - k]",
+      "luôn có pha tuyến tính chính xác"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Thành phần phản hồi tạo ra đáp ứng xung có độ dài vô hạn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bộ lọc FIR nhân quả có pha tuyến tính khi đáp ứng xung h[n] (n = 0..N-1):",
+     "options": [
+      "là dãy tăng dần",
+      "có tổng bằng 0",
+      "chỉ gồm các giá trị dương",
+      "đối xứng hoặc phản đối xứng qua tâm"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Điều kiện h[n] = ±h[N - 1 - n] đảm bảo pha tuyến tính."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hệ y[n] = (x[n] + x[n - 1])/2 là bộ lọc:",
+     "options": [
+      "thông thấp",
+      "thông cao",
+      "thông dải",
+      "chắn dải"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "H(e^jω) = e^(-jω/2)cos(ω/2): bằng 1 tại ω = 0 và bằng 0 tại ω = π."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bộ lọc FIR có 11 hệ số h[0..10] có bậc là:",
+     "options": [
+      "11",
+      "9",
+      "10",
+      "12"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Bậc = số hệ số - 1."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bộ lọc nhân quả có H(z) = 1/(1 - 0,8z^(-1)) có đặc điểm:",
+     "options": [
+      "là FIR, ổn định",
+      "là IIR, ổn định vì cực tại z = 0,8",
+      "là IIR, không ổn định vì cực tại z = 0,8",
+      "là FIR, không ổn định"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Có phản hồi nên là IIR, |0,8| < 1 nên ổn định."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong phương pháp cửa sổ thiết kế FIR, đáp ứng xung lý tưởng hd[n] được:",
+     "options": [
+      "tích chập với w[n]",
+      "chia cho w[n]",
+      "lấy biến đổi Laplace",
+      "nhân với cửa sổ w[n] để cắt ngắn"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "h[n] = hd[n]·w[n] có độ dài hữu hạn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "So với cửa sổ chữ nhật, cửa sổ Hamming cho:",
+     "options": [
+      "búp phụ thấp hơn nhưng vùng chuyển tiếp rộng hơn",
+      "búp phụ cao hơn và vùng chuyển tiếp hẹp hơn",
+      "búp phụ thấp hơn và vùng chuyển tiếp hẹp hơn",
+      "cùng búp phụ nhưng vùng chuyển tiếp rộng hơn"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Hamming đánh đổi độ rộng dải chuyển tiếp lấy suy hao dải chắn lớn hơn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Phép biến đổi song tuyến (bilinear transform) ánh xạ:",
+     "options": [
+      "s = (1/T)ln z chỉ gần đúng",
+      "s = T(1 - z^(-1))",
+      "s = (2/T)(1 - z^(-1))/(1 + z^(-1))",
+      "z = s·T"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Công thức bilinear ánh xạ trục jω lên đường tròn đơn vị."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "So với phương pháp bất biến xung, biến đổi song tuyến:",
+     "options": [
+      "gây chồng phổ nhưng không làm méo tần số",
+      "không gây chồng phổ nhưng làm méo (warping) trục tần số",
+      "giữ nguyên đáp ứng xung",
+      "chỉ áp dụng cho bộ lọc FIR"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Bilinear ánh xạ toàn bộ trục jω vào một vòng tròn đơn vị."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hệ y[n] = x[n] - x[n - 1] là bộ lọc:",
+     "options": [
+      "thông thấp, bằng 2 tại ω = 0",
+      "thông dải, cực đại tại ω = π/2",
+      "thông tất cả (all-pass)",
+      "thông cao, bằng 0 tại ω = 0"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Tại ω = 0 hai thành phần triệt tiêu nhau; tại ω = π biên độ là 2."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bộ lọc trung bình trượt 4 điểm y[n] = (1/4)Σ x[n - k] (k = 0..3) có độ lợi tại tần số 0 là:",
+     "options": [
+      "1",
+      "4",
+      "1/4",
+      "0"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Σ h[n] = 4·(1/4) = 1."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hệ nhân quả y[n] = 0,5y[n - 1] + x[n] với đầu vào δ[n] có h[3] bằng:",
+     "options": [
+      "0,5",
+      "0,25",
+      "0,125",
+      "1,5"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "h[n] = 0,5^n u[n], nên h[3] = 0,125."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những ưu điểm nào sau đây là của bộ lọc FIR? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "luôn ổn định",
+      "có thể có pha tuyến tính chính xác",
+      "luôn cần bậc thấp hơn IIR cho cùng yêu cầu",
+      "chỉ thiết kế được từ bộ lọc tương tự"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "FIR thường cần bậc cao hơn IIR; thiết kế FIR không cần mẫu tương tự."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những phương pháp nào dùng để thiết kế bộ lọc IIR từ bộ lọc tương tự? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "bất biến xung",
+      "biến đổi song tuyến",
+      "phương pháp cửa sổ",
+      "lấy mẫu tần số"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "Hai phương pháp sau là phương pháp thiết kế FIR."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những hàm nào là cửa sổ dùng trong thiết kế bộ lọc FIR? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "Hamming",
+      "Hann",
+      "Blackman",
+      "Butterworth"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Butterworth là họ bộ lọc IIR, không phải cửa sổ."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Bộ lọc FIR nhân quả có đáp ứng xung đối xứng qua tâm luôn có pha tuyến tính.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Đối xứng chẵn hoặc lẻ qua tâm cho pha tuyến tính chính xác."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Mọi bộ lọc IIR nhân quả đều ổn định.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Chỉ ổn định khi mọi cực nằm trong đường tròn đơn vị."
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "topic": "Điều chế AM và FM",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tín hiệu AM thông thường (có sóng mang) với tin tức m(t) có dạng:",
+     "options": [
+      "s(t) = Ac·m(t)cos(2πfc·t)",
+      "s(t) = Ac[1 + μ·m(t)]cos(2πfc·t)",
+      "s(t) = Ac·cos(2πfc·t + kp·m(t))",
+      "s(t) = Ac·cos(2πfc·t) + m(t)"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Bao của AM chứa 1 + μm(t)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Điều chế quá mức (overmodulation) trong AM xảy ra khi:",
+     "options": [
+      "μ < 1",
+      "μ = 0",
+      "fc < 2W",
+      "độ sâu điều chế μ > 1"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Khi μ > 1 bao bị đảo pha và méo khi tách sóng bao."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Độ rộng băng tần của tín hiệu AM thông thường với tin tức có băng tần W là:",
+     "options": [
+      "2W",
+      "W",
+      "4W",
+      "W/2"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Hai dải bên, mỗi dải rộng W."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hiệu suất công suất của AM tone đơn với μ = 1 là:",
+     "options": [
+      "1/2 (50%)",
+      "2/3 (67%)",
+      "1/3 (khoảng 33%)",
+      "100%"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "η = μ²/(2 + μ²) = 1/3."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Máy phát AM tone đơn có công suất sóng mang 100 W, μ = 0,5. Tổng công suất phát là:",
+     "options": [
+      "125 W",
+      "112,5 W",
+      "100 W",
+      "150 W"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "PT = Pc(1 + μ²/2) = 100(1 + 0,125) = 112,5 W."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Điều chế DSB-SC (triệt sóng mang) so với AM thông thường:",
+     "options": [
+      "hiệu quả công suất thấp hơn và tách bao hình đơn giản",
+      "băng thông hẹp hơn một nửa",
+      "giải điều chế bằng mạch tách bao",
+      "hiệu quả công suất cao hơn nhưng phải giải điều chế đồng bộ"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Không phát sóng mang nên toàn bộ công suất ở dải bên, nhưng cần sóng mang đồng pha tại máy thu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Độ rộng băng tần của tín hiệu SSB với tin tức có băng tần W là:",
+     "options": [
+      "W",
+      "2W",
+      "W/2",
+      "4W"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "SSB chỉ truyền một dải bên."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Máy thu AM thông thường (μ ≤ 1) có thể giải điều chế đơn giản bằng:",
+     "options": [
+      "bộ giải điều chế đồng bộ buộc phải có",
+      "bộ lọc thông cao",
+      "mạch tách sóng bao (envelope detector)",
+      "bộ lấy mẫu"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Bao của tín hiệu tỷ lệ với 1 + μm(t) khi μ ≤ 1."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong điều chế FM, tần số tức thời của sóng điều chế là:",
+     "options": [
+      "fi(t) = fc·m(t)",
+      "fi(t) = fc + kf·m(t)",
+      "fi(t) = fc",
+      "fi(t) = kf·fc"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Tần số tức thời lệch khỏi fc tỷ lệ với tin tức."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Quy tắc Carson cho băng thông FM: B ≈ 2(Δf + W). Với Δf = 75 kHz, W = 15 kHz thì B bằng:",
+     "options": [
+      "90 kHz",
+      "30 kHz",
+      "150 kHz",
+      "180 kHz"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "B = 2(75 + 15) = 180 kHz."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Độ lệch tần Δf = 10 kHz, tần số tin tức đơn âm fm = 2 kHz. Chỉ số điều chế FM β bằng:",
+     "options": [
+      "5",
+      "0,2",
+      "20",
+      "12"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "β = Δf/fm = 10/2 = 5."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "So với AM, FM có đặc điểm:",
+     "options": [
+      "chống nhiễu kém hơn và băng thông hẹp hơn",
+      "chống nhiễu tốt hơn và băng thông hẹp hơn",
+      "chống nhiễu tốt hơn nhưng cần băng thông rộng hơn",
+      "chống nhiễu và băng thông như nhau"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "FM đổi băng thông lấy tỷ số tín trên tạp."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Biên độ của sóng FM:",
+     "options": [
+      "tỷ lệ với m(t)",
+      "không đổi theo thời gian",
+      "tỷ lệ với đạo hàm của m(t)",
+      "bằng 0 khi m(t) = 0"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Thông tin nằm ở pha/tần số, biên độ giữ Ac."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những đặc điểm nào sau đây đúng với AM thông thường? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "phổ chứa sóng mang và hai dải bên",
+      "có thể giải điều chế bằng tách sóng bao",
+      "băng thông là 2W",
+      "toàn bộ công suất truyền mang tin tức"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Phần lớn công suất nằm ở sóng mang, không mang tin."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những phát biểu nào sau đây đúng với điều chế FM? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "biên độ sóng không đổi",
+      "tần số tức thời thay đổi theo m(t)",
+      "băng thông ước lượng bằng quy tắc Carson",
+      "băng thông luôn bằng W"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Băng thông FM lớn hơn nhiều so với W."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "Những loại điều chế nào cần giải điều chế đồng bộ (sóng mang cục bộ đồng pha)? (Chọn tất cả đáp án đúng)",
+     "options": [
+      "DSB-SC",
+      "SSB",
+      "AM thông thường với μ ≤ 1 (tách bao)",
+      "FM dùng tách bao"
+     ],
+     "correct": [
+      0,
+      1
+     ],
+     "explanation": "AM thông thường dùng tách bao; DSB-SC và SSB cần sóng mang cục bộ."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Với AM thông thường có μ ≤ 1, bao của tín hiệu tỷ lệ với 1 + μm(t).",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Đó là lý do tách sóng bao khôi phục được tin tức."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Băng thông của tín hiệu FM luôn bằng băng thông của tín hiệu tin tức.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Băng thông FM xấp xỉ 2(Δf + W), lớn hơn W."
+    }
+   ]
+  }
+ ]
+}

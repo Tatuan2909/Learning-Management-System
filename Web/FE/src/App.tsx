@@ -1,12 +1,15 @@
-import React, { useState, useEffect, Suspense } from 'react';
-import { BookOpen, GraduationCap, LayoutDashboard, Award, Bell, Sparkles, Menu, X, Edit3, Users, Activity, FileText, Settings, Building2, Landmark } from 'lucide-react';
+import React, { useState, useEffect, useRef, Suspense } from 'react';
+import { Routes, Route, Navigate, Outlet, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { BookOpen, GraduationCap, LayoutDashboard, Award, Bell, Sparkles, Menu, X, Users, Activity, FileText, Settings, Building2, CalendarRange } from 'lucide-react';
 import { UpcomingDeadlinesWidget } from './components/UpcomingDeadlinesWidget';
+import { UpcomingExamsWidget } from './components/UpcomingExamsWidget';
 import { ProfileDropdown } from './components/ProfileDropdown';
 import { NotificationBell } from './components/NotificationBell';
-import { UpcomingDeadline, AuthUser, CourseItem } from './types';
+import { AuthUser, CourseItem } from './types';
 import api from './api/axios';
 import { signalRService } from './services/signalRService';
 import { useLanguage } from './context/LanguageContext';
+import { useCurrentSemester } from './api/semesters';
 
 // Lazy loading route components for code splitting & bundle performance
 const CoursesPage = React.lazy(() => import('./components/CoursesPage').then(m => ({ default: m.CoursesPage })));
@@ -27,8 +30,145 @@ const PageLoader: React.FC = () => (
   </div>
 );
 
+// ---------------------------------------------------------------------------
+// Route helpers
+// ---------------------------------------------------------------------------
+
+type Role = AuthUser['role'];
+type AdminTab = 'overview' | 'users' | 'departments' | 'majors' | 'semesters' | 'courses' | 'logs' | 'settings';
+type TeacherTab = 'overview' | 'courses';
+
+const ADMIN_TABS: AdminTab[] = ['overview', 'users', 'departments', 'majors', 'semesters', 'courses', 'logs', 'settings'];
+
+export const homePathFor = (role: Role): string =>
+  role === 'ADMIN' ? '/admin' : role === 'TEACHER' ? '/teacher' : '/';
+
+export const profilePathFor = (role: Role): string => (role === 'ADMIN' ? '/admin/profile' : '/profile');
+
+export const adminTabPath = (tab: AdminTab): string => (tab === 'overview' ? '/admin' : `/admin/${tab}`);
+
+export const teacherPath = (tab: TeacherTab, courseId: string | null): string =>
+  tab === 'overview' ? '/teacher' : courseId ? `/teacher/courses/${encodeURIComponent(courseId)}` : '/teacher/courses';
+
+export const studyPath = (courseId?: string, activityId?: string): string => {
+  const base = courseId ? `/study/${encodeURIComponent(courseId)}` : '/study';
+  return activityId ? `${base}?activity=${encodeURIComponent(activityId)}` : base;
+};
+
+/** Parses the current location into the admin tab (null when not on an admin tab route). */
+const getAdminTabFromPath = (pathname: string): AdminTab | null => {
+  if (pathname === '/admin' || pathname === '/admin/') return 'overview';
+  const m = pathname.match(/^\/admin\/([^/]+)\/?$/);
+  if (m && (ADMIN_TABS as string[]).includes(m[1]) && m[1] !== 'overview') return m[1] as AdminTab;
+  return null;
+};
+
+/** Parses the current location into the teacher tab (null when not on a teacher dashboard route). */
+const getTeacherTabFromPath = (pathname: string): TeacherTab | null => {
+  if (pathname === '/teacher' || pathname === '/teacher/') return 'overview';
+  if (pathname === '/teacher/courses' || pathname.startsWith('/teacher/courses/')) return 'courses';
+  return null;
+};
+
+// ---------------------------------------------------------------------------
+// Route element wrappers (module-level so React keeps their identity stable)
+// ---------------------------------------------------------------------------
+
+const TeacherRoute: React.FC<{ user: AuthUser }> = ({ user }) => {
+  const navigate = useNavigate();
+  const params = useParams();
+  const segments = (params['*'] || '').split('/').filter(Boolean);
+  const isValid =
+    segments.length === 0 || (segments[0] === 'courses' && segments.length <= 2);
+  const tab: TeacherTab = segments.length === 0 ? 'overview' : 'courses';
+  const courseId = segments[0] === 'courses' && segments[1] ? decodeURIComponent(segments[1]) : null;
+
+  // TeacherDashboard may call onSelectCourse() and onTabChange() back-to-back in one handler
+  // (e.g. select course then switch tab). Accumulate both and navigate once.
+  const pending = useRef<{ tab: TeacherTab; courseId: string | null }>({ tab, courseId });
+  const scheduled = useRef(false);
+  if (!scheduled.current) {
+    pending.current = { tab, courseId };
+  }
+  const flush = () => {
+    if (scheduled.current) return;
+    scheduled.current = true;
+    queueMicrotask(() => {
+      scheduled.current = false;
+      const next = teacherPath(pending.current.tab, pending.current.courseId);
+      navigate(next);
+    });
+  };
+
+  if (!isValid) {
+    return <Navigate to="/teacher" replace />;
+  }
+
+  return (
+    <TeacherDashboard
+      user={user}
+      activeTab={tab}
+      onTabChange={(nextTab) => {
+        pending.current = {
+          tab: nextTab,
+          courseId: nextTab === 'courses' ? pending.current.courseId : null
+        };
+        flush();
+      }}
+      selectedCourseId={courseId}
+      onSelectCourse={(nextCourseId) => {
+        pending.current = { ...pending.current, courseId: nextCourseId };
+        flush();
+      }}
+    />
+  );
+};
+
+const AdminRoute: React.FC<{ user: AuthUser }> = ({ user }) => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const tab = getAdminTabFromPath(location.pathname);
+
+  if (!tab) {
+    return <Navigate to="/admin" replace />;
+  }
+
+  return <AdminDashboard user={user} activeTab={tab} onTabChange={(nextTab) => navigate(adminTabPath(nextTab))} />;
+};
+
+const StudyRoute: React.FC<{ studentId: string }> = ({ studentId }) => {
+  const navigate = useNavigate();
+  const { courseId } = useParams();
+  const [searchParams] = useSearchParams();
+
+  return (
+    <Suspense fallback={<PageLoader />}>
+      <CourseStudyPage
+        courseId={courseId}
+        studentId={studentId}
+        initialActivityId={searchParams.get('activity') || undefined}
+        onBack={() => navigate('/my-courses')}
+      />
+    </Suspense>
+  );
+};
+
+/** `/study` without a course id: fall back to the first enrolled course (or the enrolled-courses list). */
+const StudyFallbackRoute: React.FC<{ loading: boolean; course: CourseItem | null }> = ({ loading, course }) => {
+  const location = useLocation();
+  if (loading) return <PageLoader />;
+  if (course) return <Navigate to={`/study/${encodeURIComponent(course.id)}${location.search}`} replace />;
+  return <Navigate to="/my-courses" replace />;
+};
+
+// ---------------------------------------------------------------------------
+// App
+// ---------------------------------------------------------------------------
+
 export const App: React.FC = () => {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [user, setUser] = useState<AuthUser | null>(() => {
     const saved = localStorage.getItem('user_info');
     if (saved) {
@@ -40,30 +180,12 @@ export const App: React.FC = () => {
     }
     return null;
   });
+  const currentSemester = useCurrentSemester(user?.userId);
 
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'my-courses' | 'courses' | 'grades' | 'profile' | 'study'>('dashboard');
-  const [teacherTab, setTeacherTab] = useState<'overview' | 'courses'>('overview');
-  const [teacherCourseId, setTeacherCourseId] = useState<string | null>(null);
-  const [adminTab, setAdminTab] = useState<'overview' | 'users' | 'departments' | 'majors' | 'courses' | 'logs' | 'settings'>('overview');
-  const [studyCourseId, setStudyCourseId] = useState<string>('44444444-4444-4444-4444-444444444444');
   const [currentCourse, setCurrentCourse] = useState<CourseItem | null>(null);
   const [loadingCurrentCourse, setLoadingCurrentCourse] = useState<boolean>(true);
-  const [selectedActivityId, setSelectedActivityId] = useState<string | undefined>(undefined);
-  const [selectedDeadline, setSelectedDeadline] = useState<UpcomingDeadline | null>(null);
-  const [activeLesson, setActiveLesson] = useState<number>(1);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [courseAnnouncements, setCourseAnnouncements] = useState<any[]>([]);
-  const [isAdminPortal, setIsAdminPortal] = useState<boolean>(() => {
-    return typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
-  });
-
-  useEffect(() => {
-    const handlePopState = () => {
-      setIsAdminPortal(window.location.pathname.startsWith('/admin'));
-    };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
 
   useEffect(() => {
     if (user && user.role === 'STUDENT') {
@@ -71,8 +193,8 @@ export const App: React.FC = () => {
       api.get<CourseItem[]>('/courses/my-courses?studentId=' + user.userId)
         .then((res) => {
           if (res.data && res.data.length > 0) {
-            setCurrentCourse(res.data[0]);
-            setStudyCourseId(res.data[0].id);
+            // Ưu tiên học phần chưa hoàn thành; học phần đã kết thúc chỉ hiện khi không còn môn nào đang học
+            setCurrentCourse(res.data.find((c) => c.progressPercentage < 100) ?? res.data[0]);
           } else {
             setCurrentCourse(null);
           }
@@ -109,16 +231,15 @@ export const App: React.FC = () => {
     } catch {}
   }, []);
 
+  // Close the mobile menu whenever the route changes
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
+
   const resetNavigationState = () => {
-    setActiveTab('dashboard');
-    setTeacherTab('overview');
-    setTeacherCourseId(null);
-    setAdminTab('overview');
     setCurrentCourse(null);
     setLoadingCurrentCourse(true);
     setCourseAnnouncements([]);
-    setSelectedActivityId(undefined);
-    setSelectedDeadline(null);
     setMobileMenuOpen(false);
   };
 
@@ -133,78 +254,93 @@ export const App: React.FC = () => {
     await signalRService.stopConnection();
     resetNavigationState();
     setUser(null);
-    if (wasAdmin) {
-      setIsAdminPortal(true);
-      window.history.pushState({}, '', '/admin/login');
-    } else {
-      setIsAdminPortal(false);
-      window.history.pushState({}, '', '/');
-    }
+    navigate(wasAdmin ? '/admin/login' : '/login');
   };
 
   const handleLoginSuccess = (loggedInUser: AuthUser) => {
     resetNavigationState();
     setUser(loggedInUser);
-    if (loggedInUser.role === 'ADMIN') {
-      setAdminTab('overview');
-      window.history.pushState({}, '', '/');
-    }
+    navigate(homePathFor(loggedInUser.role), { replace: true });
   };
 
   const handleOpenStudyPage = (courseId: string, activityId?: string) => {
-    setStudyCourseId(courseId);
-    setSelectedActivityId(activityId);
-    setActiveTab('study');
+    navigate(studyPath(courseId, activityId));
   };
 
   if (!user) {
-    if (isAdminPortal) {
-      return (
-        <Suspense fallback={<PageLoader />}>
-          <AdminLoginPage
-            onLoginSuccess={handleLoginSuccess}
-            onBackToUserLogin={() => {
-              setIsAdminPortal(false);
-              window.history.pushState({}, '', '/');
-            }}
+    return (
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          <Route
+            path="/admin/*"
+            element={
+              <AdminLoginPage
+                onLoginSuccess={handleLoginSuccess}
+                onBackToUserLogin={() => navigate('/login')}
+              />
+            }
           />
-        </Suspense>
-      );
-    }
-    return (
-      <Suspense fallback={<PageLoader />}>
-        <LoginPage
-          onLoginSuccess={handleLoginSuccess}
-        />
+          <Route
+            path="/login"
+            element={
+              <LoginPage
+                onLoginSuccess={handleLoginSuccess}
+                onOpenAdminLogin={() => navigate('/admin/login')}
+              />
+            }
+          />
+          <Route path="*" element={<Navigate to="/login" replace />} />
+        </Routes>
       </Suspense>
     );
   }
 
-  const isRoleDashboardActive = activeTab === 'dashboard' || (user.role !== 'STUDENT' && activeTab !== 'profile');
+  const pathname = location.pathname;
+  const homePath = homePathFor(user.role);
+  const profilePath = profilePathFor(user.role);
+  const teacherTab = user.role === 'TEACHER' ? getTeacherTabFromPath(pathname) : null;
+  const adminTab = user.role === 'ADMIN' ? getAdminTabFromPath(pathname) : null;
 
-  // Dedicated full-page Course Player View
-  if (activeTab === 'study' && user.role === 'STUDENT') {
-    return (
-      <Suspense fallback={<PageLoader />}>
-        <CourseStudyPage
-          courseId={studyCourseId}
-          studentId={user.userId}
-          initialActivityId={selectedActivityId}
-          onBack={() => {
-            setSelectedActivityId(undefined);
-            setActiveTab('my-courses');
-          }}
-        />
-      </Suspense>
-    );
-  }
+  const goTo = (path: string) => {
+    navigate(path);
+    setMobileMenuOpen(false);
+  };
 
-  return (
+  type NavItem = { path: string; label: string; icon: React.ReactNode; active: boolean };
+
+  const teacherNavItems: NavItem[] = [
+    { path: '/teacher', label: t('teacherOverview'), icon: <Award className="w-4 h-4" />, active: teacherTab === 'overview' },
+    { path: '/teacher/courses', label: t('assignedCourses'), icon: <BookOpen className="w-4 h-4" />, active: teacherTab === 'courses' }
+  ];
+
+  const adminNavItems: NavItem[] = [
+    { path: adminTabPath('overview'), label: t('systemOverview'), icon: <Activity className="w-4 h-4" />, active: adminTab === 'overview' },
+    { path: adminTabPath('users'), label: t('userManagement'), icon: <Users className="w-4 h-4" />, active: adminTab === 'users' },
+    { path: adminTabPath('departments'), label: t('departmentManagement'), icon: <Building2 className="w-4 h-4" />, active: adminTab === 'departments' },
+    { path: adminTabPath('majors'), label: t('majorManagement'), icon: <GraduationCap className="w-4 h-4" />, active: adminTab === 'majors' },
+    { path: adminTabPath('semesters'), label: t('semesterManagement'), icon: <CalendarRange className="w-4 h-4" />, active: adminTab === 'semesters' },
+    { path: adminTabPath('courses'), label: t('courseManagement'), icon: <BookOpen className="w-4 h-4" />, active: adminTab === 'courses' },
+    { path: adminTabPath('logs'), label: t('securityLogs'), icon: <FileText className="w-4 h-4" />, active: adminTab === 'logs' },
+    { path: adminTabPath('settings'), label: t('systemSettings'), icon: <Settings className="w-4 h-4" />, active: adminTab === 'settings' }
+  ];
+
+  const studentNavItems: NavItem[] = [
+    { path: '/', label: t('dashboard'), icon: <LayoutDashboard className="w-4 h-4" />, active: pathname === '/' },
+    { path: '/my-courses', label: t('myCourses'), icon: <BookOpen className="w-4 h-4" />, active: pathname === '/my-courses' },
+    { path: '/courses', label: t('allCourses'), icon: <Sparkles className="w-4 h-4" />, active: pathname === '/courses' },
+    { path: '/grades', label: t('grades'), icon: <Award className="w-4 h-4" />, active: pathname === '/grades' }
+  ];
+
+  const navItems = user.role === 'TEACHER' ? teacherNavItems : user.role === 'ADMIN' ? adminNavItems : studentNavItems;
+  // Admin desktop tabs used slightly tighter horizontal padding than teacher/student tabs.
+  const desktopPadding = user.role === 'ADMIN' ? 'px-3' : 'px-3.5';
+
+  const shell = (
     <div className="min-h-screen bg-[#f8fafc] text-slate-800 flex flex-col w-full font-sans antialiased">
       {/* Calm White Header / Navbar */}
       <header className="bg-white text-slate-800 border-b border-slate-200/90 sticky top-0 z-50 shadow-2xs w-full">
         <div className="w-full px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
-          
+
           {/* Left Section: Logo & Mobile Toggle */}
           <div className="flex items-center gap-3 md:gap-8 flex-1 min-w-0">
             {/* Mobile Nav Hamburger */}
@@ -218,187 +354,33 @@ export const App: React.FC = () => {
             {/* Logo */}
             <div
               className="flex items-center gap-2.5 cursor-pointer flex-shrink-0"
-              onClick={() => {
-                setActiveTab('dashboard');
-                if (user.role === 'TEACHER') setTeacherTab('overview');
-                if (user.role === 'ADMIN') setAdminTab('overview');
-              }}
+              onClick={() => navigate(homePath)}
             >
-              <div className="p-2 bg-blue-600 rounded-xl shadow-xs">
-                <GraduationCap className="w-5 h-5 text-white" />
+              <div className="p-1.5 bg-blue-600 rounded-lg">
+                <GraduationCap className="w-5 h-5 text-white" strokeWidth={1.5} />
               </div>
               <div className="hidden sm:block">
-                <h1 className="font-extrabold text-base leading-none tracking-tight text-slate-900">{t('lmsTitle')}</h1>
-                <span className="text-[10px] text-blue-600 font-mono font-medium mt-0.5 inline-block">{t('lmsSubtitle')}</span>
+                <h1 className="font-semibold text-base leading-none text-slate-900">{t('lmsTitle')}</h1>
+                <span className="text-xs text-slate-500 mt-0.5 inline-block">{t('lmsSubtitle')}</span>
               </div>
             </div>
 
             {/* Desktop Navigation Links */}
             <nav className="hidden md:flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
-              {/* Teacher Navigation Tabs */}
-              {user.role === 'TEACHER' && (
-                <>
-                  <button
-                    onClick={() => { setActiveTab('dashboard'); setTeacherTab('overview'); }}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap ${
-                      isRoleDashboardActive && teacherTab === 'overview'
-                        ? 'bg-blue-600 text-white shadow-2xs'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                    }`}
-                  >
-                    <Award className="w-4 h-4" />
-                    <span>{t('teacherOverview')}</span>
-                  </button>
-                  <button
-                    onClick={() => {
-                      setActiveTab('dashboard');
-                      setTeacherTab('courses');
-                      setTeacherCourseId(null);
-                    }}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap ${
-                      isRoleDashboardActive && teacherTab === 'courses'
-                        ? 'bg-blue-600 text-white shadow-2xs'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                    }`}
-                  >
-                    <BookOpen className="w-4 h-4" />
-                    <span>{t('assignedCourses')}</span>
-                  </button>
-                </>
-              )}
-
-              {/* Admin Navigation Tabs */}
-              {user.role === 'ADMIN' && (
-                <>
-                  <button
-                    onClick={() => { setActiveTab('dashboard'); setAdminTab('overview'); }}
-                    className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap ${
-                      isRoleDashboardActive && adminTab === 'overview'
-                        ? 'bg-blue-600 text-white shadow-2xs'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                    }`}
-                  >
-                    <Activity className="w-4 h-4" />
-                    <span>{t('systemOverview')}</span>
-                  </button>
-                  <button
-                    onClick={() => { setActiveTab('dashboard'); setAdminTab('users'); }}
-                    className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap ${
-                      isRoleDashboardActive && adminTab === 'users'
-                        ? 'bg-blue-600 text-white shadow-2xs'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                    }`}
-                  >
-                    <Users className="w-4 h-4" />
-                    <span>{t('userManagement')}</span>
-                  </button>
-                  <button
-                    onClick={() => { setActiveTab('dashboard'); setAdminTab('departments'); }}
-                    className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap ${
-                      isRoleDashboardActive && adminTab === 'departments'
-                        ? 'bg-blue-600 text-white shadow-2xs'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                    }`}
-                  >
-                    <Building2 className="w-4 h-4" />
-                    <span>{t('departmentManagement')}</span>
-                  </button>
-                  <button
-                    onClick={() => { setActiveTab('dashboard'); setAdminTab('majors'); }}
-                    className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap ${
-                      isRoleDashboardActive && adminTab === 'majors'
-                        ? 'bg-blue-600 text-white shadow-2xs'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                    }`}
-                  >
-                    <GraduationCap className="w-4 h-4" />
-                    <span>{t('majorManagement')}</span>
-                  </button>
-                  <button
-                    onClick={() => { setActiveTab('dashboard'); setAdminTab('courses'); }}
-                    className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap ${
-                      isRoleDashboardActive && adminTab === 'courses'
-                        ? 'bg-blue-600 text-white shadow-2xs'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                    }`}
-                  >
-                    <BookOpen className="w-4 h-4" />
-                    <span>{t('courseManagement')}</span>
-                  </button>
-                  <button
-                    onClick={() => { setActiveTab('dashboard'); setAdminTab('logs'); }}
-                    className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap ${
-                      isRoleDashboardActive && adminTab === 'logs'
-                        ? 'bg-blue-600 text-white shadow-2xs'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                    }`}
-                  >
-                    <FileText className="w-4 h-4" />
-                    <span>{t('securityLogs')}</span>
-                  </button>
-                  <button
-                    onClick={() => { setActiveTab('dashboard'); setAdminTab('settings'); }}
-                    className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap ${
-                      isRoleDashboardActive && adminTab === 'settings'
-                        ? 'bg-blue-600 text-white shadow-2xs'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                    }`}
-                  >
-                    <Settings className="w-4 h-4" />
-                    <span>{t('systemSettings')}</span>
-                  </button>
-                </>
-              )}
-
-              {/* Student Navigation Tabs */}
-              {user.role === 'STUDENT' && (
-                <>
-                  <button
-                    onClick={() => setActiveTab('dashboard')}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap ${
-                      activeTab === 'dashboard'
-                        ? 'bg-blue-600 text-white shadow-2xs'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                    }`}
-                  >
-                    <LayoutDashboard className="w-4 h-4" />
-                    <span>{t('dashboard')}</span>
-                  </button>
-                  <button
-                    onClick={() => setActiveTab('my-courses')}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap ${
-                      activeTab === 'my-courses'
-                        ? 'bg-blue-600 text-white shadow-2xs'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                    }`}
-                  >
-                    <BookOpen className="w-4 h-4" />
-                    <span>{t('myCourses')}</span>
-                  </button>
-                  <button
-                    onClick={() => setActiveTab('courses')}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap ${
-                      activeTab === 'courses'
-                        ? 'bg-blue-600 text-white shadow-2xs'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                    }`}
-                  >
-                    <Sparkles className="w-4 h-4" />
-                    <span>{t('allCourses')}</span>
-                  </button>
-                  <button
-                    onClick={() => setActiveTab('grades')}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap ${
-                      activeTab === 'grades'
-                        ? 'bg-blue-600 text-white shadow-2xs'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                    }`}
-                  >
-                    <Award className="w-4 h-4" />
-                    <span>{t('grades')}</span>
-                  </button>
-                </>
-              )}
+              {navItems.map((item) => (
+                <button
+                  key={item.path}
+                  onClick={() => navigate(item.path)}
+                  className={`${desktopPadding} py-2 rounded-lg text-sm transition-colors flex items-center gap-2 whitespace-nowrap ${
+                    item.active
+                      ? 'bg-slate-100 text-slate-900 font-medium shadow-[inset_0_0_0_1px_rgba(15,23,42,0.06)]'
+                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                  }`}
+                >
+                  {item.icon}
+                  <span>{item.label}</span>
+                </button>
+              ))}
             </nav>
           </div>
 
@@ -408,14 +390,19 @@ export const App: React.FC = () => {
               userId={user.userId}
               onNavigateToUrl={(url) => {
                 if (url.includes('/course/')) {
-                  setActiveTab('my-courses');
+                  if (user.role === 'STUDENT') {
+                    navigate('/my-courses');
+                  } else if (pathname === profilePath) {
+                    // Non-student roles: leave the profile page and return to the role dashboard
+                    navigate(homePath);
+                  }
                 }
               }}
             />
             <ProfileDropdown
               user={user}
               onLogout={handleLogout}
-              onOpenProfilePage={() => setActiveTab('profile')}
+              onOpenProfilePage={() => navigate(profilePath)}
             />
           </div>
 
@@ -423,146 +410,19 @@ export const App: React.FC = () => {
 
         {/* Mobile Navigation Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-1.5 shadow-md">
-            {/* Teacher Mobile Tabs */}
-            {user.role === 'TEACHER' && (
-              <>
-                <button
-                  onClick={() => { setActiveTab('dashboard'); setTeacherTab('overview'); setMobileMenuOpen(false); }}
-                  className={`w-full p-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 ${
-                    isRoleDashboardActive && teacherTab === 'overview' ? 'bg-blue-600 text-white' : 'text-slate-700 hover:bg-slate-100'
-                  }`}
-                >
-                  <Award className="w-4 h-4" />
-                  <span>{t('teacherOverview')}</span>
-                </button>
-                <button
-                  onClick={() => {
-                    setActiveTab('dashboard');
-                    setTeacherTab('courses');
-                    setTeacherCourseId(null);
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`w-full p-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 ${
-                    isRoleDashboardActive && teacherTab === 'courses' ? 'bg-blue-600 text-white' : 'text-slate-700 hover:bg-slate-100'
-                  }`}
-                >
-                  <BookOpen className="w-4 h-4" />
-                  <span>{t('assignedCourses')}</span>
-                </button>
-              </>
-            )}
-
-            {/* Admin Mobile Tabs */}
-            {user.role === 'ADMIN' && (
-              <>
-                <button
-                  onClick={() => { setActiveTab('dashboard'); setAdminTab('overview'); setMobileMenuOpen(false); }}
-                  className={`w-full p-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 ${
-                    isRoleDashboardActive && adminTab === 'overview' ? 'bg-blue-600 text-white' : 'text-slate-700 hover:bg-slate-100'
-                  }`}
-                >
-                  <Activity className="w-4 h-4" />
-                  <span>{t('systemOverview')}</span>
-                </button>
-                <button
-                  onClick={() => { setActiveTab('dashboard'); setAdminTab('users'); setMobileMenuOpen(false); }}
-                  className={`w-full p-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 ${
-                    isRoleDashboardActive && adminTab === 'users' ? 'bg-blue-600 text-white' : 'text-slate-700 hover:bg-slate-100'
-                  }`}
-                >
-                  <Users className="w-4 h-4" />
-                  <span>{t('userManagement')}</span>
-                </button>
-                <button
-                  onClick={() => { setActiveTab('dashboard'); setAdminTab('departments'); setMobileMenuOpen(false); }}
-                  className={`w-full p-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 ${
-                    isRoleDashboardActive && adminTab === 'departments' ? 'bg-blue-600 text-white' : 'text-slate-700 hover:bg-slate-100'
-                  }`}
-                >
-                  <Building2 className="w-4 h-4" />
-                  <span>{t('departmentManagement')}</span>
-                </button>
-                <button
-                  onClick={() => { setActiveTab('dashboard'); setAdminTab('majors'); setMobileMenuOpen(false); }}
-                  className={`w-full p-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 ${
-                    isRoleDashboardActive && adminTab === 'majors' ? 'bg-blue-600 text-white' : 'text-slate-700 hover:bg-slate-100'
-                  }`}
-                >
-                  <GraduationCap className="w-4 h-4" />
-                  <span>{t('majorManagement')}</span>
-                </button>
-                <button
-                  onClick={() => { setActiveTab('dashboard'); setAdminTab('courses'); setMobileMenuOpen(false); }}
-                  className={`w-full p-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 ${
-                    isRoleDashboardActive && adminTab === 'courses' ? 'bg-blue-600 text-white' : 'text-slate-700 hover:bg-slate-100'
-                  }`}
-                >
-                  <BookOpen className="w-4 h-4" />
-                  <span>{t('courseManagement')}</span>
-                </button>
-                <button
-                  onClick={() => { setActiveTab('dashboard'); setAdminTab('logs'); setMobileMenuOpen(false); }}
-                  className={`w-full p-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 ${
-                    isRoleDashboardActive && adminTab === 'logs' ? 'bg-blue-600 text-white' : 'text-slate-700 hover:bg-slate-100'
-                  }`}
-                >
-                  <FileText className="w-4 h-4" />
-                  <span>{t('securityLogs')}</span>
-                </button>
-                <button
-                  onClick={() => { setActiveTab('dashboard'); setAdminTab('settings'); setMobileMenuOpen(false); }}
-                  className={`w-full p-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 ${
-                    isRoleDashboardActive && adminTab === 'settings' ? 'bg-blue-600 text-white' : 'text-slate-700 hover:bg-slate-100'
-                  }`}
-                >
-                  <Settings className="w-4 h-4" />
-                  <span>{t('systemSettings')}</span>
-                </button>
-              </>
-            )}
-
-            {/* Student Mobile Tabs */}
-            {user.role === 'STUDENT' && (
-              <>
-                <button
-                  onClick={() => { setActiveTab('dashboard'); setMobileMenuOpen(false); }}
-                  className={`w-full p-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 ${
-                    activeTab === 'dashboard' ? 'bg-blue-600 text-white' : 'text-slate-700 hover:bg-slate-100'
-                  }`}
-                >
-                  <LayoutDashboard className="w-4 h-4" />
-                  <span>{t('dashboard')}</span>
-                </button>
-                <button
-                  onClick={() => { setActiveTab('my-courses'); setMobileMenuOpen(false); }}
-                  className={`w-full p-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 ${
-                    activeTab === 'my-courses' ? 'bg-blue-600 text-white' : 'text-slate-700 hover:bg-slate-100'
-                  }`}
-                >
-                  <BookOpen className="w-4 h-4" />
-                  <span>{t('myCourses')}</span>
-                </button>
-                <button
-                  onClick={() => { setActiveTab('courses'); setMobileMenuOpen(false); }}
-                  className={`w-full p-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 ${
-                    activeTab === 'courses' ? 'bg-blue-600 text-white' : 'text-slate-700 hover:bg-slate-100'
-                  }`}
-                >
-                  <Sparkles className="w-4 h-4" />
-                  <span>{t('allCourses')}</span>
-                </button>
-                <button
-                  onClick={() => { setActiveTab('grades'); setMobileMenuOpen(false); }}
-                  className={`w-full p-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 ${
-                    activeTab === 'grades' ? 'bg-blue-600 text-white' : 'text-slate-700 hover:bg-slate-100'
-                  }`}
-                >
-                  <Award className="w-4 h-4" />
-                  <span>{t('grades')}</span>
-                </button>
-              </>
-            )}
+          <div className="md:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-1.5 shadow-sm">
+            {navItems.map((item) => (
+              <button
+                key={item.path}
+                onClick={() => goTo(item.path)}
+                className={`w-full p-2.5 rounded-lg text-sm transition-colors flex items-center gap-2.5 ${
+                  item.active ? 'bg-slate-100 text-slate-900 font-medium' : 'text-slate-700 hover:bg-slate-50'
+                }`}
+              >
+                {item.icon}
+                <span>{item.label}</span>
+              </button>
+            ))}
           </div>
         )}
       </header>
@@ -570,173 +430,7 @@ export const App: React.FC = () => {
       {/* Full-width Main Content Area */}
       <main className="flex-1 w-full px-3 sm:px-6 lg:px-10 py-6 sm:py-8">
         <Suspense fallback={<PageLoader />}>
-        {isRoleDashboardActive && (
-          user.role === 'ADMIN' ? (
-            <AdminDashboard user={user} activeTab={adminTab} onTabChange={setAdminTab} />
-          ) : user.role === 'TEACHER' ? (
-            <TeacherDashboard
-              user={user}
-              activeTab={teacherTab}
-              onTabChange={setTeacherTab}
-              selectedCourseId={teacherCourseId}
-              onSelectCourse={setTeacherCourseId}
-            />
-          ) : (
-            <div className="space-y-8">
-              {/* Softer, Gentle, Eye-friendly Welcome Banner */}
-              <div className="bg-gradient-to-r from-blue-50/90 via-indigo-50/40 to-slate-50 rounded-3xl p-6 sm:p-8 text-slate-800 shadow-2xs border border-blue-100/80 relative overflow-hidden w-full">
-                <div className="relative z-10 max-w-3xl">
-                  <span className="bg-blue-100/80 text-blue-700 text-[11px] sm:text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider inline-block border border-blue-200/60">
-                    {t('semesterNotice')}
-                  </span>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold mt-3 leading-tight text-slate-900">
-                    {t('hello')}, {user.fullName}!
-                  </h2>
-                  <p className="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
-                    {t('welcomeSubtext')}
-                  </p>
-                </div>
-              </div>
-
-              {/* Full-width Responsive Grid Layout: Deadlines & Overview */}
-              <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 sm:gap-8 w-full">
-                {/* Left Column (2 Cols): Widget Deadlines */}
-                <div className="xl:col-span-2 space-y-6">
-                  <UpcomingDeadlinesWidget
-                    studentId={user.userId}
-                    onSelectDeadline={(deadline) => {
-                      setSelectedDeadline(deadline);
-                      handleOpenStudyPage(currentCourse?.id || '44444444-4444-4444-4444-444444444444');
-                    }}
-                  />
-                </div>
-
-                {/* Right Column (1 Col): Class Announcements & Progress */}
-                <div className="space-y-6">
-                  {/* Quick My Courses Card - Calmer Subtle Blue */}
-                  <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
-                    <span className="text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-100 px-2.5 py-0.5 rounded-full uppercase">
-                      {t('currentEnrolledCourse')}
-                    </span>
-                    {loadingCurrentCourse ? (
-                      <div className="py-4 space-y-2">
-                        <div className="h-4 bg-slate-100 rounded animate-pulse w-3/4"></div>
-                        <div className="h-3 bg-slate-100 rounded animate-pulse w-1/2"></div>
-                      </div>
-                    ) : currentCourse ? (
-                      <>
-                        <h4 className="font-extrabold text-base text-slate-900 leading-snug">
-                          {currentCourse.courseCode} - {currentCourse.title}
-                        </h4>
-                        <p className="text-xs text-slate-500">
-                          {t('lecturerLabel')}: {currentCourse.teacherName || 'TS. Nguyễn Văn A'} • {t('progressLabel')}: {currentCourse.progressPercentage ?? 0}%
-                        </p>
-                        <button
-                          onClick={() => handleOpenStudyPage(currentCourse.id)}
-                          className="w-full mt-2 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-2xs"
-                        >
-                          <BookOpen className="w-3.5 h-3.5" />
-                          <span>{t('goToStudyPage')}</span>
-                        </button>
-                      </>
-                    ) : (
-                      <div className="py-2 text-center space-y-3">
-                        <p className="text-xs text-slate-500">{t('noEnrolledCourseYet')}</p>
-                        <button
-                          onClick={() => setActiveTab('courses')}
-                          className="w-full py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs rounded-xl transition-all"
-                        >
-                          {t('exploreCourses')}
-                        </button>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Announcements Card */}
-                  <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs">
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="flex items-center gap-2 text-slate-900 font-bold">
-                        <Bell className="w-5 h-5 text-blue-600" />
-                        <h3>{t('classAnnouncements')}</h3>
-                      </div>
-                      <span className="bg-blue-50 text-blue-700 text-xs px-2.5 py-0.5 rounded-full font-bold border border-blue-100">{t('latest')}</span>
-                    </div>
-
-                    {courseAnnouncements && courseAnnouncements.length > 0 ? (
-                      <div className="space-y-3">
-                        {courseAnnouncements.slice(0, 2).map((ann: any) => (
-                          <div key={ann.id} className="p-4 rounded-xl bg-amber-50/60 border border-amber-200/80 text-sm space-y-2">
-                            <div className="flex items-center justify-between">
-                              <span className="font-bold text-amber-900">{ann.title}</span>
-                              <span className="text-[11px] text-amber-700 font-semibold">{ann.createdAt}</span>
-                            </div>
-                            <p className="text-xs text-slate-700 leading-relaxed">
-                              {ann.content}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="text-xs text-slate-500 italic py-2 text-center">{t('noLecturerAnnouncements')}</p>
-                    )}
-                  </div>
-
-                  {/* Progress Overview Card */}
-                  <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
-                    <h3 className="font-bold text-slate-900 flex items-center gap-2">
-                      <Award className="w-5 h-5 text-indigo-600" />
-                      {t('courseProgressTitle')} {currentCourse ? currentCourse.courseCode : ''}
-                    </h3>
-
-                    {currentCourse ? (
-                      <div>
-                        <div className="flex justify-between text-xs font-semibold mb-1">
-                          <span className="text-slate-600 truncate max-w-[200px]">{currentCourse.title}</span>
-                          <span className="text-blue-600 font-bold">{currentCourse.progressPercentage ?? 0}% {t('completedLabel')}</span>
-                        </div>
-                        <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200">
-                          <div
-                            className="bg-blue-600 h-full rounded-full transition-all"
-                            style={{ width: `${currentCourse.progressPercentage ?? 0}%` }}
-                          ></div>
-                        </div>
-                      </div>
-                    ) : (
-                      <p className="text-xs text-slate-500 italic text-center py-2">{t('noProgressData')}</p>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-          )
-        )}
-
-        {user.role === 'STUDENT' && activeTab === 'my-courses' && (
-          <CoursesPage
-            initialFilter="ENROLLED"
-            studentId={user.userId}
-            onSelectLessonForQuiz={(courseId, activityId) => handleOpenStudyPage(courseId, activityId)}
-          />
-        )}
-
-        {user.role === 'STUDENT' && activeTab === 'courses' && (
-          <CoursesPage
-            initialFilter="ALL"
-            studentId={user.userId}
-            onSelectLessonForQuiz={(courseId, activityId) => handleOpenStudyPage(courseId, activityId)}
-          />
-        )}
-
-        {user.role === 'STUDENT' && activeTab === 'grades' && (
-          <StudentGradesPage
-            user={user}
-            onOpenCourseStudy={(courseId) => handleOpenStudyPage(courseId)}
-          />
-        )}
-
-        {activeTab === 'profile' && (
-          <ProfilePage user={user} />
-        )}
+          <Outlet />
         </Suspense>
       </main>
 
@@ -747,6 +441,207 @@ export const App: React.FC = () => {
         </div>
       </footer>
     </div>
+  );
+
+  const studentHome = (
+    <div className="space-y-8">
+      {/* Softer, Gentle, Eye-friendly Welcome Banner */}
+      <div className="relative w-full border-b border-slate-200 pb-6 text-slate-800">
+        <div className="max-w-3xl">
+          <span className="inline-block mb-2 text-sm text-slate-500">
+            {currentSemester?.name ?? t('semesterNotice')}
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-semibold leading-tight text-slate-900">
+            {t('studentHomeTitle')}
+          </h2>
+          <p className="text-slate-600 text-sm mt-2 leading-relaxed">
+            {user.fullName}{user.studentCode ? ` · ${user.studentCode}` : ''}. {t('welcomeSubtext')}
+          </p>
+        </div>
+      </div>
+
+      {/* Full-width Responsive Grid Layout: Deadlines & Overview */}
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 sm:gap-8 w-full">
+        {/* Left Column (2 Cols): Widget Deadlines */}
+        <div className="xl:col-span-2 space-y-6">
+          <UpcomingDeadlinesWidget
+            studentId={user.userId}
+            onSelectDeadline={() => {
+              // Opens the current enrolled course; `/study` falls back to the first enrolled course.
+              navigate(studyPath(currentCourse?.id));
+            }}
+          />
+        </div>
+
+        {/* Right Column (1 Col): Class Announcements & Progress */}
+        <div className="space-y-6">
+          <UpcomingExamsWidget />
+          {/* Quick My Courses Card - Calmer Subtle Blue */}
+          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-3">
+            <span className="text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100 px-2.5 py-0.5 rounded-full ">
+              {t('currentEnrolledCourse')}
+            </span>
+            {loadingCurrentCourse ? (
+              <div className="py-4 space-y-2">
+                <div className="h-4 bg-slate-100 rounded animate-pulse w-3/4"></div>
+                <div className="h-3 bg-slate-100 rounded animate-pulse w-1/2"></div>
+              </div>
+            ) : currentCourse ? (
+              <>
+                <h4 className="font-semibold text-base text-slate-900 leading-snug">
+                  {currentCourse.courseCode} - {currentCourse.title}
+                </h4>
+                <p className="text-xs text-slate-500">
+                  {t('lecturerLabel')}: {currentCourse.teacherName || 'TS. Nguyễn Văn A'} • {t('progressLabel')}: {currentCourse.progressPercentage ?? 0}%
+                </p>
+                <button
+                  onClick={() => handleOpenStudyPage(currentCourse.id)}
+                  className="w-full mt-2 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs rounded-lg flex items-center justify-center gap-1.5 transition-colors shadow-2xs"
+                >
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>{t('goToStudyPage')}</span>
+                </button>
+              </>
+            ) : (
+              <div className="py-2 text-center space-y-3">
+                <p className="text-xs text-slate-500">{t('noEnrolledCourseYet')}</p>
+                <button
+                  onClick={() => navigate('/courses')}
+                  className="w-full py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 font-medium text-xs rounded-lg transition-colors"
+                >
+                  {t('exploreCourses')}
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Announcements Card */}
+          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2 text-slate-900 font-medium">
+                <Bell className="w-5 h-5 text-blue-600" />
+                <h3>{t('classAnnouncements')}</h3>
+              </div>
+              <span className="bg-blue-50 text-blue-700 text-xs px-2.5 py-0.5 rounded-full font-medium border border-blue-100">{t('latest')}</span>
+            </div>
+
+            {courseAnnouncements && courseAnnouncements.length > 0 ? (
+              <div className="space-y-3">
+                {courseAnnouncements.slice(0, 2).map((ann: any) => (
+                  <div key={ann.id} className="p-4 rounded-xl bg-amber-50/60 border border-amber-200/80 text-sm space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="font-medium text-amber-900">{ann.title}</span>
+                      <span className="text-xs text-amber-700 font-semibold">{ann.createdAt}</span>
+                    </div>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      {ann.content}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-xs text-slate-500 italic py-2 text-center">{t('noLecturerAnnouncements')}</p>
+            )}
+          </div>
+
+          {/* Progress Overview Card */}
+          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
+            <h3 className="font-medium text-slate-900 flex items-center gap-2">
+              <Award className="w-5 h-5 text-indigo-600" />
+              {t('courseProgressTitle')} {currentCourse ? currentCourse.courseCode : ''}
+            </h3>
+
+            {currentCourse ? (
+              <div>
+                <div className="flex justify-between text-xs font-semibold mb-1">
+                  <span className="text-slate-600 truncate max-w-[200px]">{currentCourse.title}</span>
+                  <span className="text-blue-600 font-medium">{currentCourse.progressPercentage ?? 0}% {t('completedLabel')}</span>
+                </div>
+                <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200">
+                  <div
+                    className="bg-blue-600 h-full rounded-full transition-colors"
+                    style={{ width: `${currentCourse.progressPercentage ?? 0}%` }}
+                  ></div>
+                </div>
+              </div>
+            ) : (
+              <p className="text-xs text-slate-500 italic text-center py-2">{t('noProgressData')}</p>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const profileElement = <ProfilePage user={user} />;
+
+  return (
+    <Routes>
+      {/* Dedicated full-page Course Player View (student only) */}
+      {user.role === 'STUDENT' && (
+        <>
+          <Route path="/study/:courseId" element={<StudyRoute studentId={user.userId} />} />
+          <Route path="/study" element={<StudyFallbackRoute loading={loadingCurrentCourse} course={currentCourse} />} />
+        </>
+      )}
+
+      <Route element={shell}>
+        {user.role === 'STUDENT' && (
+          <>
+            <Route path="/" element={studentHome} />
+            <Route
+              path="/my-courses"
+              element={
+                <CoursesPage
+                  key="ENROLLED"
+                  initialFilter="ENROLLED"
+                  studentId={user.userId}
+                  onSelectLessonForQuiz={(courseId, activityId) => handleOpenStudyPage(courseId, activityId)}
+                />
+              }
+            />
+            <Route
+              path="/courses"
+              element={
+                <CoursesPage
+                  key="ALL"
+                  initialFilter="ALL"
+                  studentId={user.userId}
+                  onSelectLessonForQuiz={(courseId, activityId) => handleOpenStudyPage(courseId, activityId)}
+                />
+              }
+            />
+            <Route
+              path="/grades"
+              element={
+                <StudentGradesPage
+                  user={user}
+                  onOpenCourseStudy={(courseId) => handleOpenStudyPage(courseId)}
+                />
+              }
+            />
+            <Route path="/profile" element={profileElement} />
+          </>
+        )}
+
+        {user.role === 'TEACHER' && (
+          <>
+            <Route path="/teacher/*" element={<TeacherRoute user={user} />} />
+            <Route path="/profile" element={profileElement} />
+          </>
+        )}
+
+        {user.role === 'ADMIN' && (
+          <>
+            <Route path="/admin/profile" element={profileElement} />
+            <Route path="/admin/*" element={<AdminRoute user={user} />} />
+          </>
+        )}
+      </Route>
+
+      {/* Unknown route or another role's route -> role home */}
+      <Route path="*" element={<Navigate to={homePath} replace />} />
+    </Routes>
   );
 };
 

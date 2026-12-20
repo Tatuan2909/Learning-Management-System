@@ -53,12 +53,6 @@ public class AuthController : ControllerBase
             return Unauthorized(new { message = "Tên đăng nhập / Mã định danh hoặc mật khẩu không chính xác." });
         }
 
-        // Automatic security upgrade: If stored password was plain-text seed, re-hash with BCrypt immediately
-        if (!user.PasswordHash.StartsWith("$2"))
-        {
-            user.PasswordHash = _passwordHasher.HashPassword(request.Password);
-        }
-
         if (!user.IsActive)
         {
             return Unauthorized(new { message = "Tài khoản của bạn đã bị khóa. Vui lòng liên hệ Quản trị viên." });
@@ -112,12 +106,6 @@ public class AuthController : ControllerBase
         if (user == null || !_passwordHasher.VerifyPassword(request.Password, user.PasswordHash))
         {
             return Unauthorized(new { message = "Tên đăng nhập hoặc mật khẩu Quản trị viên không chính xác." });
-        }
-
-        // Automatic security upgrade: If stored password was plain-text seed, re-hash with BCrypt immediately
-        if (!user.PasswordHash.StartsWith("$2"))
-        {
-            user.PasswordHash = _passwordHasher.HashPassword(request.Password);
         }
 
         if (user.Role != UserRole.ADMIN)

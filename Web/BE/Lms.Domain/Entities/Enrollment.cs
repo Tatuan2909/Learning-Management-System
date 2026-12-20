@@ -18,4 +18,5 @@ public class Enrollment
 
     public ICollection<LessonProgress> LessonProgresses { get; set; } = new List<LessonProgress>();
     public FinalGrade? FinalGrade { get; set; }
+    public ICollection<GradeAppeal> Appeals { get; set; } = new List<GradeAppeal>();
 }

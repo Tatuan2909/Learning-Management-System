@@ -174,16 +174,15 @@ export const CoursesPage: React.FC<Props> = ({ initialFilter = 'ALL', studentId,
   return (
     <div className="space-y-8 w-full text-slate-900">
       {/* Softer, Gentle Header Banner */}
-      <div className="bg-gradient-to-r from-blue-50/90 via-indigo-50/40 to-slate-50 rounded-3xl p-6 sm:p-8 text-slate-800 shadow-2xs border border-blue-100/80 relative overflow-hidden w-full">
-        <div className="relative z-10 max-w-3xl">
-          <span className="bg-blue-100/80 text-blue-700 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider inline-flex items-center gap-1.5 mb-3 border border-blue-200/60">
-            <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+      <div className="relative w-full border-b border-slate-200 pb-6 text-slate-800">
+        <div className="max-w-3xl">
+          <span className="inline-block mb-2 text-sm text-slate-500">
             {filterType === 'ENROLLED' ? t('myCoursesBannerTitle') : t('allCoursesBannerTitle')}
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold leading-tight text-slate-900">
+          <h2 className="text-2xl sm:text-3xl font-semibold leading-tight text-slate-900">
             {filterType === 'ENROLLED' ? t('myCoursesBannerHeading') : t('allCoursesBannerHeading')}
           </h2>
-          <p className="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
+          <p className="text-slate-600 text-sm mt-2 leading-relaxed">
             {filterType === 'ENROLLED'
               ? t('myCoursesBannerDesc')
               : t('allCoursesBannerDesc')}
@@ -201,7 +200,7 @@ export const CoursesPage: React.FC<Props> = ({ initialFilter = 'ALL', studentId,
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder={t('searchCourseInputPlaceholder')}
-            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-colors"
           />
         </div>
 
@@ -213,9 +212,9 @@ export const CoursesPage: React.FC<Props> = ({ initialFilter = 'ALL', studentId,
           </span>
           <button
             onClick={() => setFilterType('ENROLLED')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition-colors ${
               filterType === 'ENROLLED'
-                ? 'bg-blue-600 text-white shadow-2xs'
+                ? 'bg-slate-100 text-slate-900 font-medium shadow-[inset_0_0_0_1px_rgba(15,23,42,0.08)]'
                 : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
             }`}
           >
@@ -223,9 +222,9 @@ export const CoursesPage: React.FC<Props> = ({ initialFilter = 'ALL', studentId,
           </button>
           <button
             onClick={() => setFilterType('ALL')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition-colors ${
               filterType === 'ALL'
-                ? 'bg-blue-600 text-white shadow-2xs'
+                ? 'bg-slate-100 text-slate-900 font-medium shadow-[inset_0_0_0_1px_rgba(15,23,42,0.08)]'
                 : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
             }`}
           >
@@ -233,9 +232,9 @@ export const CoursesPage: React.FC<Props> = ({ initialFilter = 'ALL', studentId,
           </button>
           <button
             onClick={() => setFilterType('AVAILABLE')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition-colors ${
               filterType === 'AVAILABLE'
-                ? 'bg-blue-600 text-white shadow-2xs'
+                ? 'bg-slate-100 text-slate-900 font-medium shadow-[inset_0_0_0_1px_rgba(15,23,42,0.08)]'
                 : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
             }`}
           >
@@ -249,34 +248,36 @@ export const CoursesPage: React.FC<Props> = ({ initialFilter = 'ALL', studentId,
         {filteredCourses.map((course) => (
           <div
             key={course.id}
-            className="bg-white rounded-2xl border border-slate-200 shadow-2xs hover:border-blue-300 hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group"
+            className="bg-white rounded-2xl border border-slate-200 shadow-2xs hover:border-blue-300 hover:shadow-sm transition-colors flex flex-col justify-between overflow-hidden group"
           >
             <div className="p-6">
               {/* Card Top Header */}
               <div className="flex items-start justify-between gap-4 mb-3">
                 <div>
-                  <span className="inline-block text-xs font-extrabold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200 uppercase tracking-wider mb-2">
-                    {course.courseCode}
+                  <span className="inline-block text-xs text-slate-500 mb-2">
+                    <span className="figure">{course.courseCode}{course.sectionCode ? `-${course.sectionCode}` : ''}</span>
+                    {course.credits ? <> · <span className="figure">{course.credits}</span> TC</> : null}
+                    {course.semesterName ? <> · {course.semesterName}</> : null}
                   </span>
-                  <h3 className="font-bold text-slate-900 text-lg group-hover:text-blue-600 transition-colors leading-snug">
+                  <h3 className="font-medium text-slate-900 text-lg group-hover:text-blue-600 transition-colors leading-snug">
                     {course.title}
                   </h3>
                 </div>
 
                 {course.isEnrolled ? (
-                  <span className="inline-flex items-center gap-1 text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full border border-emerald-200 flex-shrink-0">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full border border-emerald-200 flex-shrink-0">
                     <UserCheck className="w-3.5 h-3.5 text-emerald-600" />
                     {t('enrolledBadge')}
                   </span>
                 ) : (
                   <div className="flex items-center gap-1.5 flex-shrink-0">
                     {course.hasPassword && (
-                      <span className="inline-flex items-center gap-1 text-xs font-bold bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full border border-amber-200" title="Khóa học yêu cầu mật khẩu để ghi danh">
+                      <span className="inline-flex items-center gap-1 text-xs font-medium bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full border border-amber-200" title="Khóa học yêu cầu mật khẩu để ghi danh">
                         <Lock className="w-3.5 h-3.5 text-amber-600" />
                         Mật khẩu
                       </span>
                     )}
-                    <span className="inline-flex items-center gap-1 text-xs font-bold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full border border-slate-200">
+                    <span className="inline-flex items-center gap-1 text-xs font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full border border-slate-200">
                       {t('notEnrolledBadge')}
                     </span>
                   </div>
@@ -297,11 +298,11 @@ export const CoursesPage: React.FC<Props> = ({ initialFilter = 'ALL', studentId,
                 <div className="space-y-1.5">
                   <div className="flex justify-between text-xs font-semibold">
                     <span className="text-slate-600">{t('progressLabel')}</span>
-                    <span className="text-blue-600 font-bold">{course.progressPercentage}%</span>
+                    <span className="text-blue-600 font-medium">{course.progressPercentage}%</span>
                   </div>
                   <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200">
                     <div
-                      className="bg-blue-600 h-full rounded-full transition-all duration-500"
+                      className="bg-blue-600 h-full rounded-full transition-colors duration-500"
                       style={{ width: `${course.progressPercentage}%` }}
                     ></div>
                   </div>
@@ -313,7 +314,7 @@ export const CoursesPage: React.FC<Props> = ({ initialFilter = 'ALL', studentId,
             <div className="bg-slate-50 px-6 py-4 border-t border-slate-100 flex items-center justify-between">
               <button
                 onClick={() => handleOpenCourseDetail(course)}
-                className="text-xs font-bold text-slate-700 hover:text-blue-600 flex items-center gap-1.5 transition-colors"
+                className="text-xs font-medium text-slate-700 hover:text-blue-600 flex items-center gap-1.5 transition-colors"
               >
                 <BookOpen className="w-4 h-4" />
                 <span>{t('viewLessonsDetail')}</span>
@@ -322,7 +323,7 @@ export const CoursesPage: React.FC<Props> = ({ initialFilter = 'ALL', studentId,
               {course.isEnrolled ? (
                 <button
                   onClick={() => openPasswordDialog(course, 'study')}
-                  className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-xl shadow-2xs flex items-center gap-1.5 transition-all"
+                  className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium rounded-lg shadow-2xs flex items-center gap-1.5 transition-colors"
                 >
                   <KeyRound className="w-3.5 h-3.5" />
                   <span>{t('goToStudy')}</span>
@@ -331,7 +332,7 @@ export const CoursesPage: React.FC<Props> = ({ initialFilter = 'ALL', studentId,
               ) : (
                 <button
                   onClick={() => openPasswordDialog(course, 'enroll')}
-                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl shadow-2xs flex items-center gap-1.5 transition-all"
+                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium rounded-lg shadow-2xs flex items-center gap-1.5 transition-colors"
                 >
                   <KeyRound className="w-3.5 h-3.5" />
                   <span>{t('enrollAction')}</span>
@@ -344,14 +345,14 @@ export const CoursesPage: React.FC<Props> = ({ initialFilter = 'ALL', studentId,
 
       {/* Course Detail Modal */}
       {selectedCourse && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
-          <div className="bg-white border border-slate-200 rounded-3xl max-w-2xl w-full p-6 space-y-6 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 ">
+          <div className="bg-white border border-slate-200 rounded-2xl max-w-2xl w-full p-6 space-y-6 shadow-sm animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-start justify-between border-b border-slate-100 pb-4">
               <div>
-                <span className="text-xs font-extrabold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-md uppercase">
+                <span className="figure text-xs text-slate-500">
                   {selectedCourse.courseCode}
                 </span>
-                <h3 className="text-xl font-extrabold text-slate-900 mt-1">
+                <h3 className="text-xl font-semibold text-slate-900 mt-1">
                   {selectedCourse.title}
                 </h3>
               </div>
@@ -360,14 +361,14 @@ export const CoursesPage: React.FC<Props> = ({ initialFilter = 'ALL', studentId,
                   setSelectedCourse(null);
                   setSelectedCourseDetail(null);
                 }}
-                className="text-slate-400 hover:text-slate-600 font-bold p-1 rounded-lg"
+                className="text-slate-400 hover:text-slate-600 font-medium p-1 rounded-lg"
               >
                 ✕
               </button>
             </div>
 
             <div className="space-y-4">
-              <h4 className="font-bold text-sm text-slate-900 flex items-center gap-2">
+              <h4 className="font-medium text-sm text-slate-900 flex items-center gap-2">
                 <BookOpen className="w-4 h-4 text-blue-600" />
                 Danh sách bài giảng & Trắc nghiệm môn học:
               </h4>
@@ -396,15 +397,15 @@ export const CoursesPage: React.FC<Props> = ({ initialFilter = 'ALL', studentId,
                       </div>
 
                       {lesson.isLocked ? (
-                        <span className="text-[10px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full flex items-center gap-1 font-semibold">
+                        <span className="text-xs bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full flex items-center gap-1 font-semibold">
                           <Lock className="w-3 h-3" /> Bị khóa
                         </span>
                       ) : lesson.isCompleted ? (
-                        <span className="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold flex items-center gap-1">
+                        <span className="text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-medium flex items-center gap-1">
                           <CheckCircle className="w-3 h-3 text-emerald-600" /> Hoàn thành
                         </span>
                       ) : (
-                        <span className="text-[10px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full font-semibold">
+                        <span className="text-xs bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full font-semibold">
                           Đang mở
                         </span>
                       )}
@@ -422,7 +423,7 @@ export const CoursesPage: React.FC<Props> = ({ initialFilter = 'ALL', studentId,
                   setSelectedCourse(null);
                   setSelectedCourseDetail(null);
                 }}
-                className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-all"
+                className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs rounded-lg transition-colors"
               >
                 Đóng cửa sổ
               </button>
@@ -430,7 +431,7 @@ export const CoursesPage: React.FC<Props> = ({ initialFilter = 'ALL', studentId,
               {selectedCourse.isEnrolled && (
                 <button
                   onClick={() => openPasswordDialog(selectedCourse, 'study')}
-                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-xs flex items-center gap-1.5 transition-all"
+                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs rounded-lg shadow-xs flex items-center gap-1.5 transition-colors"
                 >
                   <KeyRound className="w-3.5 h-3.5" />
                   <span>Vào học khóa học này</span>
@@ -442,10 +443,10 @@ export const CoursesPage: React.FC<Props> = ({ initialFilter = 'ALL', studentId,
       )}
 
       {passwordDialog && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950/45 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950/45 ">
           <form
             onSubmit={handleCoursePasswordSubmit}
-            className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl space-y-5"
+            className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-5"
           >
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
               <div className="flex items-start gap-3">
@@ -453,10 +454,10 @@ export const CoursesPage: React.FC<Props> = ({ initialFilter = 'ALL', studentId,
                   <ShieldCheck className="h-5 w-5" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-wider text-blue-700">
+                  <span className="figure text-xs text-slate-500">
                     {passwordDialog.course.courseCode}
                   </span>
-                  <h3 className="mt-0.5 text-lg font-extrabold text-slate-900">
+                  <h3 className="mt-0.5 text-lg font-semibold text-slate-900">
                     {passwordDialog.action === 'enroll' ? 'Nhập mật khẩu để ghi danh' : 'Nhập mật khẩu để vào khóa học'}
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-slate-500">
@@ -475,7 +476,7 @@ export const CoursesPage: React.FC<Props> = ({ initialFilter = 'ALL', studentId,
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="course-access-password" className="text-xs font-bold text-slate-700">
+              <label htmlFor="course-access-password" className="text-xs font-medium text-slate-700">
                 Mật khẩu khóa học
               </label>
               <div className="relative">
@@ -490,7 +491,7 @@ export const CoursesPage: React.FC<Props> = ({ initialFilter = 'ALL', studentId,
                   }}
                   autoFocus
                   placeholder="Nhập mật khẩu"
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-4 text-sm font-semibold text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
+                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-4 text-sm font-semibold text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
                 />
               </div>
 
@@ -506,13 +507,13 @@ export const CoursesPage: React.FC<Props> = ({ initialFilter = 'ALL', studentId,
               <button
                 type="button"
                 onClick={closePasswordDialog}
-                className="rounded-xl bg-slate-100 px-4 py-2.5 text-xs font-bold text-slate-700 transition-all hover:bg-slate-200"
+                className="rounded-lg bg-slate-100 px-4 py-2.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-200"
               >
                 Hủy
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-extrabold text-white shadow-xs transition-all hover:bg-blue-700"
+                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-blue-700"
               >
                 <KeyRound className="h-3.5 w-3.5" />
                 <span>{passwordDialog.action === 'enroll' ? 'Xác nhận ghi danh' : 'Vào khóa học'}</span>

@@ -4,5 +4,6 @@ public enum EnrollmentStatus
 {
     ACTIVE,
     COMPLETED,
-    DROPPED
+    DROPPED,
+    SUSPENDED
 }

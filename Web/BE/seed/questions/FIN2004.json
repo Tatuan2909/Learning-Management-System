@@ -1,0 +1,2193 @@
+{
+ "code": "FIN2004",
+ "weeks": [
+  {
+   "week": 1,
+   "topic": "Giá trị thời gian của tiền",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nguyên lý cơ bản của giá trị thời gian của tiền là gì?",
+     "options": [
+      "Một đồng hôm nay và một đồng trong tương lai luôn có giá trị bằng nhau",
+      "Một đồng nhận được hôm nay có giá trị lớn hơn một đồng nhận được trong tương lai vì có thể đem đầu tư sinh lời",
+      "Một đồng trong tương lai luôn có giá trị lớn hơn vì có thêm lạm phát",
+      "Giá trị tiền tệ chỉ thay đổi khi nhà nước điều chỉnh tỷ giá"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Tiền hôm nay có thể đầu tư để sinh lãi nên có giá trị cao hơn tiền nhận sau này."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Gửi 100 triệu đồng với lãi suất 10%/năm (lãi ghép hằng năm). Sau 3 năm, giá trị tương lai là bao nhiêu?",
+     "options": [
+      "130,0 triệu đồng",
+      "121,0 triệu đồng",
+      "133,1 triệu đồng",
+      "146,4 triệu đồng"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "FV = 100 × (1 + 0,10)^3 = 100 × 1,331 = 133,1 triệu đồng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một khoản 500 triệu đồng sẽ nhận sau 2 năm. Với lãi suất chiết khấu 8%/năm, giá trị hiện tại gần nhất là?",
+     "options": [
+      "420,00 triệu đồng",
+      "462,96 triệu đồng",
+      "583,20 triệu đồng",
+      "428,67 triệu đồng"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "PV = 500 / (1,08)^2 = 500 / 1,1664 ≈ 428,67 triệu đồng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cuối mỗi năm gửi 50 triệu đồng trong 5 năm, lãi suất 6%/năm. Giá trị tương lai của chuỗi tiền (niên kim thường) vào cuối năm 5 là?",
+     "options": [
+      "281,85 triệu đồng",
+      "250,00 triệu đồng",
+      "298,76 triệu đồng",
+      "210,62 triệu đồng"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "FV = 50 × [(1,06^5 − 1)/0,06] = 50 × 5,6371 ≈ 281,85 triệu đồng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một khoản thu nhập vĩnh viễn (perpetuity) trả 12 triệu đồng mỗi năm, lãi suất chiết khấu 8%/năm. Giá trị hiện tại là?",
+     "options": [
+      "0,96 triệu đồng",
+      "150 triệu đồng",
+      "11,11 triệu đồng",
+      "162 triệu đồng"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "PV = C / r = 12 / 0,08 = 150 triệu đồng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lãi suất danh nghĩa 12%/năm, ghép lãi hằng tháng. Lãi suất thực hiệu dụng hằng năm (EAR) xấp xỉ bao nhiêu?",
+     "options": [
+      "12,00%",
+      "12,36%",
+      "12,68%",
+      "13,20%"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "EAR = (1 + 0,12/12)^12 − 1 = 1,01^12 − 1 ≈ 12,68%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo quy tắc 72, với lãi suất 8%/năm thì số tiền gửi xấp xỉ tăng gấp đôi sau bao lâu?",
+     "options": [
+      "8 năm",
+      "12 năm",
+      "6 năm",
+      "9 năm"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Thời gian gấp đôi ≈ 72 / 8 = 9 năm."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mối quan hệ giữa giá trị hiện tại của niên kim đầu kỳ (annuity due) và niên kim cuối kỳ (ordinary annuity) cùng số tiền, kỳ hạn, lãi suất r là?",
+     "options": [
+      "PV niên kim đầu kỳ = PV niên kim cuối kỳ × (1 + r)",
+      "PV niên kim đầu kỳ = PV niên kim cuối kỳ × (1 − r)",
+      "PV niên kim đầu kỳ = PV niên kim cuối kỳ / (1 + r)",
+      "Hai giá trị luôn bằng nhau"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Mỗi khoản thanh toán đến sớm hơn một kỳ nên PV nhân thêm hệ số (1 + r)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Vay 1.000 triệu đồng, trả đều cuối mỗi năm trong 5 năm, lãi suất 10%/năm. Khoản trả hằng năm xấp xỉ?",
+     "options": [
+      "200,00 triệu đồng",
+      "263,80 triệu đồng",
+      "300,00 triệu đồng",
+      "250,00 triệu đồng"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "PMT = 1.000 × 0,10 / (1 − 1,10^−5) = 100 / 0,3791 ≈ 263,80 triệu đồng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đầu tư 100 triệu đồng hôm nay, sau 4 năm nhận 146,41 triệu đồng (lãi ghép hằng năm). Lãi suất hằng năm là?",
+     "options": [
+      "5%",
+      "9,5%",
+      "10%",
+      "46,41%"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "(146,41/100)^(1/4) − 1 = 1,1 − 1 = 10%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Dòng tiền tăng trưởng vĩnh viễn: cuối năm 1 nhận 20 triệu đồng, tăng 4%/năm mãi mãi, lãi suất chiết khấu 10%. Giá trị hiện tại là?",
+     "options": [
+      "200,00 triệu đồng",
+      "142,86 triệu đồng",
+      "250,00 triệu đồng",
+      "333,33 triệu đồng"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "PV = C1 / (r − g) = 20 / (0,10 − 0,04) ≈ 333,33 triệu đồng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Gửi 200 triệu đồng, lãi suất danh nghĩa 10%/năm ghép lãi nửa năm một lần. Sau 2 năm giá trị tương lai là?",
+     "options": [
+      "243,10 triệu đồng",
+      "242,00 triệu đồng",
+      "240,00 triệu đồng",
+      "220,00 triệu đồng"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "FV = 200 × (1 + 0,10/2)^4 = 200 × 1,2155 ≈ 243,10 triệu đồng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cuối mỗi năm nhận 100 triệu đồng trong 3 năm, lãi suất chiết khấu 10%/năm. Giá trị hiện tại của chuỗi tiền là?",
+     "options": [
+      "300,00 triệu đồng",
+      "248,69 triệu đồng",
+      "331,00 triệu đồng",
+      "226,00 triệu đồng"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "PV = 100 × [1 − 1,1^−3]/0,1 = 100 × 2,4869 ≈ 248,69 triệu đồng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cần có 1.000 triệu đồng sau 5 năm, lãi suất 6%/năm ghép hằng năm. Số tiền cần gửi hôm nay xấp xỉ?",
+     "options": [
+      "600,00 triệu đồng",
+      "943,40 triệu đồng",
+      "747,26 triệu đồng",
+      "1.338,23 triệu đồng"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "PV = 1.000 / 1,06^5 = 1.000 / 1,3382 ≈ 747,26 triệu đồng."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Yếu tố nào làm tăng giá trị tương lai của một khoản tiền gửi một lần?",
+     "options": [
+      "Thời gian gửi ngắn hơn",
+      "Số lần ghép lãi trong năm nhiều hơn",
+      "Thời gian gửi dài hơn",
+      "Lãi suất cao hơn",
+      "Lãi suất thấp hơn"
+     ],
+     "correct": [
+      1,
+      2,
+      3
+     ],
+     "explanation": "FV = PV × (1 + r/m)^(mn) tăng theo r, n và m."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Dòng tiền nào dưới đây có tính chất của một niên kim (các khoản bằng nhau, đều đặn)?",
+     "options": [
+      "Tiền lãi trái phiếu cố định hằng năm",
+      "Tiền thuê văn phòng cố định 20 triệu đồng mỗi tháng",
+      "Khoản trả góp đều 15 triệu đồng mỗi tháng trong 24 tháng",
+      "Doanh thu bán hàng thất thường theo mùa",
+      "Cổ tức thay đổi bất thường hằng năm"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Niên kim là chuỗi các khoản bằng nhau và đều đặn; các dòng tiền biến động không phải niên kim."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Phát biểu nào về giá trị hiện tại (PV) là đúng?",
+     "options": [
+      "PV giảm khi lãi suất chiết khấu tăng",
+      "PV của cùng một khoản tiền giảm khi thời điểm nhận càng xa",
+      "PV không phụ thuộc lãi suất chiết khấu",
+      "PV của một khoản nhận trong tương lai nhỏ hơn giá trị danh nghĩa khi r > 0",
+      "PV luôn bằng giá trị tương lai"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "PV = FV / (1 + r)^n giảm khi r hoặc n tăng."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Với cùng lãi suất danh nghĩa, ghép lãi hằng tháng cho lãi suất thực hiệu dụng cao hơn ghép lãi hằng năm.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Ghép lãi thường xuyên hơn làm EAR lớn hơn lãi suất danh nghĩa."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Khi lãi suất dương, một khoản tiền nhận hôm nay luôn có giá trị bằng đúng khoản tiền đó nhận sau một năm.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Tiền hôm nay có thể sinh lãi nên có giá trị lớn hơn khoản nhận sau một năm."
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "topic": "Phân tích báo cáo tài chính",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công ty có tài sản ngắn hạn 600 triệu đồng và nợ ngắn hạn 400 triệu đồng. Tỷ số thanh toán hiện hành là?",
+     "options": [
+      "0,67",
+      "1,0",
+      "1,5",
+      "2,5"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Tỷ số hiện hành = TSNH / Nợ ngắn hạn = 600/400 = 1,5."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tài sản ngắn hạn 600 triệu đồng (trong đó hàng tồn kho 200), nợ ngắn hạn 400 triệu đồng. Tỷ số thanh toán nhanh là?",
+     "options": [
+      "1,5",
+      "0,5",
+      "2,0",
+      "1,0"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Tỷ số nhanh = (TSNH − HTK) / Nợ ngắn hạn = (600 − 200)/400 = 1,0."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lợi nhuận sau thuế 90 triệu đồng, vốn chủ sở hữu 600 triệu đồng. ROE bằng?",
+     "options": [
+      "15%",
+      "11%",
+      "7,5%",
+      "22,5%"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "ROE = LNST / VCSH = 90/600 = 15%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo phân tích DuPont, doanh nghiệp có tỷ suất lợi nhuận ròng 5%, vòng quay tổng tài sản 2 lần, đòn bẩy tài chính (TS/VCSH) 1,5. ROE bằng?",
+     "options": [
+      "10%",
+      "15%",
+      "7,5%",
+      "3,75%"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "ROE = 5% × 2 × 1,5 = 15%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tổng tài sản 750 triệu đồng, nợ phải trả 300 triệu đồng. Tỷ số nợ trên tổng tài sản là?",
+     "options": [
+      "60%",
+      "66,7%",
+      "40%",
+      "25%"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Tỷ số nợ = Nợ / Tổng tài sản = 300/750 = 40%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Giá vốn hàng bán 900 triệu đồng, hàng tồn kho bình quân 150 triệu đồng. Vòng quay hàng tồn kho là?",
+     "options": [
+      "4 vòng",
+      "5 vòng",
+      "7,5 vòng",
+      "6 vòng"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Vòng quay HTK = Giá vốn / HTK bình quân = 900/150 = 6."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Doanh thu thuần 1.440 triệu đồng, khoản phải thu bình quân 120 triệu đồng (1 năm = 360 ngày). Kỳ thu tiền bình quân (DSO) là?",
+     "options": [
+      "30 ngày",
+      "12 ngày",
+      "45 ngày",
+      "60 ngày"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Vòng quay phải thu = 1.440/120 = 12; DSO = 360/12 = 30 ngày."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "EBIT là 240 triệu đồng, chi phí lãi vay 40 triệu đồng. Hệ số thanh toán lãi vay là?",
+     "options": [
+      "0,17 lần",
+      "6 lần",
+      "5 lần",
+      "8 lần"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Hệ số thanh toán lãi vay = EBIT / Lãi vay = 240/40 = 6."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Doanh thu 1.200 triệu đồng, lợi nhuận sau thuế 60 triệu đồng. Tỷ suất lợi nhuận ròng trên doanh thu là?",
+     "options": [
+      "20%",
+      "2%",
+      "5%",
+      "10%"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Biên lợi nhuận ròng = 60/1.200 = 5%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lợi nhuận sau thuế 12.000 triệu đồng, 4 triệu cổ phiếu lưu hành, giá thị trường 45.000 đồng/cổ phiếu. Hệ số P/E là?",
+     "options": [
+      "3",
+      "12",
+      "20",
+      "15"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "EPS = 12.000 triệu / 4 triệu = 3.000 đồng; P/E = 45.000/3.000 = 15."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nhóm chỉ tiêu nào đo khả năng doanh nghiệp thanh toán các nghĩa vụ ngắn hạn?",
+     "options": [
+      "Chỉ tiêu thanh khoản",
+      "Chỉ tiêu hiệu quả hoạt động",
+      "Chỉ tiêu giá trị thị trường",
+      "Chỉ tiêu khả năng sinh lời"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Tỷ số thanh khoản so sánh tài sản ngắn hạn với nợ ngắn hạn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tỷ số nợ trên tổng tài sản là 40%. Số nhân vốn chủ sở hữu (TS/VCSH) xấp xỉ?",
+     "options": [
+      "1,40",
+      "1,67",
+      "2,50",
+      "0,67"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "VCSH/TS = 60% nên TS/VCSH = 1/0,6 ≈ 1,67."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Báo cáo lưu chuyển tiền tệ phân loại dòng tiền theo ba nhóm hoạt động nào?",
+     "options": [
+      "Mua hàng, bán hàng và quản lý",
+      "Ngắn hạn, trung hạn và dài hạn",
+      "Kinh doanh, đầu tư và tài chính",
+      "Thu nhập, chi phí và lợi nhuận"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Báo cáo lưu chuyển tiền tệ chia thành hoạt động kinh doanh, đầu tư, tài chính."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Phân tích theo chiều dọc (common-size) báo cáo tài chính là phương pháp?",
+     "options": [
+      "So sánh số liệu của cùng một khoản mục qua nhiều năm",
+      "So sánh doanh nghiệp với đối thủ bằng giá thị trường",
+      "Dự báo dòng tiền tương lai bằng mô hình hồi quy",
+      "Biểu diễn mỗi khoản mục dưới dạng tỷ lệ phần trăm của một chỉ tiêu gốc như doanh thu hoặc tổng tài sản"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Common-size quy mọi khoản mục về % của một chỉ tiêu gốc."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những tỷ số nào thuộc nhóm tỷ số thanh khoản?",
+     "options": [
+      "Vòng quay hàng tồn kho",
+      "Tỷ số thanh toán hiện hành",
+      "ROE",
+      "Tỷ số thanh toán tiền mặt",
+      "Tỷ số thanh toán nhanh"
+     ],
+     "correct": [
+      1,
+      3,
+      4
+     ],
+     "explanation": "Hiện hành, nhanh và tiền mặt đều đo khả năng thanh toán ngắn hạn."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những tỷ số nào thuộc nhóm hiệu quả hoạt động (quản lý tài sản)?",
+     "options": [
+      "Vòng quay hàng tồn kho",
+      "Hệ số P/E",
+      "Vòng quay tổng tài sản",
+      "Tỷ số nợ trên tổng tài sản",
+      "Vòng quay khoản phải thu"
+     ],
+     "correct": [
+      0,
+      2,
+      4
+     ],
+     "explanation": "Các vòng quay đo hiệu quả sử dụng tài sản."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Hạn chế của phân tích tỷ số tài chính gồm?",
+     "options": [
+      "Lạm phát làm giá trị sổ sách lệch khỏi giá trị thực",
+      "Số liệu kế toán luôn phản ánh đúng giá thị trường",
+      "Khác biệt về phương pháp kế toán (như khấu hao, định giá hàng tồn kho) làm khó so sánh",
+      "Không cần so sánh với chuẩn ngành",
+      "Tính thời vụ có thể làm méo số liệu cuối kỳ"
+     ],
+     "correct": [
+      0,
+      2,
+      4
+     ],
+     "explanation": "Tỷ số dựa trên số liệu kế toán nên chịu ảnh hưởng của chính sách kế toán, thời vụ và lạm phát."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "ROA được tính bằng lợi nhuận sau thuế chia cho tổng tài sản.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "ROA = LNST / Tổng tài sản."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Tỷ số thanh toán nhanh được tính bằng cách cộng hàng tồn kho vào tài sản ngắn hạn rồi chia cho nợ ngắn hạn.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Tỷ số nhanh trừ hàng tồn kho khỏi tài sản ngắn hạn."
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "topic": "Thẩm định dự án NPV, IRR",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo tiêu chuẩn NPV, dự án độc lập nên được chấp nhận khi?",
+     "options": [
+      "NPV < 0",
+      "IRR nhỏ hơn chi phí vốn",
+      "Thời gian hoàn vốn dài hơn 3 năm",
+      "NPV > 0"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "NPV dương nghĩa là dự án tạo thêm giá trị cho cổ đông."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Dự án đầu tư ban đầu 1.000 triệu đồng, dòng tiền 400 triệu đồng mỗi cuối năm trong 3 năm, tỷ lệ chiết khấu 10%. NPV xấp xỉ?",
+     "options": [
+      "−5,26 triệu đồng",
+      "+200,00 triệu đồng",
+      "+5,26 triệu đồng",
+      "−100,00 triệu đồng"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "NPV = 400 × 2,4869 − 1.000 = 994,74 − 1.000 ≈ −5,26 triệu đồng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đầu tư ban đầu 900 triệu đồng; dòng tiền các năm 1, 2, 3 lần lượt là 300, 400, 500 triệu đồng. Thời gian hoàn vốn (không chiết khấu) là?",
+     "options": [
+      "2,0 năm",
+      "2,4 năm",
+      "2,6 năm",
+      "3,0 năm"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Lũy kế sau năm 2 là 700; còn thiếu 200 so với 500 của năm 3: 2 + 200/500 = 2,4."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "IRR của một dự án là?",
+     "options": [
+      "Tỷ lệ chiết khấu làm doanh thu bằng chi phí kế toán",
+      "Chi phí vốn bình quân của doanh nghiệp",
+      "Tỷ lệ chiết khấu làm NPV của dự án bằng 0",
+      "Tỷ suất lợi nhuận kế toán bình quân trên vốn đầu tư"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "IRR là suất chiết khấu khiến NPV = 0."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "PV các dòng tiền tương lai của dự án là 1.200 triệu đồng, vốn đầu tư ban đầu 1.000 triệu đồng. Chỉ số sinh lời (PI) là?",
+     "options": [
+      "0,83",
+      "0,20",
+      "2,2",
+      "1,2"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "PI = PV dòng tiền / Vốn đầu tư = 1.200/1.000 = 1,2."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đầu tư 1.000 triệu đồng, sau 2 năm nhận một khoản duy nhất 1.210 triệu đồng. IRR là?",
+     "options": [
+      "10%",
+      "5%",
+      "15%",
+      "21%"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "1.000 × (1 + IRR)^2 = 1.210 nên IRR = 10%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "So với thời gian hoàn vốn thông thường, thời gian hoàn vốn có chiết khấu thường?",
+     "options": [
+      "Ngắn hơn",
+      "Dài hơn hoặc bằng",
+      "Luôn bằng nhau",
+      "Không so sánh được"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Chiết khấu làm giảm giá trị dòng tiền nên cần thêm thời gian để hoàn vốn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hai dự án loại trừ nhau cho kết quả NPV và IRR mâu thuẫn. Doanh nghiệp nên ưu tiên tiêu chuẩn nào?",
+     "options": [
+      "IRR",
+      "Thời gian hoàn vốn",
+      "NPV",
+      "Chỉ số P/E"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "NPV đo trực tiếp giá trị gia tăng tuyệt đối cho cổ đông."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công ty đã chi 50 triệu đồng khảo sát thị trường trước khi quyết định đầu tư. Khi thẩm định dự án, khoản này được xử lý ra sao?",
+     "options": [
+      "Tính vào vốn đầu tư ban đầu",
+      "Tính vào dòng tiền năm 1",
+      "Cộng vào dòng tiền vận hành mỗi năm",
+      "Loại ra vì là chi phí chìm"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Chi phí chìm đã phát sinh, không thay đổi theo quyết định nên không đưa vào dòng tiền."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đầu tư ban đầu 500 triệu đồng, sau 1 năm nhận 580 triệu đồng, tỷ lệ chiết khấu 12%. NPV xấp xỉ?",
+     "options": [
+      "17,86 triệu đồng",
+      "80,00 triệu đồng",
+      "62,50 triệu đồng",
+      "−17,86 triệu đồng"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "NPV = 580/1,12 − 500 = 517,86 − 500 ≈ 17,86."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Dự án dùng mảnh đất công ty đang sở hữu, có thể bán được 200 triệu đồng. Khoản 200 triệu này được xử lý thế nào?",
+     "options": [
+      "Bỏ qua vì đất đã thuộc sở hữu của công ty",
+      "Tính là chi phí cơ hội của dự án",
+      "Chỉ tính nếu công ty vay tiền để mua",
+      "Tính vào lợi nhuận kế toán"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Nếu không dùng cho dự án, đất có thể bán nên giá trị bán là chi phí cơ hội."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Điều gì có thể xảy ra khi dòng tiền của dự án đổi dấu nhiều lần?",
+     "options": [
+      "IRR luôn bằng chi phí vốn",
+      "IRR luôn không xác định",
+      "Có thể tồn tại nhiều hơn một IRR",
+      "NPV luôn bằng 0"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Đa nghiệm IRR xuất hiện khi dòng tiền không theo mẫu thông thường."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Khấu hao hằng năm 100 triệu đồng, thuế suất thuế thu nhập doanh nghiệp 20%. Lá chắn thuế từ khấu hao mỗi năm là?",
+     "options": [
+      "100 triệu đồng",
+      "80 triệu đồng",
+      "120 triệu đồng",
+      "20 triệu đồng"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Lá chắn thuế = Khấu hao × Thuế suất = 100 × 20% = 20."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "EBIT hằng năm 200 triệu đồng, khấu hao 50 triệu đồng, thuế suất 20%. Dòng tiền hoạt động (OCF) là?",
+     "options": [
+      "210 triệu đồng",
+      "250 triệu đồng",
+      "160 triệu đồng",
+      "150 triệu đồng"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "OCF = EBIT × (1 − t) + Khấu hao = 160 + 50 = 210."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Những khoản nào được đưa vào dòng tiền liên quan khi thẩm định dự án?",
+     "options": [
+      "Thay đổi vốn lưu động ròng do dự án",
+      "Chi phí cơ hội của tài sản sẵn có",
+      "Chi phí nghiên cứu đã chi trước đây (chi phí chìm)",
+      "Dòng tiền tăng thêm của công ty nhờ dự án",
+      "Chi phí lãi vay của dự án (đã tính trong chi phí vốn)"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "Chỉ dòng tiền tăng thêm do dự án mới liên quan; chi phí chìm và lãi vay không đưa vào."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Ưu điểm của tiêu chuẩn NPV?",
+     "options": [
+      "NPV của các dự án độc lập có thể cộng lại",
+      "Xét toàn bộ dòng tiền của dự án",
+      "Bỏ qua dòng tiền sau năm hoàn vốn",
+      "Không cần xác định tỷ lệ chiết khấu",
+      "Xét đến giá trị thời gian của tiền"
+     ],
+     "correct": [
+      0,
+      1,
+      4
+     ],
+     "explanation": "NPV dùng toàn bộ dòng tiền chiết khấu theo chi phí vốn và có tính cộng."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Hạn chế của phương pháp thời gian hoàn vốn (không chiết khấu)?",
+     "options": [
+      "Mức thời gian hoàn vốn chấp nhận được mang tính tùy ý",
+      "Bắt buộc phải ước tính chi phí vốn",
+      "Cho kết quả bằng giá trị tuyệt đối tạo ra cho cổ đông",
+      "Không xét giá trị thời gian của tiền",
+      "Bỏ qua dòng tiền sau thời điểm hoàn vốn"
+     ],
+     "correct": [
+      0,
+      3,
+      4
+     ],
+     "explanation": "Payback đơn giản nhưng bỏ qua dòng tiền sau hoàn vốn và giá trị thời gian."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Với dự án độc lập có dòng tiền thông thường, nếu IRR lớn hơn chi phí vốn thì nên chấp nhận dự án.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "IRR > chi phí vốn tương đương NPV > 0 đối với dự án thông thường."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Với dự án có dòng tiền thông thường, NPV tăng khi tỷ lệ chiết khấu tăng.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Tỷ lệ chiết khấu tăng làm NPV giảm."
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "topic": "Chi phí vốn và cấu trúc vốn",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công ty vay nợ với lãi suất 10%/năm, thuế suất thu nhập doanh nghiệp 20%. Chi phí nợ vay sau thuế là?",
+     "options": [
+      "8%",
+      "10%",
+      "12,5%",
+      "2%"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Kd sau thuế = 10% × (1 − 20%) = 8%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cổ phiếu thường giá 50 nghìn đồng, cổ tức dự kiến năm sau 3 nghìn đồng, tốc độ tăng trưởng cổ tức đều 5%/năm. Chi phí vốn cổ phần (mô hình Gordon) là?",
+     "options": [
+      "6%",
+      "11%",
+      "5%",
+      "13%"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Ke = D1/P0 + g = 3/50 + 5% = 6% + 5% = 11%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cấu trúc vốn: 60% vốn cổ phần (chi phí 14%), 40% nợ (lãi suất 10%), thuế suất 20%. WACC bằng?",
+     "options": [
+      "12,4%",
+      "12,0%",
+      "11,6%",
+      "10,6%"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "WACC = 0,6 × 14% + 0,4 × 10% × (1 − 0,2) = 8,4% + 3,2% = 11,6%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo lý thuyết MM không có thuế và thị trường hoàn hảo, giá trị doanh nghiệp?",
+     "options": [
+      "Tăng khi tỷ lệ nợ tăng",
+      "Giảm khi tỷ lệ nợ tăng",
+      "Chỉ phụ thuộc vào chính sách cổ tức",
+      "Không phụ thuộc vào cấu trúc vốn"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "MM (1958) chứng minh giá trị công ty độc lập với cơ cấu nợ và vốn cổ phần."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công ty vay 500 triệu đồng vĩnh viễn, thuế suất 20%. Theo MM có thuế (bỏ qua chi phí kiệt quệ), giá trị công ty có vay lớn hơn công ty không vay bao nhiêu?",
+     "options": [
+      "100 triệu đồng",
+      "500 triệu đồng",
+      "20 triệu đồng",
+      "400 triệu đồng"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "VL = VU + t × D = VU + 20% × 500 = VU + 100."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cổ phiếu ưu đãi trả cổ tức cố định 8 nghìn đồng/năm, giá thị trường 80 nghìn đồng. Chi phí cổ phiếu ưu đãi là?",
+     "options": [
+      "12,5%",
+      "10%",
+      "8%",
+      "6,4%"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Kp = Dp / P0 = 8/80 = 10%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Chi phí phát hành (flotation cost) khi phát hành cổ phiếu mới làm chi phí vốn cổ phần mới?",
+     "options": [
+      "Giảm xuống",
+      "Không đổi",
+      "Tăng lên",
+      "Bằng chi phí nợ"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Số tiền thực nhận thấp hơn giá bán nên lợi suất yêu cầu trên vốn thực nhận cao hơn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo lý thuyết đánh đổi (trade-off), cấu trúc vốn tối ưu đạt được khi?",
+     "options": [
+      "Công ty không sử dụng nợ",
+      "Công ty dùng toàn bộ nợ",
+      "Chi phí vốn cổ phần bằng chi phí nợ",
+      "Lợi ích biên của lá chắn thuế bằng chi phí biên của kiệt quệ tài chính"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Đánh đổi giữa lá chắn thuế và chi phí kiệt quệ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo lý thuyết trật tự phân hạng (pecking order), thứ tự ưu tiên huy động vốn là?",
+     "options": [
+      "Lợi nhuận giữ lại, sau đó nợ, cuối cùng phát hành cổ phiếu mới",
+      "Phát hành cổ phiếu mới, sau đó nợ, cuối cùng lợi nhuận giữ lại",
+      "Nợ, sau đó cổ phiếu mới, cuối cùng lợi nhuận giữ lại",
+      "Cổ phiếu ưu đãi, sau đó cổ phiếu thường, cuối cùng nợ"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Doanh nghiệp ưu tiên nguồn nội bộ vì ít chi phí thông tin bất cân xứng nhất."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "EBIT 200 triệu đồng, chi phí lãi vay 50 triệu đồng. Độ lệch đòn bẩy tài chính (DFL) là?",
+     "options": [
+      "4,00",
+      "1,33",
+      "0,75",
+      "1,25"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "DFL = EBIT / (EBIT − I) = 200/150 ≈ 1,33."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Khi tính WACC, tỷ trọng các nguồn vốn nên dùng?",
+     "options": [
+      "Giá trị sổ sách quá khứ",
+      "Chỉ tỷ trọng nợ",
+      "Giá trị thị trường hoặc cơ cấu mục tiêu",
+      "Mệnh giá cổ phiếu"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Chi phí vốn phản ánh giá trị thị trường và cơ cấu vốn hướng tới."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Chi phí của lợi nhuận giữ lại so với chi phí vốn cổ phần thường thông thường (chưa tính phát hành mới) là?",
+     "options": [
+      "Cao hơn vì rủi ro lớn hơn",
+      "Thấp hơn vì không phải trả cổ tức",
+      "Bằng chi phí nợ",
+      "Bằng nhau"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Giữ lại lợi nhuận là cổ đông tái đầu tư nên đòi hỏi suất sinh lời của vốn cổ phần."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công ty vay 1.000 triệu đồng với lãi suất 10%, thuế suất 25%. Lá chắn thuế từ lãi vay mỗi năm là?",
+     "options": [
+      "25 triệu đồng",
+      "100 triệu đồng",
+      "250 triệu đồng",
+      "75 triệu đồng"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Lá chắn thuế = Lãi vay × t = 100 × 25% = 25."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Độ lệch đòn bẩy hoạt động (DOL) khi lợi nhuận góp 400 triệu đồng, EBIT 100 triệu đồng là?",
+     "options": [
+      "0,25",
+      "4,0",
+      "3,0",
+      "5,0"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "DOL = Lợi nhuận góp / EBIT = 400/100 = 4."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Nguồn nào thuộc cấu trúc vốn dài hạn của doanh nghiệp để tính WACC?",
+     "options": [
+      "Lợi nhuận giữ lại",
+      "Cổ phiếu ưu đãi",
+      "Chi phí chìm",
+      "Nợ vay dài hạn",
+      "Khoản phải trả người bán không lãi suất"
+     ],
+     "correct": [
+      0,
+      1,
+      3
+     ],
+     "explanation": "WACC gồm nợ dài hạn, cổ phiếu ưu đãi và vốn cổ phần (kể cả lợi nhuận giữ lại)."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Chi phí của kiệt quệ tài chính gồm?",
+     "options": [
+      "Mất khách hàng, nhà cung cấp, nhân sự chủ chốt",
+      "Giảm thuế thu nhập doanh nghiệp phải nộp",
+      "Chi phí phá sản trực tiếp (pháp lý, thanh lý)",
+      "Chi phí đại diện giữa chủ nợ và cổ đông",
+      "Lá chắn thuế từ lãi vay"
+     ],
+     "correct": [
+      0,
+      2,
+      3
+     ],
+     "explanation": "Lá chắn thuế là lợi ích, không phải chi phí của kiệt quệ tài chính."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Yếu tố nào ảnh hưởng đến quyết định cấu trúc vốn?",
+     "options": [
+      "Mệnh giá cổ phiếu",
+      "Rủi ro kinh doanh",
+      "Tài sản có thể thế chấp",
+      "Số lượng nhân viên hành chính",
+      "Thuế suất thu nhập doanh nghiệp"
+     ],
+     "correct": [
+      1,
+      2,
+      4
+     ],
+     "explanation": "Thuế, rủi ro kinh doanh và tài sản thế chấp tác động trực tiếp đến khả năng và lợi ích của vay nợ."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Với thuế suất dương, chi phí nợ vay sau thuế thấp hơn chi phí nợ vay trước thuế.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Kd sau thuế = Kd × (1 − t) < Kd khi t > 0."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Vay nợ càng nhiều thì WACC luôn giảm, không có giới hạn.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Nợ quá cao làm tăng chi phí kiệt quệ tài chính và chi phí vốn nên WACC không giảm vô hạn."
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "topic": "Định giá trái phiếu và cổ phiếu",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trái phiếu mệnh giá 1.000 triệu đồng, lãi coupon 8%/năm trả hằng năm, kỳ hạn 3 năm, lợi suất yêu cầu (YTM) 8%. Giá trái phiếu là?",
+     "options": [
+      "951,96 triệu đồng",
+      "1.000 triệu đồng",
+      "1.048,04 triệu đồng",
+      "1.240,00 triệu đồng"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Khi coupon rate = YTM, giá bằng mệnh giá."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trái phiếu mệnh giá 1.000 triệu đồng, coupon 10%/năm, kỳ hạn 3 năm, YTM 12%. Giá trái phiếu xấp xỉ?",
+     "options": [
+      "1.000,00 triệu đồng",
+      "1.048,04 triệu đồng",
+      "951,96 triệu đồng",
+      "880,00 triệu đồng"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "P = 100 × 2,4018 + 1.000/1,12^3 = 240,18 + 711,78 ≈ 951,96."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trái phiếu mua giá 950 triệu đồng, mỗi năm nhận coupon 100 triệu đồng. Lợi suất hiện hành (current yield) xấp xỉ?",
+     "options": [
+      "10,00%",
+      "9,50%",
+      "5,26%",
+      "10,53%"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Current yield = Coupon / Giá = 100/950 ≈ 10,53%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nếu YTM của trái phiếu lớn hơn lãi suất coupon, giá trái phiếu so với mệnh giá?",
+     "options": [
+      "Thấp hơn (bán chiết khấu)",
+      "Cao hơn (bán phụ trội)",
+      "Bằng mệnh giá",
+      "Không xác định"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Lợi suất yêu cầu cao hơn coupon nên giá phải thấp hơn mệnh giá."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trái phiếu không trả lãi (zero-coupon) mệnh giá 1.000 triệu đồng, đáo hạn sau 5 năm, YTM 8%/năm. Giá hiện tại là?",
+     "options": [
+      "735,03 triệu đồng",
+      "680,58 triệu đồng",
+      "600,00 triệu đồng",
+      "1.469,33 triệu đồng"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "P = 1.000 / 1,08^5 = 1.000 / 1,4693 ≈ 680,58."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cổ tức dự kiến năm sau D1 = 4 nghìn đồng, tăng trưởng đều g = 4%/năm, lợi suất yêu cầu 12%. Giá cổ phiếu hợp lý là?",
+     "options": [
+      "33,33 nghìn đồng",
+      "25,00 nghìn đồng",
+      "50 nghìn đồng",
+      "100,00 nghìn đồng"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "P0 = D1 / (r − g) = 4 / 0,08 = 50."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cổ tức vừa trả D0 = 5 nghìn đồng, tăng trưởng đều 6%/năm, lợi suất yêu cầu 11%. Giá cổ phiếu hợp lý là?",
+     "options": [
+      "100,00 nghìn đồng",
+      "48,18 nghìn đồng",
+      "45,45 nghìn đồng",
+      "106 nghìn đồng"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "D1 = 5 × 1,06 = 5,3; P0 = 5,3 / (0,11 − 0,06) = 106."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cổ phiếu ưu đãi trả cổ tức cố định 6 nghìn đồng/năm vĩnh viễn, lợi suất yêu cầu 10%. Giá hợp lý là?",
+     "options": [
+      "60 nghìn đồng",
+      "0,60 nghìn đồng",
+      "66,00 nghìn đồng",
+      "600,00 nghìn đồng"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "P = D / r = 6/0,10 = 60."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trái phiếu nào nhạy cảm nhất với biến động của lãi suất thị trường (cùng mệnh giá, cùng rủi ro)?",
+     "options": [
+      "Kỳ hạn 2 năm, lãi coupon 8%",
+      "Kỳ hạn 10 năm, lãi coupon 4%",
+      "Kỳ hạn 5 năm, lãi coupon 6%",
+      "Kỳ hạn 10 năm, lãi coupon 8%"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Kỳ hạn dài và coupon thấp làm duration lớn nên giá nhạy cảm hơn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công ty có EPS 4 nghìn đồng, các công ty cùng ngành giao dịch ở mức P/E bình quân 12. Giá ước tính theo P/E là?",
+     "options": [
+      "3 nghìn đồng",
+      "16 nghìn đồng",
+      "48 nghìn đồng",
+      "33,3 nghìn đồng"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Giá = EPS × P/E = 4 × 12 = 48."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trong mô hình tăng trưởng cổ tức đều, lợi suất từ chênh lệch giá (capital gains yield) bằng?",
+     "options": [
+      "D1/P0",
+      "r + g",
+      "r × g",
+      "g"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Giá tăng cùng tốc độ g nên capital gains yield = g; r = D1/P0 + g."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cổ phiếu giá 40 nghìn đồng, cổ tức năm sau 2 nghìn đồng, tăng trưởng 6%/năm. Lợi suất kỳ vọng là?",
+     "options": [
+      "11%",
+      "5%",
+      "6%",
+      "12%"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "r = D1/P0 + g = 5% + 6% = 11%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trái phiếu mệnh giá 1.000 triệu đồng, coupon 8%/năm, trả nửa năm một lần. Mỗi kỳ trả lãi là bao nhiêu?",
+     "options": [
+      "80 triệu đồng",
+      "40 triệu đồng",
+      "20 triệu đồng",
+      "4 triệu đồng"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Coupon mỗi nửa năm = 1.000 × 8% / 2 = 40."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Trái phiếu có quyền mua lại (callable bond) là trái phiếu mà?",
+     "options": [
+      "Nhà đầu tư được quyền chuyển thành cổ phiếu",
+      "Không bao giờ được mua lại",
+      "Tổ chức phát hành có quyền mua lại trước hạn theo điều kiện công bố",
+      "Lãi coupon bằng 0"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Call provision cho phép tổ chức phát hành thu hồi trái phiếu sớm."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Đặc điểm nào thuộc về trái phiếu?",
+     "options": [
+      "Không có ngày đáo hạn",
+      "Mệnh giá",
+      "Lãi suất coupon",
+      "Kỳ hạn xác định",
+      "Quyền biểu quyết như cổ đông thường"
+     ],
+     "correct": [
+      1,
+      2,
+      3
+     ],
+     "explanation": "Trái phiếu có mệnh giá, coupon và ngày đáo hạn xác định."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Yếu tố nào làm tăng giá cổ phiếu trong mô hình tăng trưởng cổ tức đều?",
+     "options": [
+      "Lợi suất yêu cầu r tăng",
+      "Lợi suất yêu cầu r giảm (r > g)",
+      "Cổ tức dự kiến D1 tăng",
+      "Tốc độ tăng trưởng g giảm",
+      "Tốc độ tăng trưởng g tăng (g < r)"
+     ],
+     "correct": [
+      1,
+      2,
+      4
+     ],
+     "explanation": "P0 = D1/(r − g) tăng theo D1 và g, giảm theo r."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Điểm khác biệt đúng giữa trái phiếu và cổ phiếu thường?",
+     "options": [
+      "Cổ tức luôn là nghĩa vụ bắt buộc",
+      "Cổ đông thường có quyền biểu quyết",
+      "Trái chủ có quyền biểu quyết như cổ đông",
+      "Chủ nợ trái phiếu được ưu tiên thanh toán trước cổ đông khi thanh lý",
+      "Lãi trái phiếu là nghĩa vụ phải trả theo cam kết"
+     ],
+     "correct": [
+      1,
+      3,
+      4
+     ],
+     "explanation": "Trái phiếu là nợ có ưu tiên; cổ phiếu có quyền biểu quyết và cổ tức không bắt buộc."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Khi lãi suất thị trường tăng, giá các trái phiếu đang lưu hành có xu hướng giảm.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Giá trái phiếu và lãi suất thị trường biến động ngược chiều."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Trái phiếu bán dưới mệnh giá khi lãi suất coupon lớn hơn YTM.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Coupon lớn hơn YTM thì trái phiếu bán trên mệnh giá."
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "topic": "Rủi ro, lợi nhuận và CAPM",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cổ phiếu có ba kịch bản: xác suất 30% lợi suất 20%, xác suất 50% lợi suất 10%, xác suất 20% lợi suất −5%. Lợi suất kỳ vọng là?",
+     "options": [
+      "8,3%",
+      "12,5%",
+      "10%",
+      "9,0%"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "E(R) = 0,3 × 20 + 0,5 × 10 + 0,2 × (−5) = 6 + 5 − 1 = 10%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lãi suất phi rủi ro 4%, lợi suất thị trường 10%, beta cổ phiếu 1,2. Lợi suất yêu cầu theo CAPM là?",
+     "options": [
+      "7,2%",
+      "13,2%",
+      "10,0%",
+      "11,2%"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "R = 4% + 1,2 × (10% − 4%) = 11,2%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Danh mục gồm 60% cổ phiếu A (kỳ vọng 12%) và 40% cổ phiếu B (kỳ vọng 8%). Lợi suất kỳ vọng của danh mục là?",
+     "options": [
+      "10,4%",
+      "10,0%",
+      "9,6%",
+      "20,0%"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "0,6 × 12% + 0,4 × 8% = 7,2% + 3,2% = 10,4%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Danh mục gồm 50% cổ phiếu có beta 1,4 và 50% cổ phiếu có beta 0,6. Beta của danh mục là?",
+     "options": [
+      "2,0",
+      "1,0",
+      "0,8",
+      "1,4"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "β = 0,5 × 1,4 + 0,5 × 0,6 = 1,0."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lợi suất thị trường 11%, lãi suất phi rủi ro 3%. Phần bù rủi ro thị trường là?",
+     "options": [
+      "14%",
+      "3%",
+      "8%",
+      "11%"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Phần bù rủi ro thị trường = Rm − Rf = 11% − 3% = 8%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Một tài sản có lợi suất 10% hoặc 20% với xác suất bằng nhau (50%/50%). Độ lệch chuẩn của lợi suất là?",
+     "options": [
+      "25%",
+      "15%",
+      "10%",
+      "5%"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "E = 15%; phương sai = 0,5 × 25 + 0,5 × 25 = 25; độ lệch chuẩn = 5%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tài sản có lợi suất kỳ vọng 10%, độ lệch chuẩn 5%. Hệ số biến thiên (CV) là?",
+     "options": [
+      "0,5",
+      "2,0",
+      "0,05",
+      "1,0"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "CV = σ / E(R) = 5/10 = 0,5."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đa dạng hóa danh mục đầu tư chủ yếu loại bỏ loại rủi ro nào?",
+     "options": [
+      "Rủi ro hệ thống",
+      "Rủi ro phi hệ thống (rủi ro riêng của từng công ty)",
+      "Rủi ro lạm phát toàn nền kinh tế",
+      "Rủi ro lãi suất toàn thị trường"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Rủi ro riêng triệt tiêu một phần khi kết hợp nhiều tài sản; rủi ro thị trường vẫn còn."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hệ số beta đo lường điều gì?",
+     "options": [
+      "Tổng rủi ro của cổ phiếu",
+      "Rủi ro riêng của công ty",
+      "Mức độ nhạy cảm của lợi suất cổ phiếu với biến động của thị trường (rủi ro hệ thống)",
+      "Lợi suất kỳ vọng của cổ phiếu"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Beta = Cov(Ri, Rm)/Var(Rm), đo rủi ro hệ thống."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Đường thị trường chứng khoán (SML) biểu diễn mối quan hệ giữa?",
+     "options": [
+      "Lợi suất kỳ vọng và độ lệch chuẩn của danh mục hiệu quả",
+      "Giá cổ phiếu và khối lượng giao dịch",
+      "Lợi nhuận kế toán và vốn đầu tư",
+      "Lợi suất yêu cầu và beta"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "SML: Ri = Rf + βi × (Rm − Rf)."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hai tài sản có hệ số tương quan bằng bao nhiêu thì lợi ích đa dạng hóa là lớn nhất?",
+     "options": [
+      "−1",
+      "0",
+      "+1",
+      "+0,5"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Tương quan −1 cho phép triệt tiêu hoàn toàn rủi ro khi chọn tỷ trọng phù hợp."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cổ phiếu có lợi suất kỳ vọng 9% trong khi lợi suất yêu cầu theo CAPM là 11%. Cổ phiếu này?",
+     "options": [
+      "Bị định giá thấp (nằm trên SML)",
+      "Bị định giá cao (nằm dưới SML)",
+      "Được định giá hợp lý",
+      "Có beta bằng 0"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Lợi suất kỳ vọng thấp hơn mức yêu cầu nên cổ phiếu nằm dưới SML."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hai cổ phiếu có độ lệch chuẩn đều 20%, tỷ trọng 50%/50%, hệ số tương quan 0,5. Độ lệch chuẩn danh mục xấp xỉ?",
+     "options": [
+      "20,00%",
+      "14,14%",
+      "17,32%",
+      "10,00%"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Phương sai = 0,25×0,04 + 0,25×0,04 + 2×0,25×0,04×0,5 = 0,03; σ ≈ 17,32%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Lãi suất phi rủi ro 5%, lợi suất thị trường 11%, lợi suất yêu cầu của cổ phiếu là 13%. Beta của cổ phiếu xấp xỉ?",
+     "options": [
+      "0,75",
+      "1,18",
+      "2,17",
+      "1,33"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "β = (13 − 5)/(11 − 5) = 8/6 ≈ 1,33."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Rủi ro nào là rủi ro hệ thống?",
+     "options": [
+      "Thay đổi lãi suất của ngân hàng trung ương",
+      "Lạm phát tăng cao",
+      "Đình công tại một công ty cụ thể",
+      "Sản phẩm của công ty bị thu hồi do lỗi",
+      "Suy thoái kinh tế"
+     ],
+     "correct": [
+      0,
+      1,
+      4
+     ],
+     "explanation": "Rủi ro hệ thống ảnh hưởng toàn thị trường và không thể đa dạng hóa."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Giả định của mô hình CAPM gồm?",
+     "options": [
+      "Thông tin chỉ có lợi cho một số nhà đầu tư",
+      "Nhà đầu tư tránh rủi ro và nắm giữ danh mục đa dạng hóa",
+      "Có thể vay và cho vay ở lãi suất phi rủi ro",
+      "Không có chi phí giao dịch và thuế",
+      "Nhà đầu tư có kỳ vọng hoàn toàn khác nhau về tài sản"
+     ],
+     "correct": [
+      1,
+      2,
+      3
+     ],
+     "explanation": "CAPM giả định thị trường hoàn hảo và nhà đầu tư có kỳ vọng đồng nhất."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Phát biểu nào về beta là đúng?",
+     "options": [
+      "Beta đo rủi ro tổng (độ lệch chuẩn) của tài sản",
+      "Beta của tài sản phi rủi ro bằng 0",
+      "Beta của danh mục là trung bình có trọng số beta các tài sản thành phần",
+      "Beta của danh mục thị trường bằng 1",
+      "Beta của danh mục là tổng beta các tài sản không tính tỷ trọng"
+     ],
+     "correct": [
+      1,
+      2,
+      3
+     ],
+     "explanation": "Beta danh mục = Σ wi βi; thị trường β = 1; tài sản phi rủi ro β = 0."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Cổ phiếu có beta lớn hơn 1 biến động mạnh hơn thị trường chung.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "β > 1 nghĩa là lợi suất biến động nhiều hơn thị trường."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Đa dạng hóa danh mục có thể loại bỏ hoàn toàn rủi ro hệ thống.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Rủi ro hệ thống ảnh hưởng toàn thị trường nên không thể loại bỏ bằng đa dạng hóa."
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "topic": "Quản trị vốn lưu động",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Kỳ luân chuyển hàng tồn kho 60 ngày, kỳ thu tiền 40 ngày, kỳ trả tiền 30 ngày. Chu kỳ chuyển đổi tiền mặt (CCC) là?",
+     "options": [
+      "130 ngày",
+      "100 ngày",
+      "50 ngày",
+      "70 ngày"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "CCC = DIO + DSO − DPO = 60 + 40 − 30 = 70."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tài sản ngắn hạn 800 triệu đồng, nợ ngắn hạn 500 triệu đồng. Vốn lưu động ròng là?",
+     "options": [
+      "300 triệu đồng",
+      "1.300 triệu đồng",
+      "500 triệu đồng",
+      "200 triệu đồng"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "NWC = TSNH − Nợ ngắn hạn = 800 − 500 = 300."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nhu cầu 1.600 đơn vị/năm, chi phí đặt hàng 200 nghìn đồng/lần, chi phí lưu kho 4 nghìn đồng/đơn vị/năm. Lượng đặt hàng kinh tế EOQ là?",
+     "options": [
+      "200 đơn vị",
+      "400 đơn vị",
+      "800 đơn vị",
+      "566 đơn vị"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "EOQ = √(2DS/H) = √(2×1.600×200/4) = √160.000 = 400."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Điều khoản bán chịu 2/10 net 30. Chi phí của việc không hưởng chiết khấu (1 năm = 365 ngày) xấp xỉ?",
+     "options": [
+      "2,04%/năm",
+      "18,62%/năm",
+      "37,24%/năm",
+      "24,83%/năm"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Chi phí = [2/98] × [365/(30 − 10)] = 0,020408 × 18,25 ≈ 37,24%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Khoản phải thu bình quân 200 triệu đồng, doanh thu bán chịu cả năm 2.400 triệu đồng (360 ngày). Kỳ thu tiền bình quân là?",
+     "options": [
+      "12 ngày",
+      "45 ngày",
+      "60 ngày",
+      "30 ngày"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "DSO = 200/2.400 × 360 = 30 ngày."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Mức sử dụng 20 đơn vị/ngày, thời gian chờ hàng 7 ngày, tồn kho an toàn 40 đơn vị. Điểm đặt hàng lại là?",
+     "options": [
+      "180 đơn vị",
+      "140 đơn vị",
+      "220 đơn vị",
+      "100 đơn vị"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "ROP = 20 × 7 + 40 = 180."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "So với chính sách thận trọng, chính sách quản lý vốn lưu động tích cực (aggressive) có đặc điểm?",
+     "options": [
+      "Giữ nhiều tiền mặt và hàng tồn kho để giảm rủi ro",
+      "Giữ ít tài sản ngắn hạn, dùng nhiều nợ ngắn hạn: lợi nhuận kỳ vọng cao hơn nhưng rủi ro thanh khoản cao hơn",
+      "Dùng hoàn toàn vốn dài hạn cho mọi tài sản",
+      "Không chịu rủi ro thanh khoản"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Ít tài sản ngắn hạn và nhiều tài trợ ngắn hạn tăng sinh lời nhưng tăng rủi ro."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Nguyên tắc tài trợ phù hợp (matching) trong quản trị vốn lưu động là?",
+     "options": [
+      "Dùng nợ ngắn hạn tài trợ mọi tài sản",
+      "Dùng vốn cổ phần tài trợ mọi tài sản ngắn hạn",
+      "Dùng nguồn vốn dài hạn cho tài sản dài hạn và phần tài sản ngắn hạn thường xuyên, nguồn ngắn hạn cho nhu cầu tạm thời",
+      "Tài sản càng nhiều thì càng vay thêm"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Kỳ hạn nguồn vốn nên phù hợp với kỳ hạn của tài sản."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Giá vốn hàng bán 1.800 triệu đồng, khoản phải trả bình quân 150 triệu đồng (360 ngày). Kỳ trả tiền bình quân là?",
+     "options": [
+      "12 ngày",
+      "15 ngày",
+      "60 ngày",
+      "30 ngày"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "DPO = 150/1.800 × 360 = 30."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Động cơ nắm giữ tiền mặt của doanh nghiệp gồm?",
+     "options": [
+      "Giao dịch, dự phòng và đầu cơ",
+      "Chỉ giao dịch",
+      "Chỉ khấu hao và thuế",
+      "Chỉ trả cổ tức"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Theo Keynes, ba động cơ: giao dịch, dự phòng, đầu cơ."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Kỳ luân chuyển tồn kho giảm 10 ngày, kỳ thu tiền tăng 5 ngày, kỳ trả tiền không đổi. CCC thay đổi thế nào?",
+     "options": [
+      "Tăng 5 ngày",
+      "Giảm 5 ngày",
+      "Giảm 15 ngày",
+      "Tăng 15 ngày"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "ΔCCC = −10 + 5 − 0 = −5 ngày."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Giá vốn 1.440 triệu đồng, hàng tồn kho bình quân 240 triệu đồng (360 ngày). Số ngày tồn kho bình quân là?",
+     "options": [
+      "6 ngày",
+      "30 ngày",
+      "60 ngày",
+      "120 ngày"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Vòng quay = 1.440/240 = 6; số ngày = 360/6 = 60."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Bao thanh toán (factoring) là hoạt động?",
+     "options": [
+      "Doanh nghiệp mua thêm hàng tồn kho dự trữ",
+      "Doanh nghiệp kéo dài thời hạn trả cho nhà cung cấp",
+      "Doanh nghiệp phát hành cổ phiếu để lấy vốn",
+      "Doanh nghiệp bán khoản phải thu cho bên thứ ba để thu tiền sớm"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Factoring chuyển khoản phải thu thành tiền sớm hơn."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Biện pháp hợp lý nào giúp rút ngắn chu kỳ chuyển đổi tiền mặt?",
+     "options": [
+      "Tăng hàng tồn kho dự phòng",
+      "Đẩy nhanh việc thu hồi công nợ",
+      "Nới lỏng chính sách tín dụng bán chịu",
+      "Thương lượng kéo dài kỳ trả cho nhà cung cấp",
+      "Giảm hàng tồn kho dư thừa"
+     ],
+     "correct": [
+      1,
+      3,
+      4
+     ],
+     "explanation": "Giảm DIO, giảm DSO hoặc tăng DPO đều làm CCC ngắn lại."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Các khoản nào là chi phí lưu giữ hàng tồn kho (carrying cost)?",
+     "options": [
+      "Chi phí thiếu hàng",
+      "Chi phí đặt hàng mỗi lần",
+      "Chi phí vốn bị chiếm dụng trong hàng tồn kho",
+      "Chi phí lưu kho, bảo quản",
+      "Hao hụt, lỗi thời của hàng"
+     ],
+     "correct": [
+      2,
+      3,
+      4
+     ],
+     "explanation": "Chi phí đặt hàng và thiếu hàng không thuộc chi phí lưu giữ."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Khi đánh giá cấp tín dụng thương mại cho khách hàng (nguyên tắc 5C), những yếu tố nào được xem xét?",
+     "options": [
+      "Số lượng chi nhánh của khách hàng",
+      "Tài sản thế chấp (collateral)",
+      "Mức độ nổi tiếng trên mạng xã hội",
+      "Năng lực trả nợ (capacity)",
+      "Tư cách tín dụng (character)"
+     ],
+     "correct": [
+      1,
+      3,
+      4
+     ],
+     "explanation": "5C: character, capacity, capital, collateral, conditions."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Với các yếu tố khác không đổi, chu kỳ chuyển đổi tiền mặt càng dài thì doanh nghiệp càng cần nhiều vốn để tài trợ vốn lưu động.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "CCC dài nghĩa là tiền bị giữ lâu hơn trong chu kỳ hoạt động."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Nới lỏng chính sách tín dụng bán chịu thường làm giảm khoản phải thu.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Nới lỏng tín dụng thường tăng doanh thu nhưng làm tăng khoản phải thu."
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "topic": "Chính sách cổ tức",
+   "questions": [
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công ty trả cổ tức 30 triệu đồng trên lợi nhuận sau thuế 100 triệu đồng. Tỷ lệ chi trả cổ tức là?",
+     "options": [
+      "30%",
+      "70%",
+      "33,3%",
+      "130%"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Payout = Cổ tức / LNST = 30/100 = 30%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "LNST 200 triệu đồng, nhu cầu vốn đầu tư 300 triệu đồng, cấu trúc vốn mục tiêu 40% nợ - 60% vốn cổ phần. Theo chính sách cổ tức thặng dư, cổ tức chi trả là?",
+     "options": [
+      "180 triệu đồng",
+      "20 triệu đồng",
+      "80 triệu đồng",
+      "100 triệu đồng"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Vốn cổ phần cần = 60% × 300 = 180; Cổ tức = 200 − 180 = 20."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo Modigliani-Miller trong thị trường hoàn hảo, chính sách cổ tức?",
+     "options": [
+      "Luôn làm tăng giá trị doanh nghiệp",
+      "Luôn làm giảm giá trị doanh nghiệp",
+      "Không ảnh hưởng đến giá trị doanh nghiệp",
+      "Chỉ ảnh hưởng đến thuế"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Giá trị do khả năng sinh lời của tài sản quyết định, không phải cách chia lợi nhuận."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Quan điểm \"con chim trong tay\" (bird-in-the-hand) cho rằng?",
+     "options": [
+      "Nhà đầu tư thích lợi nhuận giữ lại hơn cổ tức",
+      "Cổ tức không ảnh hưởng đến giá cổ phiếu",
+      "Chính sách cổ tức phụ thuộc vào thuế",
+      "Nhà đầu tư ưa cổ tức hiện tại hơn lợi nhuận giữ lại vì chắc chắn hơn"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Cổ tức hiện tại ít rủi ro hơn lãi vốn tương lai."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cổ phiếu giá 80 nghìn đồng, công ty chia tách cổ phiếu 2:1. Kết quả hợp lý là?",
+     "options": [
+      "Giá khoảng 40 nghìn đồng, số cổ phiếu gấp đôi",
+      "Giá khoảng 160 nghìn đồng, số cổ phiếu giảm một nửa",
+      "Giá khoảng 80 nghìn đồng, số cổ phiếu gấp đôi",
+      "Giá khoảng 40 nghìn đồng, số cổ phiếu không đổi"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Chia tách làm tăng số cổ phiếu và giảm giá tương ứng; vốn hóa không đổi."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công ty có 10 triệu cổ phiếu, trả cổ tức bằng cổ phiếu tỷ lệ 10%. Số cổ phiếu sau khi trả là?",
+     "options": [
+      "1 triệu cổ phiếu",
+      "11 triệu cổ phiếu",
+      "10,1 triệu cổ phiếu",
+      "9 triệu cổ phiếu"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "10 triệu × (1 + 10%) = 11 triệu."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Từ ngày giao dịch không hưởng quyền (ex-dividend date) trở đi, người mua cổ phiếu?",
+     "options": [
+      "Được nhận cổ tức đợt đó",
+      "Được nhận gấp đôi cổ tức",
+      "Không được nhận cổ tức đợt đó",
+      "Được bán lại cho công ty"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Mua vào từ ngày này sẽ không đủ điều kiện hưởng cổ tức đợt công bố."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Tổng cổ tức chi trả 6.000 triệu đồng, 20 triệu cổ phiếu lưu hành. Cổ tức trên mỗi cổ phiếu là?",
+     "options": [
+      "120 đồng",
+      "3.000 đồng",
+      "30 đồng",
+      "300 đồng"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "DPS = 6.000 triệu / 20 triệu = 300 đồng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Cổ tức trên mỗi cổ phiếu 2 nghìn đồng, giá thị trường 40 nghìn đồng. Tỷ suất cổ tức là?",
+     "options": [
+      "5%",
+      "20%",
+      "2%",
+      "8%"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Dividend yield = DPS / Giá = 2/40 = 5%."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Công ty mua lại cổ phiếu quỹ, với các yếu tố khác không đổi thì EPS?",
+     "options": [
+      "Giảm xuống",
+      "Tăng lên",
+      "Không đổi",
+      "Bằng 0"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Số cổ phiếu lưu hành giảm nên EPS tăng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo lý thuyết tín hiệu (signaling), việc công ty tăng cổ tức thường được thị trường hiểu là?",
+     "options": [
+      "Công ty hết cơ hội đầu tư",
+      "Công ty sắp phá sản",
+      "Ban lãnh đạo kỳ vọng dòng tiền và lợi nhuận tương lai tốt",
+      "Công ty sẽ phát hành thêm cổ phiếu"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Cổ tức tăng thường truyền tín hiệu tích cực về triển vọng."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Hiệu ứng khách hàng (clientele effect) cho rằng?",
+     "options": [
+      "Mọi nhà đầu tư đều muốn cổ tức tối đa",
+      "Công ty không thể thay đổi chính sách cổ tức",
+      "Cổ tức chỉ do nhà nước quy định",
+      "Các nhóm nhà đầu tư khác nhau (ví dụ về thuế) ưa thích các chính sách cổ tức khác nhau"
+     ],
+     "correct": [
+      3
+     ],
+     "explanation": "Công ty thu hút nhóm nhà đầu tư phù hợp với chính sách cổ tức của mình."
+    },
+    {
+     "type": "SINGLE_CHOICE",
+     "text": "Theo Lintner, các công ty có xu hướng?",
+     "options": [
+      "Duy trì cổ tức ổn định và điều chỉnh từ từ theo lợi nhuận bền vững",
+      "Thay đổi cổ tức mỗi quý theo lợi nhuận",
+      "Trả cổ tức bằng đúng lợi nhuận mỗi năm",
+      "Không bao giờ giảm lợi nhuận giữ lại"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Lintner chỉ ra tính ổn định và điều chỉnh từng phần của cổ tức."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Yếu tố nào ảnh hưởng đến chính sách cổ tức?",
+     "options": [
+      "Hạn chế pháp lý hoặc điều khoản hợp đồng vay",
+      "Cơ hội đầu tư sinh lời của doanh nghiệp",
+      "Tên công ty kiểm toán",
+      "Mệnh giá cổ phiếu",
+      "Tình hình thanh khoản"
+     ],
+     "correct": [
+      0,
+      1,
+      4
+     ],
+     "explanation": "Pháp lý, cơ hội đầu tư và thanh khoản quyết định khả năng và nhu cầu chi trả cổ tức."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Lý do doanh nghiệp mua lại cổ phiếu?",
+     "options": [
+      "Truyền tín hiệu cổ phiếu đang bị định giá thấp",
+      "Linh hoạt hơn cổ tức vì không cam kết trả đều đặn",
+      "Điều chỉnh cấu trúc vốn mục tiêu",
+      "Bắt buộc phải thực hiện mỗi năm",
+      "Làm tăng số cổ phiếu lưu hành"
+     ],
+     "correct": [
+      0,
+      1,
+      2
+     ],
+     "explanation": "Mua lại cổ phiếu giảm số cổ phiếu lưu hành và không tạo cam kết thường xuyên."
+    },
+    {
+     "type": "MULTIPLE_CHOICE",
+     "text": "(Chọn tất cả đáp án đúng) Hình thức chi trả cổ tức nào sau đây?",
+     "options": [
+      "Cổ tức bằng tiền mặt",
+      "Tăng vốn điều lệ bằng vay ngân hàng",
+      "Cổ tức bằng tài sản",
+      "Phát hành thêm cổ phiếu cho nhà đầu tư mới",
+      "Cổ tức bằng cổ phiếu"
+     ],
+     "correct": [
+      0,
+      2,
+      4
+     ],
+     "explanation": "Cổ tức có thể trả bằng tiền, cổ phiếu hoặc tài sản; huy động vốn mới không phải cổ tức."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Khi công ty trả cổ tức bằng tiền mặt, vốn chủ sở hữu của công ty giảm.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Cổ tức tiền mặt làm giảm lợi nhuận giữ lại nên giảm vốn chủ sở hữu."
+    },
+    {
+     "type": "TRUE_FALSE",
+     "text": "Chia tách cổ phiếu làm tăng tổng giá trị vốn hóa thị trường của công ty.",
+     "options": [
+      "Đúng",
+      "Sai"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Chia tách chỉ thay đổi số cổ phiếu và giá mỗi cổ phiếu, vốn hóa không đổi."
+    }
+   ]
+  }
+ ]
+}
